@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "last_synced_utc": null,
+  "published_video_count": 0,
+  "mode": "exploration",
+  "exploration_threshold_videos": 15,
+  "candidate_slots_pkt": [
+    "18:00",
+    "20:00",
+    "22:00",
+    "23:30"
+  ],
+  "next_exploration_slot_index": 0,
+  "optimal_publish_hour_pkt": "20:00",
+  "slot_performance": {
+    "18:00": { "videos": 0, "avg_views_1h": 0, "avg_views_24h": 0, "avg_retention_pct": 0 },
+    "20:00": { "videos": 0, "avg_views_1h": 0, "avg_views_24h": 0, "avg_retention_pct": 0 },
+    "22:00": { "videos": 0, "avg_views_1h": 0, "avg_views_24h": 0, "avg_retention_pct": 0 },
+    "23:30": { "videos": 0, "avg_views_1h": 0, "avg_views_24h": 0, "avg_retention_pct": 0 }
+  },
+  "top_topics": [
+    "everyday_science",
+    "psychology_mind",
+    "geopolitics_world"
+  ],
+  "top_hook_styles": [
+    "shocking_question",
+    "myth_buster",
+    "hidden_fact"
+  ],
+  "top_durations_sec": [35, 38, 42],
+  "avoid_patterns": [],
+  "top_viewer_countries": [],
+  "strategy_notes": "Exploration Mode active (0/15 videos published). Rotating evenly across 4 evening PKT slots (18:00, 20:00, 22:00, 23:30) and testing diverse educational sub-niches."
+}

@@ -1,0 +1,94 @@
+name: Daily Self-Learning & Production Pipeline
+
+on:
+  schedule:
+    # 6:00 AM PKT (UTC+5) every day = 01:00 UTC
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+    inputs:
+      mock_mode:
+        description: "Run in --mock mode (no live API calls, renders sample 1080x1920 MP4)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shorts-factory-state
+  cancel-in-progress: false
+
+jobs:
+  produce-daily-short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install FFmpeg & Editorial Fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-montserrat fonts-inter fonts-roboto-slab fonts-dejavu-core
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Stages 0 to 6 (Analytics -> Discover -> Script -> Render -> Drive & Gmail)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
+          GEMINI_FALLBACK_MODEL: ${{ vars.GEMINI_FALLBACK_MODEL || 'gemini-3.5-flash-lite' }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          APPROVAL_RECIPIENT_EMAIL: ${{ secrets.APPROVAL_RECIPIENT_EMAIL }}
+          YOUTUBE_PRIVACY_STATUS: ${{ vars.YOUTUBE_PRIVACY_STATUS || 'public' }}
+          TTS_VOICE: ${{ vars.TTS_VOICE || 'en-US-BrianNeural' }}
+          TTS_RATE: ${{ vars.TTS_RATE || '+6%' }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          PYTHONPATH: "."
+        run: |
+          if [ "${{ inputs.mock_mode }}" = "true" ]; then
+            python3 -m scripts.run_daily_pipeline --mock
+          else
+            python3 -m scripts.run_daily_pipeline
+          fi
+
+      - name: Upload mock sample MP4 artifact (only when mock_mode=true)
+        if: inputs.mock_mode == true
+        uses: actions/upload-artifact@v4
+        with:
+          name: mock-daily-short
+          path: data/*/renders/*.mp4
+          retention-days: 3
+
+      - name: Commit updated state & lightweight metadata back to repo
+        if: inputs.mock_mode != true
+        run: |
+          git config user.name "daily-shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state/ data/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(daily-produce): update state and daily metadata [skip ci]"
+            git pull --rebase origin main || true
+            git push origin HEAD:main
+          else
+            echo "No state changes to commit."
+          fi

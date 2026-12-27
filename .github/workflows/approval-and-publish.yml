@@ -1,0 +1,93 @@
+name: Gmail Approval Listener, Smart Scheduler & Velocity Tracker
+
+on:
+  schedule:
+    # Every 20 minutes — exits in <10s when idle to save GitHub Actions minutes!
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shorts-factory-state
+  cancel-in-progress: false
+
+jobs:
+  check-approvals-and-velocity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fast Exit Check (<5s when no pending jobs or velocity snapshots)
+        id: fastcheck
+        run: |
+          set +e
+          python3 scripts/check_approvals.py --fast-check
+          rc=$?
+          set -e
+          if [ "$rc" -eq 0 ]; then
+            echo "needs_work=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "needs_work=false" >> "$GITHUB_OUTPUT"
+            echo "Idle: skipping dependency install and exiting immediately."
+          fi
+
+      - name: Set up Python 3.12
+        if: steps.fastcheck.outputs.needs_work == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install FFmpeg & Editorial Fonts (for EDIT regenerations or video ops)
+        if: steps.fastcheck.outputs.needs_work == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-montserrat fonts-inter fonts-roboto-slab fonts-dejavu-core
+
+      - name: Install Python dependencies
+        if: steps.fastcheck.outputs.needs_work == 'true'
+        run: pip install -r requirements.txt
+
+      - name: Run Velocity Snapshot Check & Gmail Approval Listener
+        if: steps.fastcheck.outputs.needs_work == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
+          GEMINI_FALLBACK_MODEL: ${{ vars.GEMINI_FALLBACK_MODEL || 'gemini-3.5-flash-lite' }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          APPROVAL_RECIPIENT_EMAIL: ${{ secrets.APPROVAL_RECIPIENT_EMAIL }}
+          YOUTUBE_PRIVACY_STATUS: ${{ vars.YOUTUBE_PRIVACY_STATUS || 'public' }}
+          TTS_VOICE: ${{ vars.TTS_VOICE || 'en-US-BrianNeural' }}
+          TTS_RATE: ${{ vars.TTS_RATE || '+6%' }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PYTHONPATH: "."
+        run: python3 -m scripts.check_approvals
+
+      - name: Commit updated state back to repo
+        if: steps.fastcheck.outputs.needs_work == 'true'
+        run: |
+          git config user.name "daily-shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state/ data/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(approval-publish): sync publish state and velocity metrics [skip ci]"
+            git pull --rebase origin main || true
+            git push origin HEAD:main
+          else
+            echo "No state changes to commit."
+          fi
