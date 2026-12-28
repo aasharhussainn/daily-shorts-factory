@@ -1,578 +1,530 @@
 {
   "master_wav": "/home/runner/work/daily-shorts-factory/daily-shorts-factory/data/2026-12-28/audio/master_audio.wav",
-  "total_duration": 30.174,
+  "total_duration": 29.166,
   "tts_engine": "edge-tts (en-US-BrianNeural)",
   "scene_timings": [
     {
       "scene_id": 1,
       "start": 0.18,
-      "end": 3.256,
-      "duration": 3.076,
+      "end": 3.688,
+      "duration": 3.508,
       "sfx": "whoosh"
     },
     {
       "scene_id": 2,
-      "start": 3.256,
-      "end": 8.756,
-      "duration": 5.5,
-      "sfx": "pop"
-    },
-    {
-      "scene_id": 3,
-      "start": 8.756,
-      "end": 13.872,
-      "duration": 5.116,
-      "sfx": "tick"
-    },
-    {
-      "scene_id": 4,
-      "start": 13.872,
-      "end": 19.276,
+      "start": 3.688,
+      "end": 9.092,
       "duration": 5.404,
       "sfx": "highlighter"
     },
     {
+      "scene_id": 3,
+      "start": 9.092,
+      "end": 13.128,
+      "duration": 4.036,
+      "sfx": "tick"
+    },
+    {
+      "scene_id": 4,
+      "start": 13.128,
+      "end": 20.764,
+      "duration": 7.636,
+      "sfx": "pop"
+    },
+    {
       "scene_id": 5,
-      "start": 19.276,
-      "end": 25.88,
-      "duration": 6.604,
-      "sfx": "riser"
+      "start": 20.764,
+      "end": 23.528,
+      "duration": 2.764,
+      "sfx": "none"
     },
     {
       "scene_id": 6,
-      "start": 25.88,
-      "end": 29.724,
-      "duration": 3.844,
-      "sfx": "pop"
+      "start": 23.528,
+      "end": 28.716,
+      "duration": 5.188,
+      "sfx": "riser"
     }
   ],
   "words": [
     {
       "word": "Why",
       "start": 0.28,
-      "end": 0.48,
+      "end": 0.492,
       "scene_id": 1
     },
     {
       "word": "does",
-      "start": 0.492,
-      "end": 0.622,
+      "start": 0.504,
+      "end": 0.634,
       "scene_id": 1
     },
     {
-      "word": "time",
-      "start": 0.634,
-      "end": 0.822,
+      "word": "food",
+      "start": 0.646,
+      "end": 0.905,
       "scene_id": 1
     },
     {
-      "word": "speed",
-      "start": 0.834,
-      "end": 1.094,
+      "word": "on",
+      "start": 0.917,
+      "end": 1.082,
       "scene_id": 1
     },
     {
-      "word": "up",
-      "start": 1.105,
-      "end": 1.2,
+      "word": "airplanes",
+      "start": 1.094,
+      "end": 1.624,
+      "scene_id": 1
+    },
+    {
+      "word": "taste",
+      "start": 1.636,
+      "end": 1.955,
       "scene_id": 1
     },
     {
       "word": "so",
-      "start": 1.212,
-      "end": 1.388,
+      "start": 1.966,
+      "end": 2.131,
       "scene_id": 1
     },
     {
-      "word": "fast",
-      "start": 1.4,
-      "end": 1.801,
+      "word": "completely",
+      "start": 2.143,
+      "end": 2.638,
       "scene_id": 1
     },
     {
-      "word": "every",
-      "start": 1.837,
-      "end": 2.037,
-      "scene_id": 1
-    },
-    {
-      "word": "single",
-      "start": 2.049,
-      "end": 2.391,
-      "scene_id": 1
-    },
-    {
-      "word": "year",
-      "start": 2.403,
-      "end": 2.697,
+      "word": "terrible",
+      "start": 2.65,
+      "end": 3.11,
       "scene_id": 1
     },
     {
       "word": "Most",
-      "start": 3.356,
-      "end": 3.663,
+      "start": 3.788,
+      "end": 4.095,
       "scene_id": 2
     },
     {
       "word": "people",
-      "start": 3.674,
-      "end": 3.91,
+      "start": 4.106,
+      "end": 4.342,
       "scene_id": 2
     },
     {
-      "word": "think",
-      "start": 3.922,
-      "end": 4.099,
+      "word": "blame",
+      "start": 4.354,
+      "end": 4.602,
       "scene_id": 2
     },
     {
-      "word": "life",
-      "start": 4.111,
-      "end": 4.394,
+      "word": "the",
+      "start": 4.613,
+      "end": 4.693,
       "scene_id": 2
     },
     {
-      "word": "just",
-      "start": 4.406,
-      "end": 4.606,
+      "word": "airline",
+      "start": 4.696,
+      "end": 5.073,
       "scene_id": 2
     },
     {
-      "word": "gets",
-      "start": 4.618,
-      "end": 4.806,
-      "scene_id": 2
-    },
-    {
-      "word": "busier",
-      "start": 4.818,
-      "end": 5.255,
+      "word": "chefs",
+      "start": 5.085,
+      "end": 5.51,
       "scene_id": 2
     },
     {
       "word": "But",
-      "start": 5.594,
-      "end": 5.747,
+      "start": 5.849,
+      "end": 6.002,
       "scene_id": 2
     },
     {
-      "word": "neuroscientists",
-      "start": 5.759,
-      "end": 6.537,
+      "word": "the",
+      "start": 6.014,
+      "end": 6.108,
       "scene_id": 2
     },
     {
-      "word": "found",
-      "start": 6.549,
-      "end": 6.773,
+      "word": "real",
+      "start": 6.12,
+      "end": 6.344,
       "scene_id": 2
     },
     {
-      "word": "a",
-      "start": 6.785,
-      "end": 6.865,
+      "word": "culprit",
+      "start": 6.356,
+      "end": 6.722,
       "scene_id": 2
-    },
-    {
-      "word": "terrifying",
-      "start": 6.844,
-      "end": 7.457,
-      "scene_id": 2
-    },
-    {
-      "word": "brain",
-      "start": 7.469,
-      "end": 7.752,
-      "scene_id": 2
-    },
-    {
-      "word": "glitch",
-      "start": 7.764,
-      "end": 8.188,
-      "scene_id": 2
-    },
-    {
-      "word": "When",
-      "start": 8.856,
-      "end": 9.045,
-      "scene_id": 3
-    },
-    {
-      "word": "you",
-      "start": 9.056,
-      "end": 9.139,
-      "scene_id": 3
-    },
-    {
-      "word": "are",
-      "start": 9.151,
-      "end": 9.231,
-      "scene_id": 3
-    },
-    {
-      "word": "five",
-      "start": 9.233,
-      "end": 9.646,
-      "scene_id": 3
-    },
-    {
-      "word": "one",
-      "start": 9.74,
-      "end": 9.929,
-      "scene_id": 3
-    },
-    {
-      "word": "year",
-      "start": 9.941,
-      "end": 10.141,
-      "scene_id": 3
     },
     {
       "word": "is",
-      "start": 10.153,
-      "end": 10.283,
-      "scene_id": 3
+      "start": 6.733,
+      "end": 6.863,
+      "scene_id": 2
     },
     {
-      "word": "twenty",
-      "start": 10.295,
-      "end": 10.625,
-      "scene_id": 3
+      "word": "hidden",
+      "start": 6.875,
+      "end": 7.17,
+      "scene_id": 2
     },
     {
-      "word": "percent",
-      "start": 10.637,
-      "end": 11.026,
-      "scene_id": 3
+      "word": "deep",
+      "start": 7.181,
+      "end": 7.429,
+      "scene_id": 2
     },
     {
-      "word": "of",
-      "start": 11.038,
-      "end": 11.118,
-      "scene_id": 3
-    },
-    {
-      "word": "your",
-      "start": 11.097,
-      "end": 11.226,
-      "scene_id": 3
-    },
-    {
-      "word": "entire",
-      "start": 11.238,
-      "end": 11.615,
-      "scene_id": 3
-    },
-    {
-      "word": "life",
-      "start": 11.627,
-      "end": 11.993,
-      "scene_id": 3
-    },
-    {
-      "word": "It",
-      "start": 12.332,
-      "end": 12.509,
-      "scene_id": 3
-    },
-    {
-      "word": "feels",
-      "start": 12.521,
-      "end": 12.804,
-      "scene_id": 3
-    },
-    {
-      "word": "massive",
-      "start": 12.815,
-      "end": 13.299,
-      "scene_id": 3
-    },
-    {
-      "word": "But",
-      "start": 13.972,
-      "end": 14.137,
-      "scene_id": 4
-    },
-    {
-      "word": "when",
-      "start": 14.149,
-      "end": 14.267,
-      "scene_id": 4
-    },
-    {
-      "word": "you",
-      "start": 14.279,
-      "end": 14.397,
-      "scene_id": 4
-    },
-    {
-      "word": "turn",
-      "start": 14.408,
-      "end": 14.656,
-      "scene_id": 4
-    },
-    {
-      "word": "fifty",
-      "start": 14.668,
-      "end": 15.057,
-      "scene_id": 4
-    },
-    {
-      "word": "one",
-      "start": 15.092,
-      "end": 15.257,
-      "scene_id": 4
-    },
-    {
-      "word": "year",
-      "start": 15.269,
-      "end": 15.434,
-      "scene_id": 4
-    },
-    {
-      "word": "is",
-      "start": 15.446,
-      "end": 15.588,
-      "scene_id": 4
-    },
-    {
-      "word": "just",
-      "start": 15.599,
-      "end": 15.8,
-      "scene_id": 4
-    },
-    {
-      "word": "two",
-      "start": 15.812,
-      "end": 15.93,
-      "scene_id": 4
-    },
-    {
-      "word": "percent",
-      "start": 15.941,
-      "end": 16.366,
-      "scene_id": 4
-    },
-    {
-      "word": "Your",
-      "start": 16.705,
-      "end": 16.905,
-      "scene_id": 4
-    },
-    {
-      "word": "brain",
-      "start": 16.917,
-      "end": 17.153,
-      "scene_id": 4
-    },
-    {
-      "word": "stops",
-      "start": 17.165,
-      "end": 17.519,
-      "scene_id": 4
-    },
-    {
-      "word": "recording",
-      "start": 17.531,
-      "end": 17.943,
-      "scene_id": 4
-    },
-    {
-      "word": "new",
-      "start": 17.955,
-      "end": 18.085,
-      "scene_id": 4
-    },
-    {
-      "word": "details",
-      "start": 18.097,
-      "end": 18.71,
-      "scene_id": 4
-    },
-    {
-      "word": "Because",
-      "start": 19.376,
-      "end": 19.718,
-      "scene_id": 5
-    },
-    {
-      "word": "everything",
-      "start": 19.73,
-      "end": 20.072,
-      "scene_id": 5
-    },
-    {
-      "word": "becomes",
-      "start": 20.084,
-      "end": 20.437,
-      "scene_id": 5
-    },
-    {
-      "word": "routine",
-      "start": 20.449,
-      "end": 20.921,
-      "scene_id": 5
-    },
-    {
-      "word": "It",
-      "start": 21.26,
-      "end": 21.425,
-      "scene_id": 5
-    },
-    {
-      "word": "compresses",
-      "start": 21.437,
-      "end": 21.873,
-      "scene_id": 5
+      "word": "inside",
+      "start": 7.441,
+      "end": 7.865,
+      "scene_id": 2
     },
     {
       "word": "your",
-      "start": 21.885,
-      "end": 21.979,
-      "scene_id": 5
+      "start": 7.877,
+      "end": 8.03,
+      "scene_id": 2
     },
     {
-      "word": "memories",
-      "start": 21.991,
-      "end": 22.416,
-      "scene_id": 5
+      "word": "own",
+      "start": 8.042,
+      "end": 8.219,
+      "scene_id": 2
+    },
+    {
+      "word": "head",
+      "start": 8.231,
+      "end": 8.514,
+      "scene_id": 2
+    },
+    {
+      "word": "At",
+      "start": 9.192,
+      "end": 9.381,
+      "scene_id": 3
+    },
+    {
+      "word": "35,000 feet",
+      "start": 9.392,
+      "end": 10.725,
+      "scene_id": 3
+    },
+    {
+      "word": "cabin",
+      "start": 10.831,
+      "end": 11.185,
+      "scene_id": 3
+    },
+    {
+      "word": "pressure",
+      "start": 11.197,
+      "end": 11.574,
+      "scene_id": 3
+    },
+    {
+      "word": "drops",
+      "start": 11.586,
+      "end": 11.94,
+      "scene_id": 3
+    },
+    {
+      "word": "dramatically",
+      "start": 11.951,
+      "end": 12.565,
+      "scene_id": 3
+    },
+    {
+      "word": "Combined",
+      "start": 13.228,
+      "end": 13.688,
+      "scene_id": 4
+    },
+    {
+      "word": "with",
+      "start": 13.7,
+      "end": 13.818,
+      "scene_id": 4
+    },
+    {
+      "word": "extremely",
+      "start": 13.829,
+      "end": 14.395,
+      "scene_id": 4
+    },
+    {
+      "word": "dry",
+      "start": 14.407,
+      "end": 14.678,
+      "scene_id": 4
+    },
+    {
+      "word": "air",
+      "start": 14.69,
+      "end": 14.985,
+      "scene_id": 4
+    },
+    {
+      "word": "your",
+      "start": 15.056,
+      "end": 15.174,
+      "scene_id": 4
+    },
+    {
+      "word": "nose",
+      "start": 15.186,
+      "end": 15.504,
+      "scene_id": 4
+    },
+    {
+      "word": "and",
+      "start": 15.516,
+      "end": 15.598,
+      "scene_id": 4
+    },
+    {
+      "word": "taste",
+      "start": 15.61,
+      "end": 15.952,
+      "scene_id": 4
+    },
+    {
+      "word": "buds",
+      "start": 15.964,
+      "end": 16.211,
+      "scene_id": 4
+    },
+    {
+      "word": "lose",
+      "start": 16.223,
+      "end": 16.53,
+      "scene_id": 4
+    },
+    {
+      "word": "up",
+      "start": 16.542,
+      "end": 16.671,
+      "scene_id": 4
     },
     {
       "word": "to",
-      "start": 22.427,
-      "end": 22.51,
+      "start": 16.683,
+      "end": 16.766,
+      "scene_id": 4
+    },
+    {
+      "word": "30 percent",
+      "start": 16.778,
+      "end": 17.544,
+      "scene_id": 4
+    },
+    {
+      "word": "of",
+      "start": 17.556,
+      "end": 17.636,
+      "scene_id": 4
+    },
+    {
+      "word": "their",
+      "start": 17.627,
+      "end": 17.792,
+      "scene_id": 4
+    },
+    {
+      "word": "ability",
+      "start": 17.803,
+      "end": 18.228,
+      "scene_id": 4
+    },
+    {
+      "word": "to",
+      "start": 18.24,
+      "end": 18.334,
+      "scene_id": 4
+    },
+    {
+      "word": "taste",
+      "start": 18.346,
+      "end": 18.676,
+      "scene_id": 4
+    },
+    {
+      "word": "sweet",
+      "start": 18.688,
+      "end": 19.112,
+      "scene_id": 4
+    },
+    {
+      "word": "and",
+      "start": 19.16,
+      "end": 19.278,
+      "scene_id": 4
+    },
+    {
+      "word": "salty",
+      "start": 19.289,
+      "end": 19.655,
+      "scene_id": 4
+    },
+    {
+      "word": "flavors",
+      "start": 19.667,
+      "end": 20.197,
+      "scene_id": 4
+    },
+    {
+      "word": "It",
+      "start": 20.864,
+      "end": 21.017,
       "scene_id": 5
     },
     {
-      "word": "save",
-      "start": 22.522,
-      "end": 22.852,
+      "word": "is",
+      "start": 21.029,
+      "end": 21.112,
       "scene_id": 5
     },
     {
-      "word": "space",
-      "start": 22.864,
-      "end": 23.371,
+      "word": "basically",
+      "start": 21.123,
+      "end": 21.595,
       "scene_id": 5
     },
     {
-      "word": "making",
-      "start": 23.406,
-      "end": 23.713,
+      "word": "like",
+      "start": 21.607,
+      "end": 21.843,
       "scene_id": 5
     },
     {
-      "word": "years",
-      "start": 23.725,
-      "end": 24.008,
+      "word": "eating",
+      "start": 21.914,
+      "end": 22.138,
       "scene_id": 5
     },
     {
-      "word": "blur",
-      "start": 24.019,
-      "end": 24.232,
+      "word": "with",
+      "start": 22.149,
+      "end": 22.279,
       "scene_id": 5
     },
     {
-      "word": "together",
-      "start": 24.243,
-      "end": 24.644,
+      "word": "a",
+      "start": 22.291,
+      "end": 22.371,
       "scene_id": 5
     },
     {
-      "word": "in",
-      "start": 24.656,
-      "end": 24.821,
+      "word": "bad",
+      "start": 22.35,
+      "end": 22.597,
       "scene_id": 5
     },
     {
-      "word": "seconds",
-      "start": 24.833,
-      "end": 25.317,
+      "word": "cold",
+      "start": 22.609,
+      "end": 22.951,
       "scene_id": 5
     },
     {
-      "word": "What",
-      "start": 25.98,
-      "end": 26.169,
-      "scene_id": 6
-    },
-    {
-      "word": "age",
-      "start": 26.181,
-      "end": 26.322,
-      "scene_id": 6
-    },
-    {
-      "word": "do",
-      "start": 26.334,
-      "end": 26.414,
+      "word": "Do",
+      "start": 23.628,
+      "end": 23.758,
       "scene_id": 6
     },
     {
       "word": "you",
-      "start": 26.416,
-      "end": 26.496,
+      "start": 23.77,
+      "end": 23.85,
       "scene_id": 6
     },
     {
-      "word": "mentally",
-      "start": 26.499,
-      "end": 26.841,
+      "word": "still",
+      "start": 23.852,
+      "end": 24.088,
       "scene_id": 6
     },
     {
-      "word": "feel",
-      "start": 26.853,
-      "end": 27.065,
-      "scene_id": 6
-    },
-    {
-      "word": "like",
-      "start": 27.077,
-      "end": 27.254,
-      "scene_id": 6
-    },
-    {
-      "word": "right",
-      "start": 27.265,
-      "end": 27.454,
-      "scene_id": 6
-    },
-    {
-      "word": "now",
-      "start": 27.466,
-      "end": 27.737,
-      "scene_id": 6
-    },
-    {
-      "word": "Drop",
-      "start": 28.076,
-      "end": 28.395,
-      "scene_id": 6
-    },
-    {
-      "word": "it",
-      "start": 28.406,
-      "end": 28.486,
-      "scene_id": 6
-    },
-    {
-      "word": "in",
-      "start": 28.489,
-      "end": 28.569,
+      "word": "eat",
+      "start": 24.1,
+      "end": 24.241,
       "scene_id": 6
     },
     {
       "word": "the",
-      "start": 28.56,
-      "end": 28.64,
+      "start": 24.253,
+      "end": 24.336,
       "scene_id": 6
     },
     {
-      "word": "comments",
-      "start": 28.642,
-      "end": 29.161,
+      "word": "inflight",
+      "start": 24.347,
+      "end": 24.701,
+      "scene_id": 6
+    },
+    {
+      "word": "meal",
+      "start": 24.713,
+      "end": 24.984,
+      "scene_id": 6
+    },
+    {
+      "word": "Let",
+      "start": 25.323,
+      "end": 25.5,
+      "scene_id": 6
+    },
+    {
+      "word": "us",
+      "start": 25.512,
+      "end": 25.606,
+      "scene_id": 6
+    },
+    {
+      "word": "know",
+      "start": 25.618,
+      "end": 25.724,
+      "scene_id": 6
+    },
+    {
+      "word": "below",
+      "start": 25.736,
+      "end": 26.102,
+      "scene_id": 6
+    },
+    {
+      "word": "Follow",
+      "start": 26.444,
+      "end": 26.786,
+      "scene_id": 6
+    },
+    {
+      "word": "for",
+      "start": 26.797,
+      "end": 26.951,
+      "scene_id": 6
+    },
+    {
+      "word": "daily",
+      "start": 26.962,
+      "end": 27.257,
+      "scene_id": 6
+    },
+    {
+      "word": "science",
+      "start": 27.269,
+      "end": 27.646,
+      "scene_id": 6
+    },
+    {
+      "word": "secrets",
+      "start": 27.658,
+      "end": 28.142,
       "scene_id": 6
     }
   ]

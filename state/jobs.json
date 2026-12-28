@@ -34,6 +34,40 @@
       "youtube_video_id": null,
       "youtube_url": null,
       "published_at_utc": null
+    },
+    {
+      "job_id": "job-2026-12-28-0366a9",
+      "date": "2026-12-28",
+      "created_at_utc": "2026-12-28T07:48:45.589966+00:00",
+      "updated_at_utc": "2026-12-28T07:48:45.589986+00:00",
+      "status": "PENDING_APPROVAL",
+      "drive_file_id": "1UBQht5vGwEqe3rFQcd32acT54Tqaa8y4",
+      "drive_web_link": "https://drive.google.com/file/d/1UBQht5vGwEqe3rFQcd32acT54Tqaa8y4/view?usp=drivesdk",
+      "title": "Why Airplane Food Tastes So Weird! ✈️ #Shorts #Science",
+      "description": "Ever wondered why airplane food tastes like cardboard? The secret isn't bad cooking—it is actually your own senses playing tricks on you at 35,000 feet! \n\nDrop a comment if you love or hate airplane meals!\n\n#Shorts #Science #Facts #Explained",
+      "tags": [
+        "science",
+        "airplane food",
+        "everyday science",
+        "physics",
+        "psychology",
+        "shorts",
+        "facts",
+        "explained"
+      ],
+      "topic_category": "everyday_science",
+      "hook_style": "shocking_question",
+      "target_duration_sec": 29,
+      "recommended_publish_at": "2026-12-28T13:00:00Z",
+      "publish_slot_pkt": "18:00",
+      "email_subject": "[Daily Reel 2026-12-28] Ready to Publish — Why Airplane Food Tastes So Weird! ✈️  #Science",
+      "email_message_id": "<179844412309.3471.4495862658348391060@daily-shorts-factory.local>",
+      "latest_bot_message_id": "<179844412309.3471.4495862658348391060@daily-shorts-factory.local>",
+      "processed_reply_message_ids": [],
+      "revision_count": 0,
+      "youtube_video_id": null,
+      "youtube_url": null,
+      "published_at_utc": null
     }
   ]
 }
