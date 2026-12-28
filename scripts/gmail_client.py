@@ -177,9 +177,14 @@ def parse_reply_command(reply_text: str) -> dict[str, str] | None:
 
 
 def find_reply_for_job(job: dict[str, Any]) -> dict[str, Any] | None:
-    """Check Gmail inbox via IMAP for a human reply to a pending job's email thread."""
+    """Check Gmail inbox via IMAP for a human reply to a pending job's exact email thread."""
     user, app_pw, _ = _gmail_creds()
-    target_msg_id = (job.get("email_message_id") or "").strip()
+    tracked_msg_ids = {
+        mid.strip()
+        for mid in (job.get("email_message_id"), job.get("latest_bot_message_id"))
+        if mid and mid.strip()
+    }
+    expected_subj = re.sub(r"^(?:re:\s*)+", "", (job.get("email_subject") or "").strip(), flags=re.IGNORECASE).lower()
     date_tag = f"[Daily Reel {job.get('date', '')}]"
     processed_ids = set(job.get("processed_reply_message_ids") or [])
 
@@ -211,14 +216,22 @@ def find_reply_for_job(job: dict[str, Any]) -> dict[str, Any] | None:
             if reply_msg_id and reply_msg_id in processed_ids:
                 continue
 
-            # Confirm thread match via In-Reply-To / References OR exact [Daily Reel YYYY-MM-DD] subject
+            # Strict thread match: if In-Reply-To/References headers exist, require
+            # matching this job's exact Message-ID; otherwise fall back to exact full subject
             in_reply_to = (parsed.get("In-Reply-To") or "").strip()
             references = (parsed.get("References") or "").strip()
             subject = _decode_mime_header(parsed.get("Subject", ""))
-            thread_matches = (
-                (target_msg_id and (target_msg_id in in_reply_to or target_msg_id in references))
-                or (date_tag.lower() in subject.lower())
-            )
+            norm_subj = re.sub(r"^(?:re:\s*)+", "", subject.strip(), flags=re.IGNORECASE).lower()
+
+            if in_reply_to or references:
+                thread_matches = any(
+                    mid in in_reply_to or mid in references for mid in tracked_msg_ids
+                )
+            elif expected_subj:
+                thread_matches = norm_subj == expected_subj
+            else:
+                thread_matches = date_tag.lower() in norm_subj
+
             if not thread_matches:
                 continue
 
