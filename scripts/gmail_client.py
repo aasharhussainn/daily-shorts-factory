@@ -203,42 +203,93 @@ def _extract_option_numbers(raw_args: str) -> list[int]:
     return nums
 
 
-def parse_reply_command(reply_text: str) -> dict[str, Any] | None:
-    """Parse batch commands (PICK, PICK NOW, PREVIEW) and single commands (APPROVE, APPROVE NOW, EDIT:)."""
-    clean = _strip_quoted_reply(reply_text)
-    if not clean:
-        return None
-    first_nonempty = next((ln.strip() for ln in clean.splitlines() if ln.strip()), "")
-    upper = first_nonempty.upper()
+def _parse_single_line_command(line: str, full_clean_text: str) -> dict[str, Any] | None:
+    upper = line.upper()
 
-    # Batch commands (Stage 2 Daily Pitch replies)
-    m_pick_now = re.match(r"^PICK\s+NOW\b[:\s]*(.*)$", first_nonempty, flags=re.IGNORECASE)
+    # Long-form custom topic commands (check before generic LONG!)
+    m_lc_now = re.match(r"^LONG\s+CUSTOM\s+NOW\s*:\s*(.+)$", line, flags=re.IGNORECASE)
+    if m_lc_now and m_lc_now.group(1).strip():
+        return {"command": "LONG_CUSTOM_NOW", "picks": [], "topic": m_lc_now.group(1).strip(), "feedback": ""}
+
+    m_lc_prev = re.match(r"^LONG\s+CUSTOM\s+PREVIEW\s*:\s*(.+)$", line, flags=re.IGNORECASE)
+    if m_lc_prev and m_lc_prev.group(1).strip():
+        return {"command": "LONG_CUSTOM_PREVIEW", "picks": [], "topic": m_lc_prev.group(1).strip(), "feedback": ""}
+
+    m_lc = re.match(r"^LONG\s+CUSTOM\s*:\s*(.+)$", line, flags=re.IGNORECASE)
+    if m_lc and m_lc.group(1).strip():
+        return {"command": "LONG_CUSTOM", "picks": [], "topic": m_lc.group(1).strip(), "feedback": ""}
+
+    # Long-form numbered picks (accepts `LONG 1, 4` or `LONG L1, L4`)
+    m_l_now = re.match(r"^LONG\s+NOW\b[:\s]*(.*)$", line, flags=re.IGNORECASE)
+    if m_l_now:
+        picks = _extract_option_numbers(m_l_now.group(1))
+        if picks:
+            return {"command": "LONG_NOW", "picks": picks, "topic": "", "feedback": ""}
+
+    m_l_prev = re.match(r"^LONG\s+PREVIEW\b[:\s]*(.*)$", line, flags=re.IGNORECASE)
+    if m_l_prev:
+        picks = _extract_option_numbers(m_l_prev.group(1))
+        if picks:
+            return {"command": "LONG_PREVIEW", "picks": picks, "topic": "", "feedback": ""}
+
+    m_l = re.match(r"^LONG\b[:\s]*(.*)$", line, flags=re.IGNORECASE)
+    if m_l:
+        picks = _extract_option_numbers(m_l.group(1))
+        if picks:
+            return {"command": "LONG", "picks": picks, "topic": "", "feedback": ""}
+
+    # Shorts batch commands
+    m_pick_now = re.match(r"^PICK\s+NOW\b[:\s]*(.*)$", line, flags=re.IGNORECASE)
     if m_pick_now:
         picks = _extract_option_numbers(m_pick_now.group(1))
         if picks:
-            return {"command": "PICK_NOW", "picks": picks, "feedback": ""}
+            return {"command": "PICK_NOW", "picks": picks, "topic": "", "feedback": ""}
 
-    m_pick = re.match(r"^PICK\b[:\s]*(.*)$", first_nonempty, flags=re.IGNORECASE)
+    m_pick = re.match(r"^PICK\b[:\s]*(.*)$", line, flags=re.IGNORECASE)
     if m_pick:
         picks = _extract_option_numbers(m_pick.group(1))
         if picks:
-            return {"command": "PICK", "picks": picks, "feedback": ""}
+            return {"command": "PICK", "picks": picks, "topic": "", "feedback": ""}
 
-    m_preview = re.match(r"^PREVIEW\b[:\s]*(.*)$", first_nonempty, flags=re.IGNORECASE)
+    m_preview = re.match(r"^PREVIEW\b[:\s]*(.*)$", line, flags=re.IGNORECASE)
     if m_preview:
         picks = _extract_option_numbers(m_preview.group(1))
         if picks:
-            return {"command": "PREVIEW", "picks": picks, "feedback": ""}
+            return {"command": "PREVIEW", "picks": picks, "topic": "", "feedback": ""}
 
-    # Legacy & single-video PREVIEW follow-up commands
+    # Single-video approval & edit commands
     if re.match(r"^APPROVE\s+NOW\b", upper):
-        return {"command": "APPROVE_NOW", "picks": [], "feedback": ""}
+        return {"command": "APPROVE_NOW", "picks": [], "topic": "", "feedback": ""}
     if re.match(r"^APPROVE\b", upper):
-        return {"command": "APPROVE", "picks": [], "feedback": ""}
-    m_edit = re.match(r"^EDIT\s*:\s*(.+)$", clean, flags=re.IGNORECASE | re.DOTALL)
+        return {"command": "APPROVE", "picks": [], "topic": "", "feedback": ""}
+    m_edit = re.match(r"^EDIT\s*:\s*(.+)$", full_clean_text, flags=re.IGNORECASE | re.DOTALL)
     if m_edit:
-        return {"command": "EDIT", "picks": [], "feedback": m_edit.group(1).strip()}
+        return {"command": "EDIT", "picks": [], "topic": "", "feedback": m_edit.group(1).strip()}
     return None
+
+
+def parse_reply_commands(reply_text: str) -> list[dict[str, Any]]:
+    """Parse one or more commands from a reply email (supports combining PICK + LONG on separate lines!)."""
+    clean = _strip_quoted_reply(reply_text)
+    if not clean:
+        return []
+    commands: list[dict[str, Any]] = []
+    for raw_line in clean.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        cmd = _parse_single_line_command(line, clean)
+        if cmd:
+            commands.append(cmd)
+            if cmd["command"] == "EDIT":
+                break
+    return commands
+
+
+def parse_reply_command(reply_text: str) -> dict[str, Any] | None:
+    """Return the first parsed command from a reply email (backward-compatible helper)."""
+    cmds = parse_reply_commands(reply_text)
+    return cmds[0] if cmds else None
 
 
 def _search_imap_replies_for_thread(
@@ -276,8 +327,6 @@ def _search_imap_replies_for_thread(
             if reply_msg_id and reply_msg_id in processed_ids:
                 continue
 
-            # Strict thread match: require matching tracked Message-ID when headers exist,
-            # otherwise match exact normalized subject
             in_reply_to = (parsed.get("In-Reply-To") or "").strip()
             references = (parsed.get("References") or "").strip()
             subject = _decode_mime_header(parsed.get("Subject", ""))
@@ -296,15 +345,16 @@ def _search_imap_replies_for_thread(
                 continue
 
             body = _extract_plain_body(parsed)
-            cmd = parse_reply_command(body)
-            if cmd and cmd["command"] in allowed_commands:
+            cmds = [c for c in parse_reply_commands(body) if c["command"] in allowed_commands]
+            if cmds:
                 date_hdr = parsed.get("Date", "")
                 try:
                     dt_iso = parsedate_to_datetime(date_hdr).isoformat()
                 except Exception:
                     dt_iso = ""
                 return {
-                    **cmd,
+                    **cmds[0],
+                    "commands": cmds,
                     "reply_message_id": reply_msg_id,
                     "reply_subject": subject,
                     "reply_date": dt_iso,
@@ -322,7 +372,7 @@ def find_reply_for_job(job: dict[str, Any]) -> dict[str, Any] | None:
     expected_subj = re.sub(
         r"^(?:re:\s*)+", "", (job.get("email_subject") or "").strip(), flags=re.IGNORECASE
     ).lower()
-    date_tag = f"[Daily Reel {job.get('date', '')}"
+    date_tag = f"[Daily Long {job.get('date', '')}" if job.get("format") == "longform" else f"[Daily Reel {job.get('date', '')}"
     processed_ids = set(job.get("processed_reply_message_ids") or [])
     return _search_imap_replies_for_thread(
         search_tag=date_tag,
@@ -334,7 +384,7 @@ def find_reply_for_job(job: dict[str, Any]) -> dict[str, Any] | None:
 
 
 def find_reply_for_batch(batch: dict[str, Any]) -> dict[str, Any] | None:
-    """Check Gmail inbox via IMAP for PICK / PICK NOW / PREVIEW reply to a Daily Pitch batch."""
+    """Check Gmail inbox via IMAP for PICK / PREVIEW / LONG / LONG CUSTOM replies on a Daily Pitch."""
     tracked_msg_ids = {
         mid.strip()
         for mid in (batch.get("email_message_id"), batch.get("latest_bot_message_id"))
@@ -350,5 +400,15 @@ def find_reply_for_batch(batch: dict[str, Any]) -> dict[str, Any] | None:
         tracked_msg_ids=tracked_msg_ids,
         expected_subj=expected_subj,
         processed_ids=processed_ids,
-        allowed_commands={"PICK", "PICK_NOW", "PREVIEW"},
+        allowed_commands={
+            "PICK",
+            "PICK_NOW",
+            "PREVIEW",
+            "LONG",
+            "LONG_NOW",
+            "LONG_PREVIEW",
+            "LONG_CUSTOM",
+            "LONG_CUSTOM_NOW",
+            "LONG_CUSTOM_PREVIEW",
+        },
     )

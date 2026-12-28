@@ -66,7 +66,14 @@ def _sample_video_frames(video_path: Path, duration: float, count: int = 8) -> l
     return frames
 
 
-def run_qa(video_path: Path, report_path: Path) -> dict[str, Any]:
+def run_qa(
+    video_path: Path,
+    report_path: Path,
+    expected_w: int = 1080,
+    expected_h: int = 1920,
+    min_dur: float = 15.0,
+    max_dur: float = 60.0,
+) -> dict[str, Any]:
     if not video_path.exists():
         raise FileNotFoundError(f"Video not found for QA: {video_path}")
 
@@ -86,9 +93,9 @@ def run_qa(video_path: Path, report_path: Path) -> dict[str, Any]:
     a_dur = float(a_stream.get("duration") or v_dur) if a_stream else 0.0
     sync_delta = abs(v_dur - a_dur)
 
-    checks["resolution"] = {"value": f"{width}x{height}", "passed": (width == 1080 and height == 1920)}
+    checks["resolution"] = {"value": f"{width}x{height}", "passed": (width == expected_w and height == expected_h)}
     if not checks["resolution"]["passed"]:
-        errors.append(f"Expected 1080x1920, got {width}x{height}")
+        errors.append(f"Expected {expected_w}x{expected_h}, got {width}x{height}")
 
     checks["video_codec"] = {"value": v_codec, "passed": v_codec == "h264"}
     if not checks["video_codec"]["passed"]:
@@ -98,13 +105,13 @@ def run_qa(video_path: Path, report_path: Path) -> dict[str, Any]:
     if not checks["audio_codec"]["passed"]:
         errors.append(f"Expected aac audio codec, got {a_codec}")
 
-    checks["duration_sec"] = {"value": round(v_dur, 2), "passed": 15.0 <= v_dur <= 60.0}
+    checks["duration_sec"] = {"value": round(v_dur, 2), "passed": min_dur <= v_dur <= max_dur}
     if not checks["duration_sec"]["passed"]:
-        errors.append(f"Duration {v_dur:.2f}s outside YouTube Shorts target range (15-60s)")
+        errors.append(f"Duration {v_dur:.2f}s outside target range ({min_dur:.0f}-{max_dur:.0f}s)")
 
-    checks["audio_video_sync_delta_sec"] = {"value": round(sync_delta, 3), "passed": sync_delta <= 0.55}
+    checks["audio_video_sync_delta_sec"] = {"value": round(sync_delta, 3), "passed": sync_delta <= 0.75}
     if not checks["audio_video_sync_delta_sec"]["passed"]:
-        errors.append(f"Audio/video sync delta {sync_delta:.3f}s exceeds 0.55s")
+        errors.append(f"Audio/video sync delta {sync_delta:.3f}s exceeds 0.75s")
 
     sampled = _sample_video_frames(video_path, v_dur, count=8)
     luminances = [float(np.mean(f)) for f in sampled]

@@ -132,11 +132,164 @@ def _fetch_pixabay_media(query: str, media_dir: Path) -> tuple[str, Path] | None
     return None
 
 
-def _fetch_wikimedia_photo(query: str, media_dir: Path) -> tuple[Path | None, bool]:
+_WIKI_SKIP_TOKENS = (
+    "icon",
+    "logo",
+    "flag_of",
+    "commons-logo",
+    "wiki",
+    "symbol",
+    "stub",
+    "ambox",
+    "edit-clear",
+    "question_book",
+    "crystal_clear",
+    "padlock",
+    "nuvola",
+)
+
+
+def _is_good_doc_image_title(title: str) -> bool:
+    low = (title or "").lower()
+    if not (low.endswith(".jpg") or low.endswith(".jpeg") or low.endswith(".png")):
+        return False
+    return not any(tok in low for tok in _WIKI_SKIP_TOKENS)
+
+
+def _fetch_wikipedia_article_photo(
+    query: str,
+    media_dir: Path,
+    prefer_landscape: bool = False,
+    used_urls: set[str] | None = None,
+) -> tuple[Path | None, str, bool]:
+    """Fetch a curated documentary photograph directly from English Wikipedia articles (100% free, zero API key).
+
+    Returns (path_or_none, credit_str, network_ok).
+    """
+    used = used_urls if used_urls is not None else set()
+    try:
+        # Step 1: Search Wikipedia for matching encyclopedia articles
+        s_resp = requests.get(
+            "https://en.wikipedia.org/w/api.php",
+            headers={"User-Agent": USER_AGENT},
+            params={
+                "action": "query",
+                "format": "json",
+                "list": "search",
+                "srsearch": query,
+                "srlimit": 4,
+            },
+            timeout=10,
+        )
+        if s_resp.status_code != 200:
+            return None, "", True
+        hits = (s_resp.json().get("query") or {}).get("search") or []
+        if not hits:
+            return None, "", True
+
+        titles = [h["title"] for h in hits if h.get("title")]
+
+        # Step 2: Grab high-res lead pageimages for those exact Wikipedia articles
+        p_resp = requests.get(
+            "https://en.wikipedia.org/w/api.php",
+            headers={"User-Agent": USER_AGENT},
+            params={
+                "action": "query",
+                "format": "json",
+                "titles": "|".join(titles),
+                "prop": "pageimages|images",
+                "piprop": "thumbnail|name",
+                "pithumbsize": 1600,
+                "imlimit": 12,
+                "redirects": 1,
+            },
+            timeout=10,
+        )
+        if p_resp.status_code != 200:
+            return None, "", True
+        pages = (p_resp.json().get("query") or {}).get("pages") or {}
+
+        candidates: list[tuple[float, str, str]] = []
+        extra_file_titles: list[str] = []
+
+        for page in pages.values():
+            page_title = str(page.get("title") or query)
+            thumb = page.get("thumbnail") or {}
+            img_name = str(page.get("pageimage") or "")
+            if thumb.get("source") and _is_good_doc_image_title(img_name or thumb["source"]):
+                w = int(thumb.get("width") or 0)
+                h = int(thumb.get("height") or 0)
+                url = str(thumb["source"])
+                if w >= 600 and h >= 420 and url not in used:
+                    aspect_bonus = 1.4 if (prefer_landscape and w >= h) else 1.0
+                    candidates.append((w * h * aspect_bonus, url, f"Wikipedia: {page_title}"))
+            for im in (page.get("images") or []):
+                ft = str(im.get("title") or "")
+                if _is_good_doc_image_title(ft) and len(extra_file_titles) < 12:
+                    extra_file_titles.append(ft)
+
+        # Step 3: If lead pageimage was already used or unavailable, inspect curated article images
+        if (not candidates or len(candidates) < 2) and extra_file_titles:
+            i_resp = requests.get(
+                "https://en.wikipedia.org/w/api.php",
+                headers={"User-Agent": USER_AGENT},
+                params={
+                    "action": "query",
+                    "format": "json",
+                    "titles": "|".join(extra_file_titles[:10]),
+                    "prop": "imageinfo",
+                    "iiprop": "url|size|mime",
+                    "iiurlwidth": 1600,
+                },
+                timeout=10,
+            )
+            if i_resp.status_code == 200:
+                ipages = (i_resp.json().get("query") or {}).get("pages") or {}
+                for ip in ipages.values():
+                    infos = ip.get("imageinfo") or []
+                    if not infos:
+                        continue
+                    info = infos[0]
+                    mime = info.get("mime", "")
+                    w = int(info.get("width") or 0)
+                    h = int(info.get("height") or 0)
+                    url = str(info.get("thumburl") or info.get("url") or "")
+                    if mime not in ("image/jpeg", "image/png") or w < 650 or h < 450 or not url or url in used:
+                        continue
+                    aspect_bonus = 1.4 if (prefer_landscape and w >= h) else 1.0
+                    clean_name = str(ip.get("title") or "").replace("File:", "")[:60]
+                    candidates.append((w * h * aspect_bonus, url, f"Wikimedia/Wikipedia: {clean_name}"))
+
+        candidates.sort(key=lambda x: x[0], reverse=True)
+        for _, url, credit in candidates[:4]:
+            out = media_dir / f"wikipedia_{_slug(query)}_{hashlib.md5(url.encode()).hexdigest()[:6]}.jpg"
+            if _download_file(url, out, timeout=15):
+                try:
+                    with Image.open(out) as im:
+                        im.verify()
+                    used.add(url)
+                    return out, credit, True
+                except Exception:
+                    out.unlink(missing_ok=True)
+    except requests.RequestException as exc:
+        print(f"[media] Wikipedia network unavailable ({exc})")
+        return None, "", False
+    except Exception as exc:
+        print(f"[media] Wikipedia lookup skipped for '{query}': {exc}")
+    return None, "", True
+
+
+def _fetch_wikimedia_photo(
+    query: str,
+    media_dir: Path,
+    prefer_landscape: bool = False,
+    used_urls: set[str] | None = None,
+) -> tuple[Path | None, str, bool]:
     """Fetch a real documentary photograph from Wikimedia Commons (100% free, zero API key).
 
-    Returns (path_or_none, network_ok). Tries full query then shorter 2-word/1-word queries.
+    Returns (path_or_none, credit_str, network_ok). Tries full query then shorter 2-word/1-word queries.
     """
+    used = used_urls if used_urls is not None else set()
     tokens = [t for t in query.strip().split() if len(t) > 2]
     attempts = [query]
     if len(tokens) >= 2:
@@ -160,10 +313,10 @@ def _fetch_wikimedia_photo(query: str, media_dir: Path) -> tuple[Path | None, bo
                     "generator": "search",
                     "gsrsearch": f"{q} filetype:bitmap",
                     "gsrnamespace": 6,
-                    "gsrlimit": 10,
+                    "gsrlimit": 12,
                     "prop": "imageinfo",
                     "iiprop": "url|size|mime",
-                    "iiurlwidth": 1280,
+                    "iiurlwidth": 1600,
                 },
                 timeout=10,
             )
@@ -172,6 +325,9 @@ def _fetch_wikimedia_photo(query: str, media_dir: Path) -> tuple[Path | None, bo
             pages = (resp.json().get("query") or {}).get("pages") or {}
             candidates = []
             for p in pages.values():
+                title = str(p.get("title") or "")
+                if not _is_good_doc_image_title(title):
+                    continue
                 infos = p.get("imageinfo") or []
                 if not infos:
                     continue
@@ -181,28 +337,37 @@ def _fetch_wikimedia_photo(query: str, media_dir: Path) -> tuple[Path | None, bo
                 h = int(info.get("height") or 0)
                 if mime not in ("image/jpeg", "image/png") or w < 600 or h < 450:
                     continue
-                thumb = info.get("thumburl") or info.get("url")
-                if thumb:
-                    candidates.append((w * h, thumb))
-            candidates.sort(reverse=True)
-            for _, url in candidates[:3]:
-                out = media_dir / f"wiki_{_slug(q)}.jpg"
+                thumb = str(info.get("thumburl") or info.get("url") or "")
+                if thumb and thumb not in used:
+                    aspect_bonus = 1.4 if (prefer_landscape and w >= h) else 1.0
+                    clean_name = title.replace("File:", "")[:60]
+                    candidates.append((w * h * aspect_bonus, thumb, f"Wikimedia Commons: {clean_name}"))
+            candidates.sort(key=lambda x: x[0], reverse=True)
+            for _, url, credit in candidates[:4]:
+                out = media_dir / f"wiki_{_slug(q)}_{hashlib.md5(url.encode()).hexdigest()[:6]}.jpg"
                 if _download_file(url, out, timeout=15):
                     try:
                         with Image.open(out) as im:
                             im.verify()
-                        return out, True
+                        used.add(url)
+                        return out, credit, True
                     except Exception:
                         out.unlink(missing_ok=True)
         except requests.RequestException as exc:
             print(f"[media] Wikimedia network unavailable ({exc})")
-            return None, False
+            return None, "", False
         except Exception as exc:
             print(f"[media] Wikimedia lookup skipped for '{q}': {exc}")
-    return None, True
+    return None, "", True
 
 
-def generate_editorial_backdrop(query: str, scene_id: int, out_path: Path) -> Path:
+def generate_editorial_backdrop(
+    query: str,
+    scene_id: int,
+    out_path: Path,
+    width: int = 1280,
+    height: int = 2160,
+) -> Path:
     """Create a richly textured editorial documentary desk/studio backdrop when offline."""
     seed = int(hashlib.md5(f"{query}_{scene_id}".encode()).hexdigest()[:8], 16)
     rng = np.random.default_rng(seed)
@@ -218,7 +383,7 @@ def generate_editorial_backdrop(query: str, scene_id: int, out_path: Path) -> Pa
     ]
     c_dark, c_mid, c_accent = palettes[(scene_id - 1) % len(palettes)]
 
-    w, h = 1280, 2160  # Oversized for smooth Ken Burns pan/zoom!
+    w, h = width, height
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     cx = w * (0.35 + 0.3 * ((seed % 100) / 100.0))
     cy = h * (0.28 + 0.25 * (((seed // 100) % 100) / 100.0))
@@ -264,8 +429,8 @@ def generate_editorial_backdrop(query: str, scene_id: int, out_path: Path) -> Pa
     bokeh = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     bdraw = ImageDraw.Draw(bokeh)
     for _ in range(9):
-        bx = int(rng.integers(80, w - 80))
-        by = int(rng.integers(120, h - 120))
+        bx = int(rng.integers(80, max(81, w - 80)))
+        by = int(rng.integers(120, max(121, h - 120)))
         br = int(rng.integers(40, 140))
         bdraw.ellipse(
             [bx - br, by - br, bx + br, by + br],
@@ -287,38 +452,90 @@ def fetch_scene_media(
     media_dir: Path,
     mock: bool = False,
 ) -> dict[str, Any]:
-    """Return {'type': 'video'|'image', 'path': Path, 'source': str} for a scene."""
+    """Return {'type': 'video'|'image', 'path': Path, 'source': str, 'credit': str} for a Short scene."""
     global _WIKIMEDIA_AVAILABLE
     media_dir.mkdir(parents=True, exist_ok=True)
     scene_id = int(scene.get("scene_id", 1))
     query = str(scene.get("visual_query") or "world map documentary")
 
-    # Try real stock video & Wikimedia Commons real documentary photos
+    # 1. Try real stock video (optional free Pexels/Pixabay keys)
     if not mock:
         vid = _fetch_pexels_video(query, media_dir)
         if vid:
             print(f"[media] Scene {scene_id}: fetched real Pexels B-roll video ({vid.name})")
-            return {"type": "video", "path": vid, "source": "pexels_video"}
+            return {"type": "video", "path": vid, "source": "pexels_video", "credit": "Pexels"}
 
         pb = _fetch_pixabay_media(query, media_dir)
         if pb:
             mtype, mpath = pb
             print(f"[media] Scene {scene_id}: fetched real Pixabay {mtype} ({mpath.name})")
-            return {"type": mtype, "path": mpath, "source": f"pixabay_{mtype}"}
+            return {"type": mtype, "path": mpath, "source": f"pixabay_{mtype}", "credit": "Pixabay"}
 
-    # Try Wikimedia Commons real documentary photography (zero API key!)
+    # 2. Try curated English Wikipedia article photos (100% free, zero API key!)
     if _WIKIMEDIA_AVAILABLE:
-        wiki, net_ok = _fetch_wikimedia_photo(query, media_dir)
+        wp, credit, net_ok = _fetch_wikipedia_article_photo(query, media_dir, prefer_landscape=False)
+        if not net_ok:
+            _WIKIMEDIA_AVAILABLE = False
+        if wp:
+            print(f"[media] Scene {scene_id}: fetched real Wikipedia photo ({wp.name})")
+            return {"type": "image", "path": wp, "source": "wikipedia", "credit": credit}
+
+    # 3. Try Wikimedia Commons search (100% free, zero API key!)
+    if _WIKIMEDIA_AVAILABLE:
+        wiki, credit, net_ok = _fetch_wikimedia_photo(query, media_dir, prefer_landscape=False)
         if not net_ok:
             _WIKIMEDIA_AVAILABLE = False
         if wiki:
             print(f"[media] Scene {scene_id}: fetched real Wikimedia Commons photo ({wiki.name})")
-            return {"type": "image", "path": wiki, "source": "wikimedia_commons"}
+            return {"type": "image", "path": wiki, "source": "wikimedia_commons", "credit": credit}
 
     fallback = media_dir / f"editorial_bg_{scene_id:02d}.jpg"
     generate_editorial_backdrop(query, scene_id, fallback)
     print(f"[media] Scene {scene_id}: generated editorial documentary studio backdrop ({fallback.name})")
-    return {"type": "image", "path": fallback, "source": "editorial_studio"}
+    return {"type": "image", "path": fallback, "source": "editorial_studio", "credit": ""}
+
+
+def fetch_longform_beat_media(
+    query: str,
+    beat_idx: int,
+    media_dir: Path,
+    used_urls: set[str],
+    mock: bool = False,
+) -> dict[str, Any]:
+    """Fetch a crisp 16:9-friendly real documentary photo for a long-form beat (Wikipedia -> Wikimedia -> Studio)."""
+    global _WIKIMEDIA_AVAILABLE
+    media_dir.mkdir(parents=True, exist_ok=True)
+
+    # 1. Curated Wikipedia Article photo (100% free, zero API key, highest topic accuracy!)
+    if _WIKIMEDIA_AVAILABLE:
+        wp, credit, net_ok = _fetch_wikipedia_article_photo(
+            query, media_dir, prefer_landscape=True, used_urls=used_urls
+        )
+        if not net_ok:
+            _WIKIMEDIA_AVAILABLE = False
+        if wp:
+            return {"type": "image", "path": wp, "source": "wikipedia", "credit": credit}
+
+    # 2. Wikimedia Commons high-res landscape documentary photo (100% free, zero API key!)
+    if _WIKIMEDIA_AVAILABLE:
+        wiki, credit, net_ok = _fetch_wikimedia_photo(
+            query, media_dir, prefer_landscape=True, used_urls=used_urls
+        )
+        if not net_ok:
+            _WIKIMEDIA_AVAILABLE = False
+        if wiki:
+            return {"type": "image", "path": wiki, "source": "wikimedia_commons", "credit": credit}
+
+    # 3. Optional free Pixabay photo if configured
+    if not mock:
+        pb = _fetch_pixabay_media(query, media_dir)
+        if pb and pb[0] == "image":
+            return {"type": "image", "path": pb[1], "source": "pixabay_image", "credit": "Pixabay"}
+
+    # 4. Crisp 16:9 editorial documentary backdrop fallback
+    fallback = media_dir / f"editorial_16x9_{beat_idx:03d}.jpg"
+    generate_editorial_backdrop(query, beat_idx, fallback, width=1920, height=1080)
+    return {"type": "image", "path": fallback, "source": "editorial_studio", "credit": ""}
 
 
 def extract_video_frames(video_path: Path, fps: int, num_frames: int) -> list[Image.Image]:

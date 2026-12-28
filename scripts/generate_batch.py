@@ -76,8 +76,11 @@ def _collect_previous_topics() -> list[str]:
             for opt in bdata.get("options", []):
                 _add(opt.get("youtube_title"))
                 _add(opt.get("cover_hook"))
+            for lopt in bdata.get("longform_options", []):
+                _add(lopt.get("title"))
+                _add(lopt.get("topic"))
 
-    return titles[-80:]
+    return titles[-120:]
 
 
 def _build_wave_prompt(
@@ -618,10 +621,120 @@ def _normalize_option(opt: dict[str, Any], opt_num: int, niche_code: str, niche_
     return out
 
 
+LONGFORM_SIX_NICHES: list[tuple[str, str, str]] = [
+    ("geopolitics_world", "Geopolitics / World", "How countries rise, hidden trade routes, borders, global power shifts"),
+    ("weird_history", "Untold History", "Gripping real historical events, empires, disasters, and turning points"),
+    ("everyday_science", "Deep Science", "Big scientific breakthroughs, natural phenomena, and engineering marvels"),
+    ("psychology_mind", "Human Psychology", "Famous psychology experiments, mass behavior, manipulation, and brain science"),
+    ("mysteries_explained", "Real Mysteries", "Real-world unsolved/solved mysteries investigated with hard evidence"),
+    ("tech_space", "Space & Tech", "Space missions, mega-projects, AI, internet infrastructure, and future tech"),
+]
+
+
+def _build_longform_pitch_prompt(avoid_titles: list[str], memory: dict[str, Any]) -> str:
+    niche_lines = "\n".join(
+        f"  - Option L{idx + 1}: topic_category=`{code}` ({label}) — {desc}"
+        for idx, (code, label, desc) in enumerate(LONGFORM_SIX_NICHES)
+    )
+    return f"""You are a YouTube growth strategist & documentary showrunner (Dhruv Rathee / Johnny Harris / Fern style).
+
+TASK:
+Pitch **6 viral, binge-worthy 14 to 17 minute YouTube Documentary topics** — one per niche below — designed for high Click-Through Rate (CTR) and strong Wikipedia/Wikimedia historical photo coverage:
+{niche_lines}
+
+PREVIOUSLY USED TOPICS (STRICTLY DO NOT REPEAT):
+{json.dumps(avoid_titles[-60:], indent=2)}
+
+CHANNEL INSIGHTS:
+Top niches so far: {json.dumps(memory.get('top_topics', []))}
+
+Return ONLY valid JSON:
+{{
+  "longform_options": [
+    {{
+      "option_number": 1,
+      "topic_category": "geopolitics_world",
+      "sub_niche_label": "Geopolitics / World",
+      "title": "High-CTR documentary title under 68 chars",
+      "topic": "Clear full topic description for the script writer",
+      "thumbnail_hook": "3 TO 4 BOLD WORDS",
+      "one_line_hook": "Curiosity-gap 1-sentence hook explaining why viewers must watch.",
+      "chapter_preview": ["Ch 1: ...", "Ch 2: ...", "Ch 3: ...", "Ch 4: ...", "Ch 5: ..."]
+    }}
+  ]
+}}
+"""
+
+
+def _mock_six_longform_options() -> list[dict[str, Any]]:
+    return [
+        {
+            "option_number": 1,
+            "topic_category": "geopolitics_world",
+            "sub_niche_label": "Geopolitics / World",
+            "title": "How Singapore Went From Slums to Riches (Full Documentary)",
+            "topic": "How Singapore transformed from a poor resource-less island in 1965 into one of the richest nations on Earth",
+            "thumbnail_hook": "SLUMS TO BILLIONS",
+            "one_line_hook": "Zero oil, zero gold, not even fresh water—how did Singapore pull off history's greatest economic miracle?",
+            "chapter_preview": ["1965 Breakup", "Zero-Corruption Plan", "World Trade Choke Point", "Housing Revolution", "Lessons Today"],
+        },
+        {
+            "option_number": 2,
+            "topic_category": "weird_history",
+            "sub_niche_label": "Untold History",
+            "title": "The Real Story of Chernobyl: Minute by Minute",
+            "topic": "The complete step-by-step true story of the 1986 Chernobyl nuclear disaster and the heroes who stopped a bigger catastrophe",
+            "thumbnail_hook": "36 HOURS OF CHAOS",
+            "one_line_hook": "How a routine nighttime safety test triggered the worst nuclear disaster in human history.",
+            "chapter_preview": ["The Night Test", "Reactor 4 Explodes", "The Secret Cover-Up", "The Suicide Squad", "Ghost City Pripyat"],
+        },
+        {
+            "option_number": 3,
+            "topic_category": "everyday_science",
+            "sub_niche_label": "Deep Science",
+            "title": "Why The Deep Ocean Is Scarier Than Outer Space",
+            "topic": "Exploring the Mariana Trench, crushing ocean pressure, hydrothermal vents, and why 80% of Earth's ocean remains unmapped",
+            "thumbnail_hook": "80% STILL UNEXPLORED",
+            "one_line_hook": "More humans have walked on the Moon than reached the deepest point of our own planet.",
+            "chapter_preview": ["The Sunlight Zone", "Midnight Creatures", "Crushing Pressure", "Mariana Trench", "Hidden Underwater Mountains"],
+        },
+        {
+            "option_number": 4,
+            "topic_category": "psychology_mind",
+            "sub_niche_label": "Human Psychology",
+            "title": "How Social Media Algorithms Rewired The Human Brain",
+            "topic": "The neuroscience of dopamine loops, infinite scroll, attention spans, and how tech platforms engineer daily habits",
+            "thumbnail_hook": "THE DOPAMINE TRAP",
+            "one_line_hook": "Why you unlock your phone 100 times a day without even realizing you picked it up.",
+            "chapter_preview": ["Slot Machine Design", "Dopamine Prediction", "Shrinking Attention", "Social Comparison", "How To Reclaim Focus"],
+        },
+        {
+            "option_number": 5,
+            "topic_category": "mysteries_explained",
+            "sub_niche_label": "Real Mysteries",
+            "title": "The Real Science Behind The Bermuda Triangle",
+            "topic": "Investigating famous Bermuda Triangle disappearances like Flight 19 with modern oceanography, weather science, and aviation data",
+            "thumbnail_hook": "MYSTERY FINALLY SOLVED",
+            "one_line_hook": "For decades ships and planes vanished without a trace—until radar and ocean science revealed the truth.",
+            "chapter_preview": ["Flight 19 Vanishes", "The Legend Grows", "Rogue Waves & Gulf Stream", "Compass Myths", "Insurance Data Verdict"],
+        },
+        {
+            "option_number": 6,
+            "topic_category": "tech_space",
+            "sub_niche_label": "Space & Tech",
+            "title": "How Undersea Cables Secretly Run The Entire Internet",
+            "topic": "How 99% of global internet data travels through fragile fiber-optic cables on the ocean floor instead of satellites",
+            "thumbnail_hook": "99% UNDER THE SEA",
+            "one_line_hook": "You think your Wi-Fi comes from space—actually, 99% of the internet sits at the bottom of the ocean.",
+            "chapter_preview": ["The Satellite Myth", "Laying 1.4M km of Cable", "Shark Attacks & Anchors", "Geopolitical Choke Points", "Future of Global Data"],
+        },
+    ]
+
+
 def format_pitch_email(date_str: str, batch: dict[str, Any], memory: dict[str, Any]) -> str:
-    """Render ONE clean, mobile-readable 6-option pitch email with full scripts & reply commands."""
+    """Render ONE clean mobile-readable email with 6 Shorts + 6 Long-Form 14-17 Min Documentary options."""
     options = batch.get("options", [])
-    blocks: list[str] = []
+    short_blocks: list[str] = []
     for opt in options:
         num = opt["option_number"]
         parts = opt.get("parts") or {}
@@ -633,42 +746,69 @@ def format_pitch_email(date_str: str, batch: dict[str, Any], memory: dict[str, A
         if not full_script:
             full_script = " ".join(str(s.get("narration") or "").strip() for s in opt.get("scenes", []))
         hashtags_str = " ".join(opt.get("youtube_hashtags") or [])
-        blocks.append(
+        short_blocks.append(
             f"------------------------------------------------------------\n"
-            f"OPTION #{num} — {opt.get('sub_niche_label', opt.get('topic_category'))}\n"
+            f"SHORT #{num} — {opt.get('sub_niche_label', opt.get('topic_category'))}\n"
             f"------------------------------------------------------------\n"
             f"Title:       {opt.get('youtube_title', '')}\n"
-            f"Cover Hook:  {opt.get('cover_hook', '')} (highlight: {opt.get('cover_highlight_word', '')})\n"
+            f"Cover Hook:  {opt.get('cover_hook', '')} (gold: {opt.get('cover_highlight_word', '')})\n"
             f"1-Line Hook: {opt.get('one_line_hook', '')}\n"
             f"Hashtags:    {hashtags_str}\n\n"
             f"Full 30-Second Script:\n"
             f"{full_script}\n"
         )
 
-    all_options_text = "\n".join(blocks)
-    return f"""Good morning! Here are today's 6 original YouTube Shorts concepts for {date_str} (zero duplicate topics).
+    long_options = batch.get("longform_options", [])
+    long_blocks: list[str] = []
+    for lopt in long_options:
+        num = lopt["option_number"]
+        ch_prev = " -> ".join(lopt.get("chapter_preview") or [])
+        long_blocks.append(
+            f"------------------------------------------------------------\n"
+            f"LONG VIDEO L{num} (14–17 Min 16:9) — {lopt.get('sub_niche_label', lopt.get('topic_category'))}\n"
+            f"------------------------------------------------------------\n"
+            f"Title:          {lopt.get('title', '')}\n"
+            f"Thumbnail Hook: {lopt.get('thumbnail_hook', '')}\n"
+            f"1-Line Hook:    {lopt.get('one_line_hook', '')}\n"
+            f"Chapters:       {ch_prev}\n"
+        )
+
+    return f"""Good morning! Here are today's 6 SHORTS + 6 LONG-FORM (14–17 Min) YouTube Documentary pitches for {date_str}.
+All visuals pull free real Wikipedia & Wikimedia Commons documentary photos with zero paid tools!
 
 ============================================================
-HOW TO REPLY TO THIS EMAIL
+HOW TO REPLY (YOU CAN COMBINE SHORTS + LONG VIDEOS ON SEPARATE LINES!)
 ============================================================
-1. PICK 1, 3, 5      -> Render ONLY those videos (with auto Topic Cover Frame + cover.jpg),
-                        back up to Google Drive, and auto-schedule them spaced across today's
-                        best PKT slots (e.g., 12:00 PM, 6:00 PM, 10:00 PM PKT).
-2. PICK NOW 2, 4     -> Render and publish immediately on YouTube.
-3. PREVIEW 1, 2      -> Render and email me the MP4s, cover.jpg thumbnails, and Drive links
-                        for final approval before uploading to YouTube.
+SHORTS (9:16 + auto Topic Cover Frame & cover.jpg):
+  - PICK 1, 3, 5      -> Render & auto-schedule spaced across PKT slots (12 PM, 6 PM, 10 PM PKT)
+  - PICK NOW 2, 4     -> Render & publish immediately
+  - PREVIEW 1, 2      -> Render & email MP4s + cover.jpg thumbnails before uploading
 
-(Tip: You can pick 1, 2, 3, or all 6 — and you can reply again later on this same thread!)
+LONG-FORM 14–17 MIN DOCUMENTARIES (16:9 1080p + Wikipedia photos + music/SFX + 1280x720 thumbnail.jpg):
+  - LONG 1, 4         -> Produce BOTH full 14–17 min videos & auto-schedule at 5:00 PM & 9:00 PM PKT
+  - LONG NOW 2        -> Produce & publish immediately on YouTube
+  - LONG PREVIEW 1    -> Produce & email Drive video link + thumbnail.jpg before uploading
+  - LONG CUSTOM: <any topic>         -> Produce a full 14–17 min video on YOUR exact topic (scheduled)
+  - LONG CUSTOM NOW: <any topic>     -> Produce YOUR custom topic & publish immediately
+  - LONG CUSTOM PREVIEW: <any topic> -> Produce YOUR custom topic & send Drive preview first
+
+(Pro tip for free YouTube daily quota: up to 2 Long Videos + 3 Shorts per day fits 100% free!)
 
 Analytics Mode: {memory.get('mode', 'exploration')} | Top Topics: {', '.join(memory.get('top_topics', []))} | Primary PKT Slot: {memory.get('optimal_publish_hour_pkt', '18:00')} PKT
 
-{all_options_text}
 ============================================================
-QUICK REPLY EXAMPLES
+SECTION A — 6 YOUTUBE SHORTS OPTIONS (Reply: PICK / PICK NOW / PREVIEW)
 ============================================================
-- Reply:  PICK 1, 3, 5
-- Reply:  PICK NOW 2, 4
-- Reply:  PREVIEW 1, 2
+{"".join(short_blocks)}
+============================================================
+SECTION B — 6 LONG-FORM 14–17 MIN DOCUMENTARIES (Reply: LONG / LONG NOW / LONG PREVIEW / LONG CUSTOM:)
+============================================================
+{"".join(long_blocks)}
+============================================================
+EXAMPLE COMBINED REPLY
+============================================================
+PICK 1, 3, 5
+LONG 2, 4
 """
 
 
@@ -677,7 +817,7 @@ def generate_daily_batch(
     mock: bool = False,
     memory_override: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Generate 6 distinct Shorts across 6 sub-niches, save batches/YYYY-MM-DD.json, and send pitch email."""
+    """Generate 6 Shorts + 6 Long-Form 14-17 min pitches, save batches/YYYY-MM-DD.json, and send ONE email."""
     from scripts.drive_client import backup_batch_file, backup_state_files
     from scripts.gmail_client import send_email
 
@@ -691,16 +831,16 @@ def generate_daily_batch(
     avoid_titles = _collect_previous_topics()
 
     if mock:
-        print("[batch] Running in --mock mode: generating 6 distinct Short concepts across 6 sub-niches...")
+        print("[batch] Running in --mock mode: generating 6 Shorts + 6 Long-Form 14-17 min pitches...")
         raw_options = _mock_six_options()
+        raw_long_options = _mock_six_longform_options()
     else:
         client = GeminiClient()
         raw_options = []
-        # Generate in 2 reliable waves of 3 scripts each so free-tier Gemini never truncates JSON
         wave1_niches = SIX_SUBNICHES[:3]
         wave2_niches = SIX_SUBNICHES[3:]
 
-        print("[batch] Wave 1/2: Generating Options #1–#3 (Everyday Science, Psychology, Weird History)...")
+        print("[batch] Wave 1/3: Generating Shorts #1–#3 (Everyday Science, Psychology, Weird History)...")
         w1 = client.generate_json(
             prompt=_build_wave_prompt(wave1_niches, 1, style_guide, memory, breakdown, avoid_titles),
             temperature=0.82,
@@ -708,9 +848,8 @@ def generate_daily_batch(
         w1_opts = w1.get("options") if isinstance(w1, dict) else (w1 if isinstance(w1, list) else [])
         raw_options.extend(w1_opts[:3])
 
-        # Prevent Wave 2 from overlapping Wave 1 topics
         wave1_titles = [str(o.get("youtube_title") or "") for o in raw_options]
-        print("[batch] Wave 2/2: Generating Options #4–#6 (Tech/Space, Geopolitics, Human Body)...")
+        print("[batch] Wave 2/3: Generating Shorts #4–#6 (Tech/Space, Geopolitics, Human Body)...")
         w2 = client.generate_json(
             prompt=_build_wave_prompt(
                 wave2_niches, 4, style_guide, memory, breakdown, avoid_titles + wave1_titles
@@ -720,16 +859,42 @@ def generate_daily_batch(
         w2_opts = w2.get("options") if isinstance(w2, dict) else (w2 if isinstance(w2, list) else [])
         raw_options.extend(w2_opts[:3])
 
-    # Normalize & pad if Gemini ever returned fewer than 6
+        all_short_titles = [str(o.get("youtube_title") or "") for o in raw_options]
+        print("[batch] Wave 3/3: Generating 6 Long-Form 14–17 Min Documentary pitches (L1–L6)...")
+        w3 = client.generate_json(
+            prompt=_build_longform_pitch_prompt(avoid_titles + all_short_titles, memory),
+            temperature=0.80,
+        )
+        raw_long_options = (
+            w3.get("longform_options") if isinstance(w3, dict) else (w3 if isinstance(w3, list) else [])
+        )
+
+    # Normalize & pad Shorts
     mock_fallback = _mock_six_options()
     options: list[dict[str, Any]] = []
     for idx, (code, label, _) in enumerate(SIX_SUBNICHES):
         src = raw_options[idx] if idx < len(raw_options) else mock_fallback[idx]
         options.append(_normalize_option(src, idx + 1, code, label))
 
+    # Normalize & pad Long-Form pitches
+    mock_long_fb = _mock_six_longform_options()
+    longform_options: list[dict[str, Any]] = []
+    for idx, (code, label, _) in enumerate(LONGFORM_SIX_NICHES):
+        src = raw_long_options[idx] if idx < len(raw_long_options) else mock_long_fb[idx]
+        l_out = dict(src)
+        l_out["option_number"] = idx + 1
+        l_out["topic_category"] = l_out.get("topic_category") or code
+        l_out["sub_niche_label"] = l_out.get("sub_niche_label") or label
+        l_out["title"] = str(l_out.get("title") or mock_long_fb[idx]["title"]).strip()
+        l_out["topic"] = str(l_out.get("topic") or l_out["title"]).strip()
+        l_out["thumbnail_hook"] = str(l_out.get("thumbnail_hook") or l_out["title"][:28]).upper()
+        l_out["one_line_hook"] = str(l_out.get("one_line_hook") or "").strip()
+        l_out["chapter_preview"] = list(l_out.get("chapter_preview") or mock_long_fb[idx]["chapter_preview"])
+        longform_options.append(l_out)
+
     batch_id = f"batch-{date_val}-{uuid.uuid4().hex[:6]}"
     batch_payload = {
-        "schema_version": 2,
+        "schema_version": 3,
         "batch_id": batch_id,
         "date": date_val,
         "generated_at_utc": now_utc().isoformat(),
@@ -737,17 +902,19 @@ def generate_daily_batch(
         "optimal_publish_hour_pkt": memory.get("optimal_publish_hour_pkt", "18:00"),
         "option_count": len(options),
         "options": options,
+        "longform_option_count": len(longform_options),
+        "longform_options": longform_options,
     }
     write_json(batch_path, batch_payload)
-    print(f"[batch] Saved 6-option batch -> {batch_path}")
+    print(f"[batch] Saved 6 Shorts + 6 Long-Form batch -> {batch_path}")
 
-    subject = f"[Daily Pitch {date_val}] Pick Your Shorts (6 Options)"
+    subject = f"[Daily Pitch {date_val}] 6 Shorts + 6 Long Videos — Pick Yours"
     body = format_pitch_email(date_val, batch_payload, memory)
 
     if mock:
         preview_path = day_dir / "mock_pitch_email.txt"
         preview_path.write_text(f"Subject: {subject}\n\n{body}", encoding="utf-8")
-        print(f"[batch] Mock 6-option pitch email written -> {preview_path}")
+        print(f"[batch] Mock pitch email written -> {preview_path}")
         return {
             "batch_id": batch_id,
             "date": date_val,
@@ -756,6 +923,7 @@ def generate_daily_batch(
             "email_subject": subject,
             "email_message_id": f"<mock-pitch-{date_val}@daily-shorts-factory.local>",
             "options": options,
+            "longform_options": longform_options,
             "mock": True,
         }
 
@@ -775,8 +943,8 @@ def generate_daily_batch(
         "latest_bot_message_id": msg_id,
         "processed_reply_message_ids": [],
         "handled_options": {},
+        "handled_longform_options": {},
     }
-    # Replace any older unpicked batch for the same date or append cleanly
     batches = jobs_state.get("batches", [])
     batches.append(batch_record)
     jobs_state["batches"] = batches
@@ -788,12 +956,12 @@ def generate_daily_batch(
     except Exception as exc:
         print(f"[batch] Non-fatal Google Drive backup warning: {exc}")
 
-    print(f"[batch] Registered batch {batch_id} as AWAITING_PICK and sent 6-option pitch email.")
+    print(f"[batch] Registered batch {batch_id} as AWAITING_PICK and sent 6 Shorts + 6 Long Videos pitch email.")
     return batch_record
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Stage 1: Generate 6-option daily pitch batch & email summary.")
+    parser = argparse.ArgumentParser(description="Stage 1: Generate 6 Shorts + 6 Long Videos daily pitch batch.")
     parser.add_argument("--date", default=None)
     parser.add_argument("--mock", action="store_true")
     args = parser.parse_args()

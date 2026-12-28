@@ -46,12 +46,16 @@ def ensure_drive_folders(service=None) -> dict[str, str]:
     root_id = _get_or_create_folder(svc, ROOT_FOLDER_NAME)
     pending_id = _get_or_create_folder(svc, "Pending", parent_id=root_id)
     published_id = _get_or_create_folder(svc, "Published", parent_id=root_id)
+    long_pending_id = _get_or_create_folder(svc, "LongForm-Pending", parent_id=root_id)
+    long_published_id = _get_or_create_folder(svc, "LongForm-Published", parent_id=root_id)
     batches_id = _get_or_create_folder(svc, "Batches", parent_id=root_id)
     backups_id = _get_or_create_folder(svc, "State-Backups", parent_id=root_id)
     return {
         "root": root_id,
         "pending": pending_id,
         "published": published_id,
+        "long_pending": long_pending_id,
+        "long_published": long_published_id,
         "batches": batches_id,
         "backups": backups_id,
     }
@@ -76,8 +80,7 @@ def _upload_file_to_folder(
         .create(body=file_meta, media_body=media, fields="id, webViewLink, webContentLink")
         .execute()
     )
-    folder_title = folder_key.capitalize()
-    print(f"[drive] Uploaded {file_meta['name']} to Daily-AI-Reels/{folder_title}/ (id={created['id']})")
+    print(f"[drive] Uploaded {file_meta['name']} to {folder_key} (id={created['id']})")
     return {
         "drive_file_id": created["id"],
         "drive_web_link": created.get("webViewLink", f"https://drive.google.com/file/d/{created['id']}/view"),
@@ -100,12 +103,28 @@ def upload_cover_to_published(cover_path: Path, filename: str | None = None) -> 
     return _upload_file_to_folder(cover_path, "published", "image/jpeg", filename=filename, resumable=False)
 
 
+def upload_longform_video_to_pending(video_path: Path, filename: str | None = None) -> dict[str, str]:
+    return _upload_file_to_folder(video_path, "long_pending", "video/mp4", filename=filename, resumable=True)
+
+
+def upload_longform_video_to_published(video_path: Path, filename: str | None = None) -> dict[str, str]:
+    return _upload_file_to_folder(video_path, "long_published", "video/mp4", filename=filename, resumable=True)
+
+
+def upload_longform_thumb_to_pending(thumb_path: Path, filename: str | None = None) -> dict[str, str]:
+    return _upload_file_to_folder(thumb_path, "long_pending", "image/jpeg", filename=filename, resumable=False)
+
+
+def upload_longform_thumb_to_published(thumb_path: Path, filename: str | None = None) -> dict[str, str]:
+    return _upload_file_to_folder(thumb_path, "long_published", "image/jpeg", filename=filename, resumable=False)
+
+
 def download_video(drive_file_id: str, dest_path: Path) -> Path:
     svc = build_drive_service()
     dest_path.parent.mkdir(parents=True, exist_ok=True)
     request = svc.files().get_media(fileId=drive_file_id)
     with io.FileIO(str(dest_path), "wb") as fh:
-        downloader = MediaIoBaseDownload(fh, request, chunksize=4 * 1024 * 1024)
+        downloader = MediaIoBaseDownload(fh, request, chunksize=8 * 1024 * 1024)
         done = False
         while not done:
             _, done = downloader.next_chunk()
@@ -113,18 +132,45 @@ def download_video(drive_file_id: str, dest_path: Path) -> Path:
     return dest_path
 
 
-def move_file_to_published(drive_file_id: str) -> None:
+def move_file_to_published(drive_file_id: str, longform: bool = False) -> None:
     svc = build_drive_service()
     folders = ensure_drive_folders(svc)
+    dest_key = "long_published" if longform else "published"
     f = svc.files().get(fileId=drive_file_id, fields="parents").execute()
     prev_parents = ",".join(f.get("parents", []))
     svc.files().update(
         fileId=drive_file_id,
-        addParents=folders["published"],
+        addParents=folders[dest_key],
         removeParents=prev_parents,
         fields="id, parents",
     ).execute()
-    print(f"[drive] Moved file {drive_file_id} -> Daily-AI-Reels/Published/")
+    print(f"[drive] Moved file {drive_file_id} -> {dest_key}")
+
+
+def cleanup_old_published_longform_videos(retention_days: int = 7) -> int:
+    """Auto-delete published long-form .mp4 files older than retention_days to keep free 15 GB Drive clean.
+
+    Thumbnails (.jpg) and Shorts are NEVER deleted by this cleanup.
+    """
+    from datetime import datetime, timedelta, timezone
+
+    svc = build_drive_service()
+    folders = ensure_drive_folders(svc)
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=retention_days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    q = (
+        f"'{folders['long_published']}' in parents and mimeType = 'video/mp4' "
+        f"and createdTime < '{cutoff}' and trashed = false"
+    )
+    resp = svc.files().list(q=q, fields="files(id, name)", pageSize=50).execute()
+    deleted = 0
+    for f in resp.get("files", []):
+        try:
+            svc.files().delete(fileId=f["id"]).execute()
+            print(f"[drive] Auto-cleaned published long-form MP4 (> {retention_days}d): {f['name']}")
+            deleted += 1
+        except Exception as exc:
+            print(f"[drive] Could not delete old file {f.get('name')}: {exc}")
+    return deleted
 
 
 def backup_batch_file(batch_path: Path) -> None:

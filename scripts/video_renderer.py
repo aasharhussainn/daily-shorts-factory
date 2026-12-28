@@ -769,6 +769,7 @@ def _select_strongest_cover_bg(
     source_priority = {
         "pexels_video": 4,
         "pixabay_video": 3,
+        "wikipedia": 3,
         "pixabay_image": 2,
         "wikimedia_commons": 2,
         "editorial_studio": 1,
