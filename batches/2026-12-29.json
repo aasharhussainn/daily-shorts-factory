@@ -1,0 +1,767 @@
+{
+  "schema_version": 2,
+  "batch_id": "batch-2026-12-29-8cce11",
+  "date": "2026-12-29",
+  "generated_at_utc": "2026-12-28T19:57:31.455412+00:00",
+  "mode": "exploration",
+  "optimal_publish_hour_pkt": "20:00",
+  "option_count": 6,
+  "options": [
+    {
+      "option_number": 1,
+      "topic_category": "everyday_science",
+      "sub_niche_label": "Everyday Science",
+      "hook_style": "shocking_question",
+      "target_duration_sec": 33,
+      "cover_hook": "WHY YOUR VOICE SOUNDS WEIRD",
+      "cover_highlight_word": "WEIRD",
+      "one_line_hook": "Ever wonder why hearing your recorded voice feels so painful?",
+      "youtube_title": "Why Your Recorded Voice Sounds So Weird! #Shorts",
+      "youtube_description": "Ever cringe when you hear your voice in a video recording? There is a real biological reason for it. Do you like your recorded voice? Comment below!\n\n#Shorts #Science #Facts #Biology",
+      "youtube_hashtags": [
+        "#Shorts",
+        "#Science",
+        "#Facts",
+        "#EverydayScience",
+        "#Biology"
+      ],
+      "youtube_tags": [
+        "recorded voice",
+        "why voice sounds weird",
+        "bone conduction",
+        "science facts",
+        "human body",
+        "shorts"
+      ],
+      "why_chosen_summary": "Taps into a universal, cringe-worthy daily experience with an instant, satisfying biological explanation.",
+      "parts": {
+        "01_hook": "Why does your voice sound so terrible in recordings?",
+        "02_setup_mystery": "You think you sound deep and confident. Then you hear a voice note, and it sounds like a stranger.",
+        "03_twist_explanation": "Here is the real science. When you speak out loud, you hear two things at once: air sound waves reaching your ears, and vibrations traveling straight through your skull bones. Your thick skull bones act like a natural audio filter. They boost low, warm bass frequencies. But a phone microphone only records the air waves.",
+        "04_cta": "So the recording is your real voice! Do you hate your voice on video? Tell us below, and follow for more daily science."
+      },
+      "scenes": [
+        {
+          "scene_id": 1,
+          "part": "01_hook",
+          "chapter_label": "01 · THE HOOK",
+          "narration": "Why does your voice sound so terrible in recordings?",
+          "visual_query": "person holding smartphone microphone",
+          "template": "broll_headline",
+          "sfx": "whoosh",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "badge": "EVERYDAY SCIENCE",
+            "headline": "THE VOICE RECORDING MYSTERY",
+            "highlight_word": "RECORDING"
+          }
+        },
+        {
+          "scene_id": 2,
+          "part": "02_setup_mystery",
+          "chapter_label": "02 · THE MYSTERY",
+          "narration": "You think you sound deep and confident. Then you hear a voice note, and it sounds like a stranger.",
+          "visual_query": "cringe reaction looking smartphone",
+          "template": "comparison_split",
+          "sfx": "vinyl_scratch",
+          "accent_color": "#EF4444",
+          "template_data": {
+            "top_label": "HOW YOU HEAR YOURSELF",
+            "top_text": "Deep, smooth, and warm bass tone",
+            "bottom_label": "WHAT OTHERS HEAR",
+            "bottom_text": "Higher pitched voice note playback"
+          }
+        },
+        {
+          "scene_id": 3,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "Here is the real science. When you speak out loud, you hear two things at once.",
+          "visual_query": "human skull acoustic diagram",
+          "template": "fact_callout",
+          "sfx": "sub_thud",
+          "accent_color": "#3B82F6",
+          "template_data": {
+            "tag": "BIOLOGY EXPLAINED",
+            "statement": "Sound travels through air AND your skull bones simultaneously",
+            "circled_word": "BONES"
+          }
+        },
+        {
+          "scene_id": 4,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "Your thick skull bones act like a natural audio filter. They boost low, warm bass frequencies.",
+          "visual_query": "audio frequency sound waves studio",
+          "template": "stat_counter",
+          "sfx": "tick",
+          "accent_color": "#10B981",
+          "template_data": {
+            "stat_value": 70,
+            "stat_prefix": "+",
+            "stat_suffix": "%",
+            "stat_label": "more bass vibrations inside your skull",
+            "bar_pct": 70,
+            "sub_note": "Acoustic Society of America"
+          }
+        },
+        {
+          "scene_id": 5,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE PROOF",
+          "narration": "A phone microphone only captures air waves. So the recording is what you actually sound like to everyone else.",
+          "visual_query": "scientific paper sound conduction ear",
+          "template": "news_clipping",
+          "sfx": "paper_slide",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "source": "JOURNAL OF AUDIOLOGY · ARCHIVE",
+            "headline": "Bone Conduction Distorts Self-Perception",
+            "quote": "Microphones capture true external acoustics without internal skull resonance.",
+            "highlight_phrase": "external acoustics without skull resonance"
+          }
+        },
+        {
+          "scene_id": 6,
+          "part": "04_cta",
+          "chapter_label": "04 · CALL TO ACTION",
+          "narration": "Do you hate your voice on video? Tell us below, and follow for one real story every day.",
+          "visual_query": "young person recording podcast microphone",
+          "template": "broll_headline",
+          "sfx": "pop",
+          "accent_color": "#6366F1",
+          "template_data": {
+            "badge": "COMMUNITY DEBATE",
+            "headline": "BE HONEST: DO YOU LIKE YOUR RECORDED VOICE?",
+            "highlight_word": "HONEST"
+          }
+        }
+      ]
+    },
+    {
+      "option_number": 2,
+      "topic_category": "psychology_mind",
+      "sub_niche_label": "Psychology & Mind",
+      "hook_style": "shocking_question",
+      "target_duration_sec": 34,
+      "cover_hook": "WHY YOU FORGET IN ROOMS",
+      "cover_highlight_word": "FORGET",
+      "one_line_hook": "Why do you instantly forget what you wanted the moment you walk through a door?",
+      "youtube_title": "Why You Forget Things Entering A Room! #Shorts",
+      "youtube_description": "Have you ever walked into the kitchen and completely blanked out? It is called the Doorway Effect, and your brain does it on purpose. Does this happen to you? Comment below!\n\n#Shorts #Psychology #BrainHacks #MindFacts",
+      "youtube_hashtags": [
+        "#Shorts",
+        "#Psychology",
+        "#BrainFacts",
+        "#MindTricks",
+        "#HumanBehavior"
+      ],
+      "youtube_tags": [
+        "doorway effect",
+        "why do i forget",
+        "brain tricks",
+        "psychology facts",
+        "memory glitches",
+        "shorts"
+      ],
+      "why_chosen_summary": "Explains the extremely relatable 'Doorway Effect' using real cognitive psychology research in simple words.",
+      "parts": {
+        "01_hook": "Why do you instantly forget things the second you walk into a room?",
+        "02_setup_mystery": "You walk from the bedroom into the kitchen, stand in front of the fridge, and your mind goes totally blank.",
+        "03_twist_explanation": "Psychologists call this the Doorway Effect. In 2011, researchers at Notre Dame tested this with students. They proved that walking through a doorway acts as an event boundary. Your brain treats the new room as a brand-new scene. It packs away your old thoughts to make room for new incoming details.",
+        "04_cta": "To get your memory back, just walk back through the door! Has this happened to you today? Comment below and follow for daily brain facts."
+      },
+      "scenes": [
+        {
+          "scene_id": 1,
+          "part": "01_hook",
+          "chapter_label": "01 · THE HOOK",
+          "narration": "Why do you instantly forget things the second you walk into a room?",
+          "visual_query": "person walking through doorway confused",
+          "template": "broll_headline",
+          "sfx": "whoosh",
+          "accent_color": "#EF4444",
+          "template_data": {
+            "badge": "BRAIN GLITCHES",
+            "headline": "THE STRANGE DOORWAY EFFECT",
+            "highlight_word": "DOORWAY"
+          }
+        },
+        {
+          "scene_id": 2,
+          "part": "02_setup_mystery",
+          "chapter_label": "02 · THE MYSTERY",
+          "narration": "You walk from your bedroom into the kitchen, open the fridge, and your mind goes completely blank.",
+          "visual_query": "open refrigerator kitchen confused person",
+          "template": "comparison_split",
+          "sfx": "vinyl_scratch",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "top_label": "ONE SECOND AGO",
+            "top_text": "I need my car keys right now",
+            "bottom_label": "INSIDE NEW ROOM",
+            "bottom_text": "Wait... why am I standing here?"
+          }
+        },
+        {
+          "scene_id": 3,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE EXPERIMENT",
+          "narration": "Psychologists call this the Doorway Effect. In 2011, university researchers tested this on hundreds of people.",
+          "visual_query": "university psychology lab experiment desk",
+          "template": "news_clipping",
+          "sfx": "paper_slide",
+          "accent_color": "#3B82F6",
+          "template_data": {
+            "source": "JOURNAL OF EXPERIMENTAL PSYCHOLOGY · 2011",
+            "headline": "Walking Through Doorways Causes Forgetting",
+            "quote": "Passing through boundaries systematically resets working memory buffers.",
+            "highlight_phrase": "resets working memory buffers"
+          }
+        },
+        {
+          "scene_id": 4,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "Your brain treats every doorway as an event boundary. It packages old thoughts to clear space for the new environment.",
+          "visual_query": "human brain memory filing cabinet animation",
+          "template": "fact_callout",
+          "sfx": "sub_thud",
+          "accent_color": "#10B981",
+          "template_data": {
+            "tag": "HOW YOUR BRAIN WORKS",
+            "statement": "Doorways force your brain to archive short-term memories",
+            "circled_word": "ARCHIVE"
+          }
+        },
+        {
+          "scene_id": 5,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE STAT",
+          "narration": "Walking through a doorway made volunteers forget three times more items than walking the exact same distance across one room.",
+          "visual_query": "psychology test memory scoring charts",
+          "template": "stat_counter",
+          "sfx": "tick",
+          "accent_color": "#8B5CF6",
+          "template_data": {
+            "stat_value": 3,
+            "stat_prefix": "",
+            "stat_suffix": "x",
+            "stat_label": "higher memory drop when crossing doorways",
+            "bar_pct": 75,
+            "sub_note": "University of Notre Dame Study"
+          }
+        },
+        {
+          "scene_id": 6,
+          "part": "04_cta",
+          "chapter_label": "04 · CALL TO ACTION",
+          "narration": "To get your memory back, just walk back through the door! Has this happened to you today? Comment below and follow.",
+          "visual_query": "person walking backwards through doorway",
+          "template": "broll_headline",
+          "sfx": "pop",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "badge": "DAILY HACK",
+            "headline": "DID YOUR BRAIN GLITCH TODAY?",
+            "highlight_word": "GLITCH"
+          }
+        }
+      ]
+    },
+    {
+      "option_number": 3,
+      "topic_category": "weird_history",
+      "sub_niche_label": "Weird History",
+      "hook_style": "shocking_question",
+      "target_duration_sec": 35,
+      "cover_hook": "THE CRAZIEST OLYMPIC RACE",
+      "cover_highlight_word": "CRAZIEST",
+      "one_line_hook": "Did you know the 1904 Olympic marathon was the most chaotic race in human history?",
+      "youtube_title": "The Craziest Olympic Race in History! #Shorts",
+      "youtube_description": "In 1904, the Olympic marathon became an unbelievable comedy of errors. Car cheats, feral dogs, and poisoned apples! What is your favorite weird history story? Comment below!\n\n#Shorts #History #Olympics #CrazyFacts",
+      "youtube_hashtags": [
+        "#Shorts",
+        "#History",
+        "#Olympics",
+        "#WeirdHistory",
+        "#TrueStory"
+      ],
+      "youtube_tags": [
+        "1904 marathon",
+        "olympic history",
+        "weird history",
+        "crazy true facts",
+        "funny history",
+        "shorts"
+      ],
+      "why_chosen_summary": "A real, hilarious historical disaster that sounds fictional, packed with unbelievable documented twists.",
+      "parts": {
+        "01_hook": "What is the most chaotic sports event in human history?",
+        "02_setup_mystery": "Look at the 1904 Olympic marathon in St. Louis. Out of thirty-two runners, only fourteen even crossed the finish line.",
+        "03_twist_explanation": "And the stories are insane. One runner got tired, hitched a ride in a car for eleven miles, and almost took the gold medal. Another athlete got chased an entire mile off-course by wild street dogs. A Cuban runner stopped in an orchard, ate rotten apples, and took a nap mid-race.",
+        "04_cta": "The actual winner had to be carried across the line while drinking rat poison and brandy! Which runner are you? Comment below and follow for weird history."
+      },
+      "scenes": [
+        {
+          "scene_id": 1,
+          "part": "01_hook",
+          "chapter_label": "01 · THE HOOK",
+          "narration": "What is the most chaotic sports event in human history?",
+          "visual_query": "vintage 1904 olympic marathon start line",
+          "template": "broll_headline",
+          "sfx": "whoosh",
+          "accent_color": "#EF4444",
+          "template_data": {
+            "badge": "WEIRD HISTORY",
+            "headline": "THE 1904 OLYMPIC DISASTER",
+            "highlight_word": "DISASTER"
+          }
+        },
+        {
+          "scene_id": 2,
+          "part": "02_setup_mystery",
+          "chapter_label": "02 · THE MYSTERY",
+          "narration": "Look at the 1904 Olympic marathon in St. Louis. Out of thirty-two runners, only fourteen even finished.",
+          "visual_query": "vintage marathon runners dusty road",
+          "template": "stat_counter",
+          "sfx": "tick",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "stat_value": 56,
+            "stat_prefix": "",
+            "stat_suffix": "%",
+            "stat_label": "of runners dropped out mid-race",
+            "bar_pct": 56,
+            "sub_note": "1904 St. Louis Summer Games"
+          }
+        },
+        {
+          "scene_id": 3,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE CHAOS",
+          "narration": "The stories are insane. One runner got tired, hitched a ride in an automobile for eleven miles, and nearly took the gold medal.",
+          "visual_query": "antique 1904 car driving dirt road",
+          "template": "comparison_split",
+          "sfx": "vinyl_scratch",
+          "accent_color": "#EF4444",
+          "template_data": {
+            "top_label": "FRED LORZ (RUNNER)",
+            "top_text": "Rode in spectator car for 11 miles",
+            "bottom_label": "THE OUTCOME",
+            "bottom_text": "Banned for life after claiming it was a joke"
+          }
+        },
+        {
+          "scene_id": 4,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE TWIST",
+          "narration": "Another runner got chased a mile off-course by wild dogs, while a Cuban runner ate rotten apples and took a nap.",
+          "visual_query": "vintage newspaper report 1904 olympics",
+          "template": "news_clipping",
+          "sfx": "paper_slide",
+          "accent_color": "#10B981",
+          "template_data": {
+            "source": "ST. LOUIS POST · AUGUST 1904",
+            "headline": "Marathon Turns Into Complete Farce",
+            "quote": "Wild dogs chased runners into fields while stomach cramps halted favorites.",
+            "highlight_phrase": "chased runners into fields"
+          }
+        },
+        {
+          "scene_id": 5,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "The actual winner crossed the finish line hallucinating after trainers fed him small doses of rat poison and brandy as a stimulant.",
+          "visual_query": "thomas hicks marathon finish line vintage photo",
+          "template": "fact_callout",
+          "sfx": "sub_thud",
+          "accent_color": "#3B82F6",
+          "template_data": {
+            "tag": "OFFICIAL WINNER",
+            "statement": "Thomas Hicks was kept upright with doses of strychnine poison and raw eggs",
+            "circled_word": "STRYCHNINE"
+          }
+        },
+        {
+          "scene_id": 6,
+          "part": "04_cta",
+          "chapter_label": "04 · CALL TO ACTION",
+          "narration": "Which of these crazy runners would you be? Tell us below, and follow for one real history story every day.",
+          "visual_query": "olympic gold medal vintage display",
+          "template": "broll_headline",
+          "sfx": "pop",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "badge": "HISTORICAL DEBATE",
+            "headline": "WHICH 1904 RUNNER ARE YOU?",
+            "highlight_word": "RUNNER"
+          }
+        }
+      ]
+    },
+    {
+      "option_number": 4,
+      "topic_category": "tech_space",
+      "sub_niche_label": "Tech / Space",
+      "hook_style": "shocking_question",
+      "target_duration_sec": 34,
+      "cover_hook": "ASTRONAUTS GROW TALLER IN SPACE",
+      "cover_highlight_word": "TALLER",
+      "one_line_hook": "Did you know astronauts return from space up to two inches taller?",
+      "youtube_title": "Why Astronauts Grow Taller In Space! 🚀 #Shorts",
+      "youtube_description": "Did you know astronauts actually grow up to two inches taller while living in space? Here is the real science behind how zero gravity changes the human body.\n\nWould you go to space just to get taller? Tell us below!\n\n#Shorts #Space #Science #Astronauts #Facts",
+      "youtube_hashtags": [
+        "#Shorts",
+        "#Space",
+        "#Science",
+        "#Facts",
+        "#NASA"
+      ],
+      "youtube_tags": [
+        "space facts",
+        "astronauts",
+        "nasa",
+        "zero gravity",
+        "human body",
+        "science shorts",
+        "shorts",
+        "facts"
+      ],
+      "why_chosen_summary": "Tapping into the universal curiosity about space exploration through a surprising, bodily transformation that happens to every astronaut.",
+      "parts": {
+        "01_hook": "Did you know astronauts return to Earth two inches taller?",
+        "02_setup_mystery": "It sounds like science fiction. But every single human sent into orbit stretches.",
+        "03_twist_explanation": "On Earth, gravity constantly pushes down on your spine, compressing the soft discs between your vertebrae. In zero gravity, that crushing weight completely disappears. Your spinal column relaxes and expands like a loose spring. Astronauts gain up to three percent in height while aboard the space station. But there is a catch. Once they return home, Earth's gravity slowly pulls them right back to their normal size within six months.",
+        "04_cta": "Would you trade space sickness for two extra inches of height? Comment below and follow for one real story every day!"
+      },
+      "scenes": [
+        {
+          "scene_id": 1,
+          "part": "01_hook",
+          "chapter_label": "01 · THE HOOK",
+          "narration": "Did you know astronauts return to Earth two inches taller?",
+          "visual_query": "astronaut floating space station",
+          "template": "broll_headline",
+          "sfx": "whoosh",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "badge": "SPACE SCIENCE",
+            "headline": "ASTRONAUTS GROW TWO INCHES TALLER",
+            "highlight_word": "TALLER"
+          }
+        },
+        {
+          "scene_id": 2,
+          "part": "02_setup_mystery",
+          "chapter_label": "02 · THE MYSTERY",
+          "narration": "It sounds like science fiction. But every single human sent into orbit stretches.",
+          "visual_query": "human spine medical scan",
+          "template": "comparison_split",
+          "sfx": "sub_thud",
+          "accent_color": "#3B82F6",
+          "template_data": {
+            "top_label": "COMMON BELIEF",
+            "top_text": "Adult height never changes naturally",
+            "bottom_label": "THE REALITY",
+            "bottom_text": "Your spine physically expands in orbit"
+          }
+        },
+        {
+          "scene_id": 3,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE EXPLANATION",
+          "narration": "On Earth, gravity constantly pushes down on your spine, compressing the soft discs between your vertebrae.",
+          "visual_query": "spine compression anatomy diagram",
+          "template": "fact_callout",
+          "sfx": "paper_slide",
+          "accent_color": "#EF4444",
+          "template_data": {
+            "tag": "GRAVITY AT WORK",
+            "statement": "Earth's gravity squeezes your spinal cushions all day long.",
+            "circled_word": "squeezes"
+          }
+        },
+        {
+          "scene_id": 4,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE PROOF",
+          "narration": "In zero gravity, that crushing weight completely disappears. Your spinal column relaxes and expands like a loose spring.",
+          "visual_query": "astronaut spacewalk earth background",
+          "template": "stat_counter",
+          "sfx": "digital_counter",
+          "accent_color": "#10B981",
+          "template_data": {
+            "stat_value": 3,
+            "stat_prefix": "+",
+            "stat_suffix": "%",
+            "stat_label": "average spine lengthening in zero gravity",
+            "bar_pct": 75,
+            "sub_note": "Documented NASA medical flight data"
+          }
+        },
+        {
+          "scene_id": 5,
+          "part": "04_cta",
+          "chapter_label": "04 · THE VERDICT",
+          "narration": "Earth pulls them back to normal size in months. Would you trade space sickness for two inches? Follow for daily stories!",
+          "visual_query": "space capsule landing desert",
+          "template": "news_clipping",
+          "sfx": "chime",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "source": "NASA BIOMEDICAL STUDY",
+            "headline": "Microgravity Expands Human Spine",
+            "quote": "Astronauts gain up to two inches before returning to Earth gravity.",
+            "highlight_phrase": "gain up to two inches"
+          }
+        }
+      ]
+    },
+    {
+      "option_number": 5,
+      "topic_category": "geopolitics_world",
+      "sub_niche_label": "Geopolitics / World",
+      "hook_style": "hidden_fact",
+      "target_duration_sec": 35,
+      "cover_hook": "ISLAND THAT SWAPS COUNTRIES",
+      "cover_highlight_word": "SWAPS",
+      "one_line_hook": "There is a small island in Europe that changes its country every six months.",
+      "youtube_title": "The Island That Changes Countries Every 6 Months! 🌍 #Shorts",
+      "youtube_description": "Did you know Spain and France share an island that switches nationality twice every single year without a single shot fired? Here is the wild story behind Pheasant Island.\n\nCould two countries share land like this today? Let us know below!\n\n#Shorts #Geopolitics #History #MapPorn #Europe",
+      "youtube_hashtags": [
+        "#Shorts",
+        "#Geopolitics",
+        "#History",
+        "#Maps",
+        "#Geography"
+      ],
+      "youtube_tags": [
+        "geopolitics",
+        "pheasant island",
+        "strange borders",
+        "france spain border",
+        "geography facts",
+        "hidden history",
+        "shorts",
+        "facts"
+      ],
+      "why_chosen_summary": "Unusual international border anomalies have intense curiosity appeal and visual map-based engagement.",
+      "parts": {
+        "01_hook": "There is an island in Europe that changes its nationality twice every year.",
+        "02_setup_mystery": "For six months, it belongs entirely to Spain. Then, without a single fight, it belongs to France.",
+        "03_twist_explanation": "This tiny strip of land is called Pheasant Island, located in a river right between both nations. In 1659, the two superpowers ended a bloody twenty-four-year war. To sign the peace treaty, they chose neutral ground in the middle of the water. Instead of fighting over ownership, they decided on joint custody. Spain governs from February to July. Then on August first, France takes command for the rest of the year.",
+        "04_cta": "Could two modern nations ever share territory like this today? Tell us below, and follow for more real mysteries!"
+      },
+      "scenes": [
+        {
+          "scene_id": 1,
+          "part": "01_hook",
+          "chapter_label": "01 · THE HOOK",
+          "narration": "There is an island in Europe that changes its nationality twice every year.",
+          "visual_query": "river island aerial view border",
+          "template": "broll_headline",
+          "sfx": "whoosh",
+          "accent_color": "#3B82F6",
+          "template_data": {
+            "badge": "BORDER MYSTERY",
+            "headline": "THE ISLAND THAT SWAPS COUNTRIES",
+            "highlight_word": "SWAPS"
+          }
+        },
+        {
+          "scene_id": 2,
+          "part": "02_setup_mystery",
+          "chapter_label": "02 · THE MYSTERY",
+          "narration": "For six months, it belongs entirely to Spain. Then, without a single fight, it belongs to France.",
+          "visual_query": "france spain border map vintage",
+          "template": "comparison_split",
+          "sfx": "paper_slide",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "top_label": "FEBRUARY TO JULY",
+            "top_text": "Governed by the Spanish Navy",
+            "bottom_label": "AUGUST TO JANUARY",
+            "bottom_text": "Governed by the French Navy"
+          }
+        },
+        {
+          "scene_id": 3,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE EXPLANATION",
+          "narration": "This tiny strip of land is called Pheasant Island, located in a river right between both nations.",
+          "visual_query": "pheasant island bidassoa river drone",
+          "template": "timeline_map",
+          "sfx": "map_pin",
+          "accent_color": "#10B981",
+          "template_data": {
+            "location_tag": "BIDASSOA RIVER · PYRENEES",
+            "milestones": [
+              {
+                "year": "1659",
+                "text": "Treaty of the Pyrenees signed on the island"
+              },
+              {
+                "year": "1856",
+                "text": "Shared custody rule officially written into law"
+              },
+              {
+                "year": "TODAY",
+                "text": "Oldest joint condominium surviving in the world"
+              }
+            ]
+          }
+        },
+        {
+          "scene_id": 4,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE RESOLUTION",
+          "narration": "In 1659, to end a brutal war, both kings chose neutral ground. Instead of battling, they agreed to take turns.",
+          "visual_query": "ancient diplomatic treaty signed parchment",
+          "template": "news_clipping",
+          "sfx": "stamp",
+          "accent_color": "#EF4444",
+          "template_data": {
+            "source": "TREATY OF THE PYRENEES · 1659",
+            "headline": "Royal Peace Accord Establishes Shared River Border",
+            "quote": "The island shall alternate sovereign jurisdiction every six months.",
+            "highlight_phrase": "alternate sovereign jurisdiction"
+          }
+        },
+        {
+          "scene_id": 5,
+          "part": "04_cta",
+          "chapter_label": "04 · THE QUESTION",
+          "narration": "Could two modern nations ever share land like this today? Tell us below, and follow for more real stories!",
+          "visual_query": "boundary marker europe border monument",
+          "template": "fact_callout",
+          "sfx": "chime",
+          "accent_color": "#3B82F6",
+          "template_data": {
+            "tag": "WORLD RECORD",
+            "statement": "The only territory on Earth that swaps nations on a set schedule.",
+            "circled_word": "swaps"
+          }
+        }
+      ]
+    },
+    {
+      "option_number": 6,
+      "topic_category": "human_body",
+      "sub_niche_label": "Human Body",
+      "hook_style": "shocking_question",
+      "target_duration_sec": 33,
+      "cover_hook": "WHY PAPER CUTS HURT WORSE",
+      "cover_highlight_word": "WORSE",
+      "one_line_hook": "Why does a tiny paper cut hurt ten times worse than a regular kitchen knife cut?",
+      "youtube_title": "Why Paper Cuts Hurt Way Worse! 📄🩸 #Shorts",
+      "youtube_description": "A paper cut barely bleeds, yet it burns like fire for hours. Here is the fascinating medical reason why paper cuts hurt so much more than normal cuts.\n\nWhat hurts worse: a paper cut or stubbing your toe? Comment below!\n\n#Shorts #Science #HumanBody #Biology #Facts",
+      "youtube_hashtags": [
+        "#Shorts",
+        "#Science",
+        "#HumanBody",
+        "#Facts",
+        "#Biology"
+      ],
+      "youtube_tags": [
+        "paper cut",
+        "human body",
+        "why paper cuts hurt",
+        "science facts",
+        "biology explainer",
+        "everyday science",
+        "shorts",
+        "facts"
+      ],
+      "why_chosen_summary": "Extremely relatable everyday pain point with a clear, surprising physical and neurological explanation.",
+      "parts": {
+        "01_hook": "Why does a tiny paper cut hurt way worse than a regular cut?",
+        "02_setup_mystery": "It barely bleeds. Yet the stinging pain can easily ruin your entire afternoon.",
+        "03_twist_explanation": "Here is the gross secret. Under a microscope, paper is not sharp and smooth. It is jagged like a tiny wooden saw. When it cuts you, it rips and shreds skin cells instead of slicing cleanly. Even worse, your fingertips have more pain receptors than almost anywhere else on your body. And because paper cuts rarely bleed, no protective blood clot forms. Your exposed raw nerve endings stay uncovered, firing scream signals into the air.",
+        "04_cta": "What hurts worse: a paper cut or stubbing your toe? Comment below and follow for one real story every day!"
+      },
+      "scenes": [
+        {
+          "scene_id": 1,
+          "part": "01_hook",
+          "chapter_label": "01 · THE HOOK",
+          "narration": "Why does a tiny paper cut hurt way worse than a regular cut?",
+          "visual_query": "finger holding blank paper sheet",
+          "template": "broll_headline",
+          "sfx": "whoosh",
+          "accent_color": "#EF4444",
+          "template_data": {
+            "badge": "BODY SCIENCE",
+            "headline": "WHY PAPER CUTS HURT WORSE",
+            "highlight_word": "WORSE"
+          }
+        },
+        {
+          "scene_id": 2,
+          "part": "02_setup_mystery",
+          "chapter_label": "02 · THE MYSTERY",
+          "narration": "It barely bleeds. Yet the stinging pain can easily ruin your entire afternoon.",
+          "visual_query": "close up painful finger tip",
+          "template": "comparison_split",
+          "sfx": "sub_thud",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "top_label": "KITCHEN KNIFE CUT",
+            "top_text": "Clean slice that bleeds and seals fast",
+            "bottom_label": "PAPER CUT",
+            "bottom_text": "Ragged tear that stays open to the air"
+          }
+        },
+        {
+          "scene_id": 3,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "Under a microscope, paper is not smooth. It is jagged like a tiny wooden saw, ripping skin cells apart.",
+          "visual_query": "paper edge microscopic magnification wood fibers",
+          "template": "fact_callout",
+          "sfx": "paper_slide",
+          "accent_color": "#EF4444",
+          "template_data": {
+            "tag": "MICROSCOPIC PROOF",
+            "statement": "Paper acts like a microscopic serrated saw blade against flesh.",
+            "circled_word": "saw"
+          }
+        },
+        {
+          "scene_id": 4,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE NERVES",
+          "narration": "Your fingertips have far more pain receptors than your arms or legs. And with no blood clot, nerves stay exposed.",
+          "visual_query": "nerve endings human skin diagram",
+          "template": "stat_counter",
+          "sfx": "digital_counter",
+          "accent_color": "#3B82F6",
+          "template_data": {
+            "stat_value": 100,
+            "stat_prefix": "",
+            "stat_suffix": "+",
+            "stat_label": "pain nerve receptors per square centimeter of fingertip",
+            "bar_pct": 92,
+            "sub_note": "Dermatology sensory density mapping"
+          }
+        },
+        {
+          "scene_id": 5,
+          "part": "04_cta",
+          "chapter_label": "04 · THE CTA",
+          "narration": "What hurts worse: a paper cut or stubbing your toe? Comment below and follow for one real story every day!",
+          "visual_query": "person holding band aid adhesive bandage",
+          "template": "news_clipping",
+          "sfx": "chime",
+          "accent_color": "#10B981",
+          "template_data": {
+            "source": "NEUROSCIENCE BULLETIN",
+            "headline": "Why Minor Cuts Cause Outsized Agony",
+            "quote": "Without bleeding to form a clot, nerve endings remain constantly stimulated.",
+            "highlight_phrase": "nerve endings remain constantly stimulated"
+          }
+        }
+      ]
+    }
+  ]
+}

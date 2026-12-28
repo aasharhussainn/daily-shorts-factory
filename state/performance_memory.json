@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "last_synced_utc": "2026-12-28T07:38:53.576234+00:00",
-  "published_video_count": 0,
+  "last_synced_utc": "2026-12-28T19:55:08.711194+00:00",
+  "published_video_count": 2,
   "mode": "exploration",
   "exploration_threshold_videos": 15,
   "candidate_slots_pkt": [
@@ -10,13 +10,13 @@
     "22:00",
     "23:30"
   ],
-  "next_exploration_slot_index": 1,
-  "optimal_publish_hour_pkt": "18:00",
+  "next_exploration_slot_index": 2,
+  "optimal_publish_hour_pkt": "20:00",
   "slot_performance": {
     "18:00": {
-      "videos": 0,
+      "videos": 2,
       "avg_views_1h": 0.0,
-      "avg_views_24h": 0.0,
+      "avg_views_24h": 177.0,
       "avg_retention_pct": 0.0
     },
     "20:00": {
@@ -39,21 +39,17 @@
     }
   },
   "top_topics": [
-    "everyday_science",
     "psychology_mind",
-    "geopolitics_world"
+    "everyday_science"
   ],
   "top_hook_styles": [
-    "shocking_question",
-    "myth_buster",
-    "hidden_fact"
+    "shocking_question"
   ],
   "top_durations_sec": [
-    35,
-    38,
-    42
+    30,
+    29
   ],
   "avoid_patterns": [],
   "top_viewer_countries": [],
-  "strategy_notes": "Exploration Mode (0/15 videos). Rotating evenly across evening PKT slots — today's slot: 18:00 PKT."
+  "strategy_notes": "Exploration Mode (2/15 videos). Rotating evenly across evening PKT slots — today's slot: 20:00 PKT."
 }

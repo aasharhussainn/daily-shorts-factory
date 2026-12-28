@@ -1,5 +1,30 @@
 {
   "schema_version": 1,
-  "last_updated_utc": null,
-  "videos": []
+  "last_updated_utc": "2026-12-28T19:55:08.710301+00:00",
+  "videos": [
+    {
+      "youtube_video_id": "ByP4qJyaBrI",
+      "title": "Why Your Brain Deletes Half Your Life! 🧠⏱️ #Shorts #Facts",
+      "topic_category": "psychology_mind",
+      "hook_style": "shocking_question",
+      "duration_sec": 30,
+      "publish_slot_pkt": "18:00",
+      "published_at_utc": "2026-12-28T10:59:51.402446+00:00",
+      "views": 139,
+      "likes": 3,
+      "comments": 0
+    },
+    {
+      "youtube_video_id": "RzhUompasYs",
+      "title": "Why Airplane Food Tastes So Weird! ✈️ #Shorts #Science",
+      "topic_category": "everyday_science",
+      "hook_style": "shocking_question",
+      "duration_sec": 29,
+      "publish_slot_pkt": "18:00",
+      "published_at_utc": "2026-12-28T11:00:08.164105+00:00",
+      "views": 215,
+      "likes": 2,
+      "comments": 0
+    }
+  ]
 }
