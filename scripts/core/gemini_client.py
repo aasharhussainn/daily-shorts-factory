@@ -15,7 +15,7 @@ GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{mode
 
 DEFAULT_PRIMARY_MODEL = "gemini-3.8-flash"
 DEFAULT_FALLBACK_MODEL = "gemini-3.5-flash-lite"
-SECONDARY_SAFE_FALLBACKS = ["gemini-2.5-flash", "gemini-2.5-flash-lite"]
+SECONDARY_SAFE_FALLBACKS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"]
 
 
 class GeminiClient:

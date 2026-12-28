@@ -76,7 +76,7 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PYTHONPATH: "."
-        run: python3 -m scripts.check_approvals
+        run: python3 -u -m scripts.check_approvals
 
       - name: Commit updated state back to repo
         if: steps.fastcheck.outputs.needs_work == 'true'

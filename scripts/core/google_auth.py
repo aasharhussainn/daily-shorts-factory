@@ -31,13 +31,15 @@ def get_google_credentials() -> Credentials:
             "Run scripts/get_google_token.py locally once and add the values to GitHub Secrets."
         )
 
+    # Omit `scopes` when refreshing a refresh_token so Google returns an access
+    # token with all scopes originally granted to that token (works with both
+    # broad scopes like `drive`/`youtube` and narrow scopes like `drive.file`).
     creds = Credentials(
         token=None,
         refresh_token=refresh_token,
         token_uri=GOOGLE_TOKEN_URI,
         client_id=client_id,
         client_secret=client_secret,
-        scopes=GOOGLE_SCOPES,
     )
     creds.refresh(Request())
     return creds

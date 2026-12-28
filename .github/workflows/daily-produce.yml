@@ -66,9 +66,9 @@ jobs:
           PYTHONPATH: "."
         run: |
           if [ "${{ inputs.mock_mode }}" = "true" ]; then
-            python3 -m scripts.run_daily_pipeline --mock
+            python3 -u -m scripts.run_daily_pipeline --mock
           else
-            python3 -m scripts.run_daily_pipeline
+            python3 -u -m scripts.run_daily_pipeline
           fi
 
       - name: Upload mock sample MP4 artifact (only when mock_mode=true)
