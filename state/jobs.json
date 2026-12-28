@@ -5,8 +5,8 @@
       "job_id": "job-2026-12-28-1906ef",
       "date": "2026-12-28",
       "created_at_utc": "2026-12-28T02:02:26.676290+00:00",
-      "updated_at_utc": "2026-12-28T02:02:26.676310+00:00",
-      "status": "PENDING_APPROVAL",
+      "updated_at_utc": "2026-12-28T10:59:51.402446+00:00",
+      "status": "PUBLISHED",
       "drive_file_id": "1sfzVFrGvXw0pmjqB4uZlOUG1Q4FK4mHn",
       "drive_web_link": "https://drive.google.com/file/d/1sfzVFrGvXw0pmjqB4uZlOUG1Q4FK4mHn/view?usp=drivesdk",
       "title": "Why Your Brain Deletes Half Your Life! 🧠⏱️ #Shorts #Facts",
@@ -29,18 +29,21 @@
       "email_subject": "[Daily Reel 2026-12-28] Ready to Publish — Why Your Brain Deletes Half Your Life! 🧠⏱️  #Facts",
       "email_message_id": "<179842334199.3250.11541493862429610393@daily-shorts-factory.local>",
       "latest_bot_message_id": "<179842334199.3250.11541493862429610393@daily-shorts-factory.local>",
-      "processed_reply_message_ids": [],
+      "processed_reply_message_ids": [
+        "<CAHPa9ysbJ2fptPAEHqpuEApX-0jLuU914Ts2VWzT0zi1yiOVSA@mail.gmail.com>"
+      ],
       "revision_count": 0,
-      "youtube_video_id": null,
-      "youtube_url": null,
-      "published_at_utc": null
+      "youtube_video_id": "ByP4qJyaBrI",
+      "youtube_url": "https://www.youtube.com/shorts/ByP4qJyaBrI",
+      "published_at_utc": "2026-12-28T10:59:51.402446+00:00",
+      "effective_live_at_utc": "2026-12-28T10:59:51.402446+00:00"
     },
     {
       "job_id": "job-2026-12-28-0366a9",
       "date": "2026-12-28",
       "created_at_utc": "2026-12-28T07:48:45.589966+00:00",
-      "updated_at_utc": "2026-12-28T07:48:45.589986+00:00",
-      "status": "PENDING_APPROVAL",
+      "updated_at_utc": "2026-12-28T11:00:08.164105+00:00",
+      "status": "PUBLISHED",
       "drive_file_id": "1UBQht5vGwEqe3rFQcd32acT54Tqaa8y4",
       "drive_web_link": "https://drive.google.com/file/d/1UBQht5vGwEqe3rFQcd32acT54Tqaa8y4/view?usp=drivesdk",
       "title": "Why Airplane Food Tastes So Weird! ✈️ #Shorts #Science",
@@ -63,11 +66,14 @@
       "email_subject": "[Daily Reel 2026-12-28] Ready to Publish — Why Airplane Food Tastes So Weird! ✈️  #Science",
       "email_message_id": "<179844412309.3471.4495862658348391060@daily-shorts-factory.local>",
       "latest_bot_message_id": "<179844412309.3471.4495862658348391060@daily-shorts-factory.local>",
-      "processed_reply_message_ids": [],
+      "processed_reply_message_ids": [
+        "<CAHPa9ysbJ2fptPAEHqpuEApX-0jLuU914Ts2VWzT0zi1yiOVSA@mail.gmail.com>"
+      ],
       "revision_count": 0,
-      "youtube_video_id": null,
-      "youtube_url": null,
-      "published_at_utc": null
+      "youtube_video_id": "RzhUompasYs",
+      "youtube_url": "https://www.youtube.com/shorts/RzhUompasYs",
+      "published_at_utc": "2026-12-28T11:00:08.164105+00:00",
+      "effective_live_at_utc": "2026-12-28T11:00:08.164105+00:00"
     }
   ]
 }
