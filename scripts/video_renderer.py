@@ -674,6 +674,265 @@ def _draw_global_hud(
 
 
 # ---------------------------------------------------------------------------
+# Auto-Generated Topic Cover Frame (Frame 0 / First 0.4s + cover.jpg export)
+# ---------------------------------------------------------------------------
+COVER_DURATION_SEC = 0.40
+COVER_GOLD_RGB = (245, 158, 11)   # Warm gold/amber (#F59E0B)
+COVER_YELLOW_RGB = (255, 214, 10) # Bright yellow (#FFD60A)
+
+_COVER_STOPWORDS = {
+    "THE", "A", "AN", "IN", "ON", "OF", "TO", "FOR", "AND", "OR", "IS", "ARE",
+    "DO", "DOES", "YOUR", "YOU", "THIS", "THAT", "IT", "SO", "WITH", "FROM",
+}
+
+_NICHE_BADGE_LABELS = {
+    "everyday_science": "EVERYDAY SCIENCE",
+    "psychology_mind": "PSYCHOLOGY",
+    "weird_history": "WEIRD HISTORY",
+    "hidden_history": "HIDDEN HISTORY",
+    "tech_space": "TECH & SPACE",
+    "geopolitics_world": "WORLD EXPLAINED",
+    "human_body": "HUMAN BODY",
+    "mysteries_explained": "MYSTERY SOLVED",
+    "money_economics": "MONEY & MIND",
+}
+
+
+def _clean_ascii_hook_words(raw: str) -> list[str]:
+    """Strip hashtags, emojis, and punctuation clutter while keeping clean uppercase words."""
+    import re
+
+    no_tags = re.sub(r"#\w+", "", raw or "")
+    # Keep letters, digits, dollar/percent/apostrophe/hyphen
+    cleaned = re.sub(r"[^A-Za-z0-9$%'’\- ]+", " ", no_tags)
+    return [w.upper() for w in cleaned.split() if w.strip()]
+
+
+def _extract_cover_hook(plan: dict[str, Any]) -> tuple[list[str], str]:
+    """Return (3-5 bold hook words, single accent highlight word)."""
+    explicit_hook = str(plan.get("cover_hook") or "").strip()
+    words = _clean_ascii_hook_words(explicit_hook)
+    if not (2 <= len(words) <= 6):
+        title_words = _clean_ascii_hook_words(str(plan.get("youtube_title") or ""))
+        if not title_words:
+            # Fallback to scene 1 headline
+            s1 = (plan.get("scenes") or [{}])[0]
+            title_words = _clean_ascii_hook_words(
+                str((s1.get("template_data") or {}).get("headline") or "THE HIDDEN TRUTH")
+            )
+        words = title_words[:5]
+
+    if len(words) > 5:
+        words = words[:5]
+    if not words:
+        words = ["THE", "HIDDEN", "TRUTH"]
+
+    explicit_hi = "".join(_clean_ascii_hook_words(str(plan.get("cover_highlight_word") or ""))[:1])
+    if explicit_hi and explicit_hi in words:
+        hi_word = explicit_hi
+    else:
+        # Prefer a numeric/impactful word or longest non-stopword
+        candidates = [w for w in words if w not in _COVER_STOPWORDS and len(w) >= 3]
+        num_cands = [w for w in candidates if any(ch.isdigit() for ch in w)]
+        if num_cands:
+            hi_word = num_cands[0]
+        elif candidates:
+            hi_word = max(candidates, key=len)
+        else:
+            hi_word = words[-1]
+
+    return words, hi_word
+
+
+def _build_cover_vignette() -> Image.Image:
+    """Subtle dark editorial gradient vignette keeping background vivid & text razor-sharp."""
+    yy, xx = np.mgrid[0:HEIGHT, 0:WIDTH].astype(np.float32)
+    nx = (xx / WIDTH - 0.5) * 2.0
+    ny = (yy / HEIGHT - 0.5) * 2.0
+    # Gentle center band scrim around y=780 so cover typography pops cleanly
+    center_band = np.exp(-(((yy - 780.0) / 420.0) ** 2)) * 0.44
+    radial = np.clip((nx ** 2 * 0.55 + ny ** 2 * 0.50) * 0.42, 0.0, 0.58)
+    alpha = np.clip(0.18 + center_band + radial, 0.0, 0.78)
+    rgba = np.zeros((HEIGHT, WIDTH, 4), dtype=np.uint8)
+    rgba[:, :, 0] = 8
+    rgba[:, :, 1] = 10
+    rgba[:, :, 2] = 18
+    rgba[:, :, 3] = (alpha * 255).astype(np.uint8)
+    return Image.fromarray(rgba, mode="RGBA")
+
+
+def _select_strongest_cover_bg(
+    scene_media: dict[int, dict[str, Any]],
+    prepared_bg: dict[int, dict[str, Any]],
+) -> Image.Image:
+    """Pick the strongest real-world topic visual (stock video > real Wikimedia photo > scene 1)."""
+    source_priority = {
+        "pexels_video": 4,
+        "pixabay_video": 3,
+        "pixabay_image": 2,
+        "wikimedia_commons": 2,
+        "editorial_studio": 1,
+    }
+    best_sid = None
+    best_score = -1
+    for sid in sorted(prepared_bg.keys()):
+        src = str((scene_media.get(sid) or {}).get("source") or "editorial_studio")
+        sc = source_priority.get(src, 1)
+        if sc > best_score:
+            best_score = sc
+            best_sid = sid
+
+    assert best_sid is not None
+    entry = prepared_bg[best_sid]
+    if entry["type"] == "video" and entry.get("frames"):
+        frames = entry["frames"]
+        base = frames[min(len(frames) // 4, len(frames) - 1)].copy()
+    else:
+        base = _sample_ken_burns(entry["image"], 0.15, best_sid)
+
+    # Crisp thumbnail punch: slightly brighter & higher contrast so frame 0 pops in feeds
+    base = ImageEnhance.Contrast(base).enhance(1.14)
+    base = ImageEnhance.Color(base).enhance(1.08)
+    base = ImageEnhance.Brightness(base).enhance(1.04)
+    return base
+
+
+def build_topic_cover_frame(
+    plan: dict[str, Any],
+    scene_media: dict[int, dict[str, Any]],
+    prepared_bg: dict[int, dict[str, Any]],
+) -> Image.Image:
+    """Build a sharp 1080x1920 Topic Cover Frame strictly inside Shorts & Reels center safe zone.
+
+    Safe zone boundaries enforced:
+      - Top 15% avoided:    y >= 288  (uses y >= 340)
+      - Bottom 30% avoided: y <= 1344 (uses y <= 1260)
+      - Right 15% avoided:  x <= 918  (uses x in [76 .. 904], width = 828px)
+    """
+    bg = _select_strongest_cover_bg(scene_media, prepared_bg)
+    canvas = bg.convert("RGBA")
+    canvas.alpha_composite(_build_cover_vignette())
+    draw = ImageDraw.Draw(canvas)
+
+    safe_left = 76
+    safe_right = 904  # Strictly clears right 15% (x=918) for YT Shorts & IG Reels buttons!
+    safe_width = safe_right - safe_left  # 828px
+    safe_center_x = (safe_left + safe_right) // 2
+
+    words, hi_word = _extract_cover_hook(plan)
+    hook_text = " ".join(words)
+
+    # Auto-fit large, thick sans-serif typography inside safe_width (2-3 balanced lines)
+    chosen_font = get_font("display", 96)
+    lines: list[str] = []
+    for sz in (104, 96, 88, 80, 72):
+        f_try = get_font("display", sz)
+        wrapped = _wrap_text(hook_text, f_try, max_width=safe_width - 20)
+        too_wide = any(
+            (draw.textbbox((0, 0), ln, font=f_try)[2] - draw.textbbox((0, 0), ln, font=f_try)[0]) > safe_width
+            for ln in wrapped
+        )
+        if not too_wide and len(wrapped) <= 4:
+            chosen_font = f_try
+            lines = wrapped
+            break
+    if not lines:
+        chosen_font = get_font("display", 72)
+        lines = _wrap_text(hook_text, chosen_font, max_width=safe_width)[:4]
+
+    # Measure total vertical block (badge + headline + accent rule) to center inside [340..1260]
+    line_heights: list[int] = []
+    line_widths: list[int] = []
+    for ln in lines:
+        bb = draw.textbbox((0, 0), ln, font=chosen_font)
+        line_widths.append(bb[2] - bb[0])
+        line_heights.append(bb[3] - bb[1])
+
+    line_gap = 40
+    badge_h = 56
+    badge_gap = 42
+    rule_gap = 52
+    rule_h = 10
+    text_block_h = sum(line_heights) + line_gap * max(0, len(lines) - 1)
+    total_block_h = badge_h + badge_gap + text_block_h + rule_gap + rule_h
+
+    # Center vertically inside the Shorts/Reels safe zone (center around y=790)
+    block_top = max(340, min(1240 - total_block_h, 790 - total_block_h // 2))
+
+    # 1. Category pill badge above hook
+    topic_cat = str(plan.get("topic_category") or "everyday_science")
+    badge_txt = _NICHE_BADGE_LABELS.get(topic_cat, topic_cat.replace("_", " ").upper())
+    f_badge = get_font("sans_bold", 28)
+    b_bb = draw.textbbox((0, 0), badge_txt, font=f_badge)
+    bw = (b_bb[2] - b_bb[0]) + 48
+    bx0 = safe_center_x - bw // 2
+    by0 = block_top
+    draw.rounded_rectangle(
+        [bx0, by0, bx0 + bw, by0 + badge_h],
+        radius=14,
+        fill=(COVER_GOLD_RGB[0], COVER_GOLD_RGB[1], COVER_GOLD_RGB[2], 245),
+    )
+    draw.text((bx0 + 24, by0 + 11), badge_txt, font=f_badge, fill=(14, 16, 22, 255))
+
+    # 2. Large thick headline with heavy drop shadow + outline + 1 highlighted gold/amber accent word
+    cur_y = by0 + badge_h + badge_gap
+    space_w = draw.textbbox((0, 0), " ", font=chosen_font)[2]
+    accent_applied = False
+
+    for ln, lh in zip(lines, line_heights):
+        toks = ln.split()
+        tok_widths = [
+            draw.textbbox((0, 0), tk, font=chosen_font)[2] - draw.textbbox((0, 0), tk, font=chosen_font)[0]
+            for tk in toks
+        ]
+        total_lw = sum(tok_widths) + space_w * max(0, len(toks) - 1)
+        cur_x = max(safe_left, safe_center_x - total_lw // 2)
+
+        for tk, tw in zip(toks, tok_widths):
+            is_accent = (not accent_applied) and (tk.upper() == hi_word.upper())
+            if is_accent:
+                accent_applied = True
+                # Crisp amber/gold highlight pill behind the accent word for instant thumbnail pop
+                draw.rounded_rectangle(
+                    [cur_x - 16, cur_y + 4, cur_x + tw + 16, cur_y + lh + 26],
+                    radius=16,
+                    fill=(COVER_GOLD_RGB[0], COVER_GOLD_RGB[1], COVER_GOLD_RGB[2], 255),
+                )
+                draw.text((cur_x, cur_y), tk, font=chosen_font, fill=(14, 16, 22, 255))
+            else:
+                # Subtle deep drop shadow + crisp dark outline + bright white fill
+                draw.text(
+                    (cur_x + 5, cur_y + 8),
+                    tk,
+                    font=chosen_font,
+                    fill=(0, 0, 0, 215),
+                    stroke_width=8,
+                    stroke_fill=(0, 0, 0, 215),
+                )
+                draw.text(
+                    (cur_x, cur_y),
+                    tk,
+                    font=chosen_font,
+                    fill=(255, 255, 255, 255),
+                    stroke_width=6,
+                    stroke_fill=(10, 12, 18, 255),
+                )
+            cur_x += tw + space_w
+        cur_y += lh + line_gap
+
+    # 3. Clean warm gold accent underline bar beneath hook
+    bar_w = 240
+    bar_y = cur_y - line_gap + rule_gap
+    draw.rounded_rectangle(
+        [safe_center_x - bar_w // 2, bar_y, safe_center_x + bar_w // 2, bar_y + rule_h],
+        radius=5,
+        fill=(COVER_YELLOW_RGB[0], COVER_YELLOW_RGB[1], COVER_YELLOW_RGB[2], 255),
+    )
+
+    return canvas.convert("RGB")
+
+
+# ---------------------------------------------------------------------------
 # Main Video Render Streamer
 # ---------------------------------------------------------------------------
 def render_video(
@@ -681,9 +940,15 @@ def render_video(
     audio_info: dict[str, Any],
     scene_media: dict[int, dict[str, Any]],
     output_mp4: Path,
-) -> Path:
-    """Render full 1080×1920 @ 30fps editorial video streaming directly to FFmpeg."""
+    cover_jpg_path: Path | None = None,
+) -> tuple[Path, Path]:
+    """Render full 1080×1920 @ 30fps editorial video + export cover.jpg.
+
+    Frame 0 through 0.40s is the immediately bright, zero-fade-from-black Topic Cover Frame.
+    Returns (output_mp4, cover_jpg).
+    """
     output_mp4.parent.mkdir(parents=True, exist_ok=True)
+    cover_jpg = cover_jpg_path or output_mp4.with_name(f"{output_mp4.stem}_cover.jpg")
     total_duration = float(audio_info["total_duration"])
     total_frames = int(math.ceil(total_duration * FPS))
     scene_timings = audio_info["scene_timings"]
@@ -704,6 +969,16 @@ def render_video(
                 prepared_bg[sid] = {"type": "video", "frames": vframes}
                 continue
         prepared_bg[sid] = {"type": "image", "image": _prepare_ken_burns_image(mpath)}
+
+    # Build & export exact Topic Cover Frame (frame 0 -> 0.40s) + cover.jpg
+    cover_img = build_topic_cover_frame(plan, scene_media, prepared_bg)
+    cover_img.save(cover_jpg, format="JPEG", quality=94, optimize=True)
+    # Also save a standard `cover.jpg` copy in the same render folder for convenience
+    canonical_cover = output_mp4.parent / "cover.jpg"
+    if canonical_cover != cover_jpg:
+        cover_img.save(canonical_cover, format="JPEG", quality=94, optimize=True)
+    cover_bytes = cover_img.tobytes()
+    print(f"[render] Exported Topic Cover Frame -> {cover_jpg}")
 
     ffmpeg_cmd = [
         "ffmpeg",
@@ -747,11 +1022,18 @@ def render_video(
     proc = subprocess.Popen(ffmpeg_cmd, stdin=subprocess.PIPE)
     assert proc.stdin is not None
 
+    cover_frames = int(round(COVER_DURATION_SEC * FPS))  # 12 frames = 0.40s
+
     try:
         for frame_idx in range(total_frames):
+            # First 0.40s (frames 0..11): Immediately bright Topic Cover Frame (ZERO fade-from-black!)
+            if frame_idx < cover_frames:
+                proc.stdin.write(cover_bytes)
+                continue
+
             t = frame_idx / FPS
             # Find active scene
-            active_st = scene_timings[-1]
+            active_st = scene_timings[0] if t < float(scene_timings[0]["start"]) else scene_timings[-1]
             for st in scene_timings:
                 if st["start"] <= t <= st["end"]:
                     active_st = st
@@ -804,10 +1086,10 @@ def render_video(
                 accent,
             )
 
-            # Subtle fade-in from dark at scene cut (0.14s smooth editorial cut)
+            # Crisp cut between scenes (no dark fade at 0.0s!)
             rgb = canvas.convert("RGB")
-            if local_t < 0.14 and sid > 1:
-                bright = 0.55 + 0.45 * (local_t / 0.14)
+            if local_t < 0.12 and sid > 1:
+                bright = 0.72 + 0.28 * (local_t / 0.12)
                 rgb = ImageEnhance.Brightness(rgb).enhance(bright)
 
             proc.stdin.write(rgb.tobytes())
@@ -818,5 +1100,5 @@ def render_video(
             raise RuntimeError(f"FFmpeg exited with status {ret}")
 
     size_mb = output_mp4.stat().st_size / (1024 * 1024)
-    print(f"[render] Render complete -> {output_mp4} ({size_mb:.2f} MB)")
-    return output_mp4
+    print(f"[render] Render complete -> {output_mp4} ({size_mb:.2f} MB) + cover -> {cover_jpg}")
+    return output_mp4, cover_jpg

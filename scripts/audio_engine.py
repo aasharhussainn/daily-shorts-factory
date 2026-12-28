@@ -283,7 +283,7 @@ def build_audio_track(
     all_words: list[dict[str, Any]] = []
     voice_segments: list[np.ndarray] = []
 
-    cursor_sec = 0.18  # Short crisp intro breath
+    cursor_sec = 0.40  # Exact 0.4s Topic Cover Frame intro (zero fade-from-black)
     voice_segments.append(np.zeros((int(cursor_sec * SAMPLE_RATE), 2), dtype=np.float32))
 
     tts_engine_used = "edge-tts"

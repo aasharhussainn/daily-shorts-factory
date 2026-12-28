@@ -43,7 +43,7 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r requirements.txt
 
-      - name: Run Stages 0 to 6 (Analytics -> Discover -> Script -> Render -> Drive & Gmail)
+      - name: Run Stage 1 Daily 6-Option Pitch (Analytics -> Discover -> 6 Scripts -> Pitch Email)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
@@ -71,22 +71,24 @@ jobs:
             python3 -u -m scripts.run_daily_pipeline
           fi
 
-      - name: Upload mock sample MP4 artifact (only when mock_mode=true)
+      - name: Upload mock sample MP4 & cover.jpg artifact (only when mock_mode=true)
         if: inputs.mock_mode == true
         uses: actions/upload-artifact@v4
         with:
           name: mock-daily-short
-          path: data/*/renders/*.mp4
+          path: |
+            data/*/renders/*.mp4
+            data/*/renders/*cover.jpg
           retention-days: 3
 
-      - name: Commit updated state & lightweight metadata back to repo
+      - name: Commit updated state, batches & lightweight metadata back to repo
         if: inputs.mock_mode != true
         run: |
           git config user.name "daily-shorts-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add state/ data/
+          git add state/ data/ batches/ 2>/dev/null || git add state/ data/
           if ! git diff --cached --quiet; then
-            git commit -m "chore(daily-produce): update state and daily metadata [skip ci]"
+            git commit -m "chore(daily-pitch): save 6-option batch and state [skip ci]"
             git pull --rebase origin main || true
             git push origin HEAD:main
           else

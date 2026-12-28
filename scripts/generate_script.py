@@ -87,6 +87,8 @@ Return ONLY valid JSON with this exact schema:
   "topic_category": "everyday_science | psychology_mind | hidden_history | geopolitics_world | mysteries_explained | money_economics",
   "hook_style": "shocking_question | myth_buster | hidden_fact | counterintuitive_stat",
   "target_duration_sec": 38,
+  "cover_hook": "3 TO 5 BOLD UPPERCASE WORDS",
+  "cover_highlight_word": "ONE_WORD",
   "youtube_title": "Catchy curiosity title under 68 chars #Shorts",
   "youtube_description": "2-3 simple lines explaining the topic + engaging question + #Shorts #Facts #Explained",
   "youtube_tags": ["tag1", "tag2", "tag3", "tag4", "tag5", "tag6", "shorts", "facts"],

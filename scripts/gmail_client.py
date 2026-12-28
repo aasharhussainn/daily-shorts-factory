@@ -1,9 +1,10 @@
-"""Gmail SMTP sender (with <18MB auto-compressed MP4 attachment) & IMAP reply listener."""
+"""Gmail SMTP sender (MP4 + cover.jpg attachments) & IMAP reply listener for Batch & Single jobs."""
 
 from __future__ import annotations
 
 import email
 import imaplib
+import mimetypes
 import re
 import smtplib
 import subprocess
@@ -16,6 +17,7 @@ from typing import Any
 from scripts.core.config import env_str
 
 MAX_ATTACHMENT_MB = 17.5
+MAX_TOTAL_ATTACHMENTS_MB = 22.0
 BOT_HEADER_NAME = "X-Daily-Reel-Bot"
 
 
@@ -30,15 +32,15 @@ def _gmail_creds() -> tuple[str, str, str]:
     return user, app_pw, recipient
 
 
-def compress_for_email_if_needed(video_path: Path) -> Path:
-    """Keep email attachment strictly under 18 MB so Gmail never rejects it."""
+def compress_for_email_if_needed(video_path: Path, max_mb: float = MAX_ATTACHMENT_MB) -> Path:
+    """Keep video attachment strictly under max_mb so Gmail never rejects it."""
     size_mb = video_path.stat().st_size / (1024 * 1024)
-    if size_mb <= MAX_ATTACHMENT_MB:
+    if size_mb <= max_mb:
         return video_path
 
     compressed = video_path.with_name(f"{video_path.stem}_email_preview.mp4")
     print(
-        f"[gmail] Video is {size_mb:.1f} MB (> {MAX_ATTACHMENT_MB} MB); "
+        f"[gmail] Video is {size_mb:.1f} MB (> {max_mb:.1f} MB); "
         f"compressing preview copy for email attachment..."
     )
     cmd = [
@@ -73,10 +75,11 @@ def send_email(
     subject: str,
     body_text: str,
     attachment_path: Path | None = None,
+    attachments: list[Path] | None = None,
     in_reply_to: str | None = None,
     references: str | None = None,
 ) -> str:
-    """Send an email via Gmail SMTP SSL and return its Message-ID."""
+    """Send an email via Gmail SMTP SSL with optional MP4/JPG attachments and return its Message-ID."""
     user, app_pw, recipient = _gmail_creds()
     msg = EmailMessage()
     msg_id = make_msgid(domain="daily-shorts-factory.local")
@@ -91,24 +94,54 @@ def send_email(
 
     msg.set_content(body_text)
 
-    if attachment_path and attachment_path.exists():
-        attach_file = compress_for_email_if_needed(attachment_path)
+    all_files: list[Path] = []
+    if attachment_path:
+        all_files.append(Path(attachment_path))
+    if attachments:
+        for p in attachments:
+            if p:
+                all_files.append(Path(p))
+
+    total_attached_mb = 0.0
+    for fpath in all_files:
+        if not fpath.exists():
+            continue
+        suffix = fpath.suffix.lower()
+        attach_file = fpath
+        if suffix == ".mp4":
+            attach_file = compress_for_email_if_needed(fpath)
+            maintype, subtype = "video", "mp4"
+        elif suffix in (".jpg", ".jpeg"):
+            maintype, subtype = "image", "jpeg"
+        elif suffix == ".png":
+            maintype, subtype = "image", "png"
+        else:
+            guess, _ = mimetypes.guess_type(str(fpath))
+            if guess and "/" in guess:
+                maintype, subtype = guess.split("/", 1)
+            else:
+                maintype, subtype = "application", "octet-stream"
+
         size_mb = attach_file.stat().st_size / (1024 * 1024)
-        if size_mb <= 23.0:
+        if total_attached_mb + size_mb <= MAX_TOTAL_ATTACHMENTS_MB:
             msg.add_attachment(
                 attach_file.read_bytes(),
-                maintype="video",
-                subtype="mp4",
-                filename=attachment_path.name,
+                maintype=maintype,
+                subtype=subtype,
+                filename=fpath.name,
             )
+            total_attached_mb += size_mb
         else:
-            print(f"[gmail] Warning: compressed preview still {size_mb:.1f} MB; skipping attachment (Drive link included).")
+            print(
+                f"[gmail] Skipping attachment {fpath.name} ({size_mb:.1f} MB) to stay under "
+                f"{MAX_TOTAL_ATTACHMENTS_MB:.0f} MB Gmail limit (Drive link included)."
+            )
 
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=45) as smtp:
         smtp.login(user, app_pw)
         smtp.send_message(msg)
 
-    print(f"[gmail] Sent email '{subject}' (Message-ID={msg_id})")
+    print(f"[gmail] Sent email '{subject}' (Message-ID={msg_id}, attachments={len(all_files)})")
     return msg_id
 
 
@@ -158,48 +191,75 @@ def _strip_quoted_reply(text: str) -> str:
     return "\n".join(lines).strip()
 
 
-def parse_reply_command(reply_text: str) -> dict[str, str] | None:
-    """Parse APPROVE, APPROVE NOW, or EDIT: <feedback> from top of reply text."""
+def _extract_option_numbers(raw_args: str) -> list[int]:
+    """Parse option numbers like '1, 3, 5', '#2 and #4', or 'all' into deduplicated sorted/ordered ints 1..6."""
+    if re.search(r"\bALL\b", raw_args, flags=re.IGNORECASE):
+        return [1, 2, 3, 4, 5, 6]
+    nums: list[int] = []
+    for tok in re.findall(r"\d+", raw_args):
+        val = int(tok)
+        if 1 <= val <= 6 and val not in nums:
+            nums.append(val)
+    return nums
+
+
+def parse_reply_command(reply_text: str) -> dict[str, Any] | None:
+    """Parse batch commands (PICK, PICK NOW, PREVIEW) and single commands (APPROVE, APPROVE NOW, EDIT:)."""
     clean = _strip_quoted_reply(reply_text)
     if not clean:
         return None
     first_nonempty = next((ln.strip() for ln in clean.splitlines() if ln.strip()), "")
     upper = first_nonempty.upper()
 
+    # Batch commands (Stage 2 Daily Pitch replies)
+    m_pick_now = re.match(r"^PICK\s+NOW\b[:\s]*(.*)$", first_nonempty, flags=re.IGNORECASE)
+    if m_pick_now:
+        picks = _extract_option_numbers(m_pick_now.group(1))
+        if picks:
+            return {"command": "PICK_NOW", "picks": picks, "feedback": ""}
+
+    m_pick = re.match(r"^PICK\b[:\s]*(.*)$", first_nonempty, flags=re.IGNORECASE)
+    if m_pick:
+        picks = _extract_option_numbers(m_pick.group(1))
+        if picks:
+            return {"command": "PICK", "picks": picks, "feedback": ""}
+
+    m_preview = re.match(r"^PREVIEW\b[:\s]*(.*)$", first_nonempty, flags=re.IGNORECASE)
+    if m_preview:
+        picks = _extract_option_numbers(m_preview.group(1))
+        if picks:
+            return {"command": "PREVIEW", "picks": picks, "feedback": ""}
+
+    # Legacy & single-video PREVIEW follow-up commands
     if re.match(r"^APPROVE\s+NOW\b", upper):
-        return {"command": "APPROVE_NOW", "feedback": ""}
+        return {"command": "APPROVE_NOW", "picks": [], "feedback": ""}
     if re.match(r"^APPROVE\b", upper):
-        return {"command": "APPROVE", "feedback": ""}
+        return {"command": "APPROVE", "picks": [], "feedback": ""}
     m_edit = re.match(r"^EDIT\s*:\s*(.+)$", clean, flags=re.IGNORECASE | re.DOTALL)
     if m_edit:
-        return {"command": "EDIT", "feedback": m_edit.group(1).strip()}
+        return {"command": "EDIT", "picks": [], "feedback": m_edit.group(1).strip()}
     return None
 
 
-def find_reply_for_job(job: dict[str, Any]) -> dict[str, Any] | None:
-    """Check Gmail inbox via IMAP for a human reply to a pending job's exact email thread."""
+def _search_imap_replies_for_thread(
+    search_tag: str,
+    tracked_msg_ids: set[str],
+    expected_subj: str,
+    processed_ids: set[str],
+    allowed_commands: set[str],
+) -> dict[str, Any] | None:
     user, app_pw, _ = _gmail_creds()
-    tracked_msg_ids = {
-        mid.strip()
-        for mid in (job.get("email_message_id"), job.get("latest_bot_message_id"))
-        if mid and mid.strip()
-    }
-    expected_subj = re.sub(r"^(?:re:\s*)+", "", (job.get("email_subject") or "").strip(), flags=re.IGNORECASE).lower()
-    date_tag = f"[Daily Reel {job.get('date', '')}]"
-    processed_ids = set(job.get("processed_reply_message_ids") or [])
-
     with imaplib.IMAP4_SSL("imap.gmail.com", 993) as imap:
         imap.login(user, app_pw)
         imap.select("INBOX")
 
-        # Search by date tag in Subject (fast & reliable across Gmail clients)
-        status, data = imap.search(None, f'(SUBJECT "{date_tag}")')
+        status, data = imap.search(None, f'(SUBJECT "{search_tag}")')
         if status != "OK" or not data or not data[0]:
             return None
 
         msg_nums = data[0].split()
         # Check newest messages first
-        for num in reversed(msg_nums[-25:]):
+        for num in reversed(msg_nums[-30:]):
             st, msg_data = imap.fetch(num, "(RFC822)")
             if st != "OK" or not msg_data or not msg_data[0]:
                 continue
@@ -216,8 +276,8 @@ def find_reply_for_job(job: dict[str, Any]) -> dict[str, Any] | None:
             if reply_msg_id and reply_msg_id in processed_ids:
                 continue
 
-            # Strict thread match: if In-Reply-To/References headers exist, require
-            # matching this job's exact Message-ID; otherwise fall back to exact full subject
+            # Strict thread match: require matching tracked Message-ID when headers exist,
+            # otherwise match exact normalized subject
             in_reply_to = (parsed.get("In-Reply-To") or "").strip()
             references = (parsed.get("References") or "").strip()
             subject = _decode_mime_header(parsed.get("Subject", ""))
@@ -230,14 +290,14 @@ def find_reply_for_job(job: dict[str, Any]) -> dict[str, Any] | None:
             elif expected_subj:
                 thread_matches = norm_subj == expected_subj
             else:
-                thread_matches = date_tag.lower() in norm_subj
+                thread_matches = search_tag.lower() in norm_subj
 
             if not thread_matches:
                 continue
 
             body = _extract_plain_body(parsed)
             cmd = parse_reply_command(body)
-            if cmd:
+            if cmd and cmd["command"] in allowed_commands:
                 date_hdr = parsed.get("Date", "")
                 try:
                     dt_iso = parsedate_to_datetime(date_hdr).isoformat()
@@ -250,3 +310,45 @@ def find_reply_for_job(job: dict[str, Any]) -> dict[str, Any] | None:
                     "reply_date": dt_iso,
                 }
     return None
+
+
+def find_reply_for_job(job: dict[str, Any]) -> dict[str, Any] | None:
+    """Check Gmail inbox via IMAP for APPROVE / APPROVE NOW / EDIT: reply to a pending job."""
+    tracked_msg_ids = {
+        mid.strip()
+        for mid in (job.get("email_message_id"), job.get("latest_bot_message_id"))
+        if mid and mid.strip()
+    }
+    expected_subj = re.sub(
+        r"^(?:re:\s*)+", "", (job.get("email_subject") or "").strip(), flags=re.IGNORECASE
+    ).lower()
+    date_tag = f"[Daily Reel {job.get('date', '')}"
+    processed_ids = set(job.get("processed_reply_message_ids") or [])
+    return _search_imap_replies_for_thread(
+        search_tag=date_tag,
+        tracked_msg_ids=tracked_msg_ids,
+        expected_subj=expected_subj,
+        processed_ids=processed_ids,
+        allowed_commands={"APPROVE", "APPROVE_NOW", "EDIT"},
+    )
+
+
+def find_reply_for_batch(batch: dict[str, Any]) -> dict[str, Any] | None:
+    """Check Gmail inbox via IMAP for PICK / PICK NOW / PREVIEW reply to a Daily Pitch batch."""
+    tracked_msg_ids = {
+        mid.strip()
+        for mid in (batch.get("email_message_id"), batch.get("latest_bot_message_id"))
+        if mid and mid.strip()
+    }
+    expected_subj = re.sub(
+        r"^(?:re:\s*)+", "", (batch.get("email_subject") or "").strip(), flags=re.IGNORECASE
+    ).lower()
+    pitch_tag = f"[Daily Pitch {batch.get('date', '')}]"
+    processed_ids = set(batch.get("processed_reply_message_ids") or [])
+    return _search_imap_replies_for_thread(
+        search_tag=pitch_tag,
+        tracked_msg_ids=tracked_msg_ids,
+        expected_subj=expected_subj,
+        processed_ids=processed_ids,
+        allowed_commands={"PICK", "PICK_NOW", "PREVIEW"},
+    )

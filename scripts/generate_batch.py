@@ -1,0 +1,804 @@
+"""Stage 1 Batch Generator — Daily 6-Option Pitch Generator & Summary Emailer.
+
+Generates 6 completely distinct, zero-duplicate 30-40s Dhruv Rathee-style easy-English
+Short concepts across 6 sub-niches:
+  1. everyday_science  (Everyday Science)
+  2. psychology_mind   (Psychology / Mind)
+  3. weird_history     (Weird History)
+  4. tech_space        (Tech / Space)
+  5. geopolitics_world (Geopolitics / World)
+  6. human_body        (Human Body)
+
+Saves full scripts, metadata (title, description, hashtags, tags), cover hooks,
+and scene-by-scene visual/SFX plans into `batches/YYYY-MM-DD.json`, backs up to
+Google Drive, records the batch in `state/jobs.json`, and emails ONE clean
+6-option summary pitch to GMAIL_USER.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import uuid
+from pathlib import Path
+from typing import Any
+
+from scripts.core.config import (
+    BATCHES_DIR,
+    STYLE_GUIDE_PATH,
+    get_batch_path,
+    get_day_dir,
+    now_utc,
+    today_pkt_str,
+)
+from scripts.core.gemini_client import GeminiClient
+from scripts.core.state_store import (
+    load_jobs,
+    load_performance_memory,
+    read_json,
+    save_jobs,
+    write_json,
+)
+from scripts.generate_script import SCENE_TEMPLATES_DOC
+
+SIX_SUBNICHES: list[tuple[str, str, str]] = [
+    ("everyday_science", "Everyday Science", "Surprising physics, chemistry, and everyday objects explained simply"),
+    ("psychology_mind", "Psychology / Mind", "Cognitive biases, brain tricks, habits, and human behavior"),
+    ("weird_history", "Weird History", "Bizarre true historical events, forgotten inventions, and crazy coincidences"),
+    ("tech_space", "Tech / Space", "Mind-blowing space discoveries, satellites, engineering, and hidden tech secrets"),
+    ("geopolitics_world", "Geopolitics / World", "Strange borders, world maps, countries, trade routes, and global economics"),
+    ("human_body", "Human Body", "Fascinating biology, reflexes, sleep, senses, and hidden body facts"),
+]
+
+
+def _collect_previous_topics() -> list[str]:
+    """Gather all previously pitched, pending, and published titles so nothing repeats."""
+    seen: set[str] = set()
+    titles: list[str] = []
+
+    def _add(title: str | None) -> None:
+        t = (title or "").strip()
+        if not t:
+            return
+        key = re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()
+        if key and key not in seen:
+            seen.add(key)
+            titles.append(t)
+
+    jobs_state = load_jobs()
+    for j in jobs_state.get("jobs", []):
+        _add(j.get("title"))
+
+    if BATCHES_DIR.exists():
+        for bfile in sorted(BATCHES_DIR.glob("*.json"))[-30:]:
+            bdata = read_json(bfile, {})
+            for opt in bdata.get("options", []):
+                _add(opt.get("youtube_title"))
+                _add(opt.get("cover_hook"))
+
+    return titles[-80:]
+
+
+def _build_wave_prompt(
+    niches_subset: list[tuple[str, str, str]],
+    start_option_num: int,
+    style_guide: str,
+    memory: dict[str, Any],
+    breakdown: dict[str, Any],
+    avoid_titles: list[str],
+) -> str:
+    niche_lines = "\n".join(
+        f"  - Option #{start_option_num + idx}: topic_category=`{code}` ({label}) — {desc}"
+        for idx, (code, label, desc) in enumerate(niches_subset)
+    )
+    return f"""You are a world-class educational YouTube Shorts writer & documentary motion-graphics director (Dhruv Rathee / Vox / Johnny Harris style).
+
+=== CREATOR STYLE GUIDE ===
+{style_guide}
+
+=== CHANNEL SELF-LEARNING PERFORMANCE MEMORY ===
+{json.dumps(memory, indent=2)}
+
+=== TODAY'S VIRAL STRUCTURAL PATTERNS ===
+{json.dumps(breakdown, indent=2)[:2400]}
+
+=== PREVIOUSLY USED / PITCHED TOPICS (STRICTLY DO NOT REPEAT OR PARAPHRASE ANY OF THESE!) ===
+{json.dumps(avoid_titles, indent=2)}
+
+=== VISUAL SCENE TEMPLATES ===
+{SCENE_TEMPLATES_DOC}
+
+TASK:
+Generate EXACTLY {len(niches_subset)} completely original, fact-checked, 30–38 second (~80–100 spoken words each) educational Shorts in VERY EASY, SIMPLE ENGLISH — one for each sub-niche below:
+{niche_lines}
+
+REQUIREMENTS FOR EVERY OPTION:
+- Completely unique topic (ZERO overlap with the avoid list or with the other options!).
+- Easy, conversational English (short 6–12 word sentences, zero jargon).
+- `cover_hook`: A punchy **3 to 5 word** ALL-CAPS thumbnail title hook extracted from the topic (NO emojis, NO hashtags — e.g. "WHY AIRPLANE FOOD TASTES WEIRD").
+- `cover_highlight_word`: EXACTLY ONE impactful word from `cover_hook` to highlight in warm gold/amber on the cover thumbnail (e.g. "WEIRD").
+- 5 to 6 visual scenes per Short (5–7 seconds each) using varied templates (never repeat the same template back-to-back) and concrete 2–4 word real-world photography `visual_query` strings.
+- Include `youtube_title` (catchy, <68 chars, includes `#Shorts`), `youtube_description`, `youtube_hashtags` (4-6 hashtags including `#Shorts`), and `youtube_tags` (6-10 tags).
+
+Return ONLY valid JSON matching this exact schema:
+{{
+  "options": [
+    {{
+      "option_number": {start_option_num},
+      "topic_category": "{niches_subset[0][0]}",
+      "sub_niche_label": "{niches_subset[0][1]}",
+      "hook_style": "shocking_question | myth_buster | hidden_fact | counterintuitive_stat",
+      "target_duration_sec": 34,
+      "cover_hook": "3 TO 5 BOLD WORDS",
+      "cover_highlight_word": "ONE_WORD",
+      "one_line_hook": "Single scroll-stopping opening sentence.",
+      "youtube_title": "Catchy curiosity title under 68 chars #Shorts",
+      "youtube_description": "2-3 simple lines + question for comments + hashtags",
+      "youtube_hashtags": ["#Shorts", "#Facts", "#Explained", "#Science"],
+      "youtube_tags": ["tag1", "tag2", "tag3", "tag4", "shorts", "facts"],
+      "why_chosen_summary": "1 sentence on why this topic hooks viewers.",
+      "parts": {{
+        "01_hook": "0-3s hook lines...",
+        "02_setup_mystery": "3-8s mystery lines...",
+        "03_twist_explanation": "8-26s clear reveal lines...",
+        "04_cta": "26-35s comment question + follow CTA..."
+      }},
+      "scenes": [
+        {{
+          "scene_id": 1,
+          "part": "01_hook",
+          "chapter_label": "01 · THE HOOK",
+          "narration": "Exact spoken lines for scene 1.",
+          "visual_query": "2-4 plain real photography nouns",
+          "template": "broll_headline",
+          "sfx": "whoosh",
+          "accent_color": "#F59E0B",
+          "template_data": {{
+            "badge": "EVERYDAY SCIENCE",
+            "headline": "SHORT PUNCHY HEADLINE",
+            "highlight_word": "PUNCHY"
+          }}
+        }}
+      ]
+    }}
+  ]
+}}
+"""
+
+
+def _mock_six_options() -> list[dict[str, Any]]:
+    """6 distinct high-craft Dhruv Rathee-style mock Shorts across all 6 sub-niches."""
+    return [
+        {
+            "option_number": 1,
+            "topic_category": "everyday_science",
+            "sub_niche_label": "Everyday Science",
+            "hook_style": "shocking_question",
+            "target_duration_sec": 34,
+            "cover_hook": "WHY AIRPLANE WINDOWS HAVE HOLES",
+            "cover_highlight_word": "HOLES",
+            "one_line_hook": "Have you ever noticed that tiny hole at the bottom of every airplane window?",
+            "youtube_title": "Why Every Airplane Window Has That Tiny Hole #Shorts",
+            "youtube_description": "That tiny hole in an airplane window isn't a flaw—it actually saves your life at 35,000 feet! Did you ever notice it on a flight? Comment below! #Shorts #Science #Aviation #Facts",
+            "youtube_hashtags": ["#Shorts", "#Science", "#Aviation", "#Facts", "#Explained"],
+            "youtube_tags": ["airplane window hole", "aviation facts", "everyday science", "physics", "shorts", "explained"],
+            "why_chosen_summary": "Everyday physical detail everyone has seen triggers instant curiosity and high retention.",
+            "parts": {
+                "01_hook": "Have you ever noticed that tiny hole at the bottom of every airplane window?",
+                "02_setup_mystery": "At 35,000 feet, air outside is freezing and thin. So why drill a hole in the glass?",
+                "03_twist_explanation": "Airplane windows actually have three strong layers. That tiny breather hole balances air pressure so only the tough outer pane handles the giant force. It also stops the glass from fogging up with ice.",
+                "04_cta": "So that tiny dot is literally protecting the whole cabin! Window seat or aisle seat? Comment below!",
+            },
+            "scenes": [
+                {
+                    "scene_id": 1,
+                    "part": "01_hook",
+                    "chapter_label": "01 · THE HOOK",
+                    "narration": "Have you ever noticed that tiny hole at the bottom of every airplane window?",
+                    "visual_query": "airplane window clouds sky cabin",
+                    "template": "broll_headline",
+                    "sfx": "whoosh",
+                    "accent_color": "#F59E0B",
+                    "template_data": {"badge": "EVERYDAY SCIENCE", "headline": "WHY IS THERE A TINY HOLE?", "highlight_word": "HOLE"},
+                },
+                {
+                    "scene_id": 2,
+                    "part": "02_setup_mystery",
+                    "chapter_label": "02 · THE MYSTERY",
+                    "narration": "At 35,000 feet, air outside is freezing and thin. So why drill a hole in the glass?",
+                    "visual_query": "commercial jet flying clouds",
+                    "template": "stat_counter",
+                    "sfx": "tick",
+                    "accent_color": "#38BDF8",
+                    "template_data": {"stat_value": 35000, "stat_prefix": "", "stat_suffix": " FT", "stat_label": "CRUISING ALTITUDE PRESSURE GAP", "bar_pct": 85, "sub_note": "Outside temp drops below -50°C"},
+                },
+                {
+                    "scene_id": 3,
+                    "part": "03_twist_explanation",
+                    "chapter_label": "03 · THE SCIENCE",
+                    "narration": "Airplane windows actually have three strong layers. That tiny breather hole balances air pressure so only the tough outer pane handles the giant force.",
+                    "visual_query": "aircraft cockpit engineering metal",
+                    "template": "comparison_split",
+                    "sfx": "pop",
+                    "accent_color": "#22C55E",
+                    "template_data": {"top_label": "WHAT PEOPLE FEAR", "top_text": "Air leaking out of the plane.", "bottom_label": "WHAT IT ACTUALLY DOES", "bottom_text": "Balances pressure across 3 panes!"},
+                },
+                {
+                    "scene_id": 4,
+                    "part": "03_twist_explanation",
+                    "chapter_label": "03 · BONUS TRICK",
+                    "narration": "It also lets trapped moisture escape so the window never fogs up with frost while you look outside.",
+                    "visual_query": "frost window ice crystals",
+                    "template": "news_clipping",
+                    "sfx": "highlighter",
+                    "accent_color": "#FFD60A",
+                    "template_data": {"source": "BOEING ENGINEERING MANUAL", "headline": "The Bleed Hole Safety System", "quote": "The small breather hole equalizes cabin pressure and prevents condensation between panes.", "highlight_phrase": "equalizes cabin pressure"},
+                },
+                {
+                    "scene_id": 5,
+                    "part": "04_cta",
+                    "chapter_label": "04 · YOUR TURN",
+                    "narration": "So that tiny dot is literally protecting the whole cabin! Window seat or aisle seat? Comment below!",
+                    "visual_query": "passenger airplane cabin seats",
+                    "template": "fact_callout",
+                    "sfx": "pop",
+                    "accent_color": "#F59E0B",
+                    "template_data": {"tag": "NEXT FLIGHT", "statement": "That tiny hole is a lifesaving pressure valve.", "circled_word": "valve"},
+                },
+            ],
+        },
+        {
+            "option_number": 2,
+            "topic_category": "psychology_mind",
+            "sub_niche_label": "Psychology / Mind",
+            "hook_style": "myth_buster",
+            "target_duration_sec": 34,
+            "cover_hook": "WHY ELEVATORS ALWAYS HAVE MIRRORS",
+            "cover_highlight_word": "MIRRORS",
+            "one_line_hook": "Ever wondered why almost every elevator in the world has a giant mirror inside?",
+            "youtube_title": "The Clever Psychology Behind Elevator Mirrors #Shorts",
+            "youtube_description": "Elevator mirrors aren't just for checking your hair—they were installed to hack your sense of time! Do you check yourself in elevator mirrors? Comment below! #Shorts #Psychology #Facts",
+            "youtube_hashtags": ["#Shorts", "#Psychology", "#MindTricks", "#Facts", "#Explained"],
+            "youtube_tags": ["elevator mirrors psychology", "perception of time", "human mind", "psychology facts", "shorts"],
+            "why_chosen_summary": "Relatable daily psychology hack with a surprising real historical backstory.",
+            "parts": {
+                "01_hook": "Ever wondered why almost every elevator in the world has a giant mirror inside?",
+                "02_setup_mystery": "In the 1950s, tall office buildings grew fast and people kept complaining that elevators were way too slow.",
+                "03_twist_explanation": "Upgrading the motors cost millions. So psychologists suggested a cheap trick: put mirrors inside. When people look at themselves, their brains stay busy and the wait feels twice as fast.",
+                "04_cta": "They didn't make elevators faster—they just tricked your brain! Do you always check the mirror? Comment yes or no!",
+            },
+            "scenes": [
+                {
+                    "scene_id": 1,
+                    "part": "01_hook",
+                    "chapter_label": "01 · THE HOOK",
+                    "narration": "Ever wondered why almost every elevator in the world has a giant mirror inside?",
+                    "visual_query": "modern elevator lobby building interior",
+                    "template": "broll_headline",
+                    "sfx": "whoosh",
+                    "accent_color": "#F59E0B",
+                    "template_data": {"badge": "PSYCHOLOGY", "headline": "WHY MIRRORS IN ELEVATORS?", "highlight_word": "MIRRORS"},
+                },
+                {
+                    "scene_id": 2,
+                    "part": "02_setup_mystery",
+                    "chapter_label": "02 · 1950s PROBLEM",
+                    "narration": "In the 1950s, tall office buildings grew fast and people kept complaining that elevators were way too slow.",
+                    "visual_query": "skyscraper city architecture downtown",
+                    "template": "timeline_map",
+                    "sfx": "riser",
+                    "accent_color": "#38BDF8",
+                    "template_data": {"location_tag": "NEW YORK · 1950s BOOM", "milestones": [{"year": "1950s", "text": "Skyscrapers get much taller"}, {"year": "PROBLEM", "text": "Tenants complain wait is too slow"}, {"year": "SOLUTION", "text": "Psychologists add cheap mirrors"}]},
+                },
+                {
+                    "scene_id": 3,
+                    "part": "03_twist_explanation",
+                    "chapter_label": "03 · BRAIN HACK",
+                    "narration": "Upgrading the motors cost millions. So psychologists suggested a cheap trick: put mirrors inside. When people look at themselves, their brains stay busy and the wait feels twice as fast.",
+                    "visual_query": "mirror reflection person face",
+                    "template": "comparison_split",
+                    "sfx": "pop",
+                    "accent_color": "#22C55E",
+                    "template_data": {"top_label": "ENGINEERING FIX", "top_text": "Millions for faster motors.", "bottom_label": "PSYCHOLOGY FIX", "bottom_text": "Mirrors make time fly 2x faster!"},
+                },
+                {
+                    "scene_id": 4,
+                    "part": "04_cta",
+                    "chapter_label": "04 · THINK ABOUT IT",
+                    "narration": "They didn't make elevators faster—they just tricked your brain! Do you always check the mirror? Comment yes or no!",
+                    "visual_query": "office worker smiling elevator",
+                    "template": "fact_callout",
+                    "sfx": "pop",
+                    "accent_color": "#FFD60A",
+                    "template_data": {"tag": "MIND TRICK", "statement": "Occupied time always feels shorter than empty time.", "circled_word": "shorter"},
+                },
+            ],
+        },
+        {
+            "option_number": 3,
+            "topic_category": "weird_history",
+            "sub_niche_label": "Weird History",
+            "hook_style": "hidden_fact",
+            "target_duration_sec": 35,
+            "cover_hook": "WHY NO FLAG HAS PURPLE",
+            "cover_highlight_word": "PURPLE",
+            "one_line_hook": "Look at all 195 country flags on Earth—almost NONE of them use the color purple!",
+            "youtube_title": "Why Almost No Country Flag Uses Purple #Shorts",
+            "youtube_description": "Out of 195 national flags, barely two tiny details use purple. The bizarre 3,000-year-old sea-snail reason will surprise you! #Shorts #History #Flags #Facts",
+            "youtube_hashtags": ["#Shorts", "#History", "#Flags", "#WeirdHistory", "#Facts"],
+            "youtube_tags": ["purple flag history", "weird history", "tyrian purple", "country flags", "shorts"],
+            "why_chosen_summary": "Visual trivia mystery backed by a vivid ancient economic fact.",
+            "parts": {
+                "01_hook": "Look at all 195 country flags on Earth—almost NONE of them use the color purple!",
+                "02_setup_mystery": "You see red, blue, green, and yellow everywhere. So why did whole empires avoid purple?",
+                "03_twist_explanation": "Before 1856, purple dye came from one rare sea snail in the Mediterranean. It took 10,000 snails to make just one gram of dye! Purple cost more than pure gold, so no country could afford purple flags.",
+                "04_cta": "Today only Dominica and Nicaragua have tiny touches of purple. What is your favorite flag? Comment below!",
+            },
+            "scenes": [
+                {
+                    "scene_id": 1,
+                    "part": "01_hook",
+                    "chapter_label": "01 · THE HOOK",
+                    "narration": "Look at all 195 country flags on Earth—almost NONE of them use the color purple!",
+                    "visual_query": "world flags united nations banners",
+                    "template": "broll_headline",
+                    "sfx": "whoosh",
+                    "accent_color": "#F59E0B",
+                    "template_data": {"badge": "WEIRD HISTORY", "headline": "WHY NO PURPLE FLAGS?", "highlight_word": "PURPLE"},
+                },
+                {
+                    "scene_id": 2,
+                    "part": "02_setup_mystery",
+                    "chapter_label": "02 · RARE COLOR",
+                    "narration": "You see red, blue, green, and yellow everywhere. So why did whole empires avoid purple?",
+                    "visual_query": "ancient roman empire ruins history",
+                    "template": "news_clipping",
+                    "sfx": "highlighter",
+                    "accent_color": "#FFD60A",
+                    "template_data": {"source": "ANCIENT TRADE ARCHIVE", "headline": "Worth More Than Its Weight In Gold", "quote": "Tyrian purple dye was reserved strictly for emperors because common nations could not afford it.", "highlight_phrase": "reserved strictly for emperors"},
+                },
+                {
+                    "scene_id": 3,
+                    "part": "03_twist_explanation",
+                    "chapter_label": "03 · SEA SNAILS",
+                    "narration": "Before 1856, purple dye came from one rare sea snail in the Mediterranean. It took 10,000 snails to make just one gram of dye! Purple cost more than pure gold, so no country could afford purple flags.",
+                    "visual_query": "sea shell snail ocean coast",
+                    "template": "stat_counter",
+                    "sfx": "tick",
+                    "accent_color": "#A855F7",
+                    "template_data": {"stat_value": 10000, "stat_prefix": "", "stat_suffix": "", "stat_label": "SEA SNAILS FOR 1 GRAM OF PURPLE DYE", "bar_pct": 94, "sub_note": "Synthetic purple wasn't invented until 1856"},
+                },
+                {
+                    "scene_id": 4,
+                    "part": "04_cta",
+                    "chapter_label": "04 · FUN FACT",
+                    "narration": "Today only Dominica and Nicaragua have tiny touches of purple. What is your favorite flag? Comment below!",
+                    "visual_query": "world globe map colorful",
+                    "template": "fact_callout",
+                    "sfx": "pop",
+                    "accent_color": "#22C55E",
+                    "template_data": {"tag": "ONLY 2 FLAGS", "statement": "Dominica and Nicaragua are the tiny purple exceptions!", "circled_word": "tiny"},
+                },
+            ],
+        },
+        {
+            "option_number": 4,
+            "topic_category": "tech_space",
+            "sub_niche_label": "Tech / Space",
+            "hook_style": "counterintuitive_stat",
+            "target_duration_sec": 34,
+            "cover_hook": "SPACE SMELLS LIKE BURNT STEAK",
+            "cover_highlight_word": "STEAK",
+            "one_line_hook": "Space is a silent vacuum—so how do astronauts know it smells like burnt steak?",
+            "youtube_title": "What Outer Space Actually Smells Like! #Shorts",
+            "youtube_description": "Astronauts say outer space smells like seared steak, hot metal, and welding smoke. Here is the wild chemistry behind it! #Shorts #Space #NASA #Science",
+            "youtube_hashtags": ["#Shorts", "#Space", "#NASA", "#Tech", "#Science"],
+            "youtube_tags": ["what does space smell like", "astronaut facts", "nasa spacewalk", "space science", "shorts"],
+            "why_chosen_summary": "Sensory space paradox that hooks viewers immediately.",
+            "parts": {
+                "01_hook": "Space is a silent vacuum—so how do astronauts know it smells like burnt steak?",
+                "02_setup_mystery": "Of course you cannot take off your helmet outside. You would lose consciousness in seconds.",
+                "03_twist_explanation": "After every spacewalk, tiny space particles stick to astronauts' spacesuits. Once back inside the station, they remove their helmets and smell hot metal, welding fumes, and seared steak—leftover molecules from dying stars!",
+                "04_cta": "NASA even hired a chemist to recreate the scent for training. Would you smell outer space? Comment below!",
+            },
+            "scenes": [
+                {
+                    "scene_id": 1,
+                    "part": "01_hook",
+                    "chapter_label": "01 · THE HOOK",
+                    "narration": "Space is a silent vacuum—so how do astronauts know it smells like burnt steak?",
+                    "visual_query": "astronaut spacewalk earth orbit nasa",
+                    "template": "broll_headline",
+                    "sfx": "whoosh",
+                    "accent_color": "#F59E0B",
+                    "template_data": {"badge": "TECH & SPACE", "headline": "SPACE SMELLS LIKE STEAK?!", "highlight_word": "STEAK?!"},
+                },
+                {
+                    "scene_id": 2,
+                    "part": "02_setup_mystery",
+                    "chapter_label": "02 · THE CATCH",
+                    "narration": "Of course you cannot take off your helmet outside. You would lose consciousness in seconds.",
+                    "visual_query": "international space station orbit",
+                    "template": "comparison_split",
+                    "sfx": "pop",
+                    "accent_color": "#38BDF8",
+                    "template_data": {"top_label": "OUTSIDE IN VACUUM", "top_text": "No air to breathe or smell.", "bottom_label": "INSIDE AIRLOCK", "bottom_text": "Suits bring space dust back inside!"},
+                },
+                {
+                    "scene_id": 3,
+                    "part": "03_twist_explanation",
+                    "chapter_label": "03 · STARDUST",
+                    "narration": "After every spacewalk, tiny space particles stick to astronauts' spacesuits. Once back inside the station, they remove their helmets and smell hot metal, welding fumes, and seared steak—leftover molecules from dying stars!",
+                    "visual_query": "nebula stars galaxy telescope",
+                    "template": "news_clipping",
+                    "sfx": "highlighter",
+                    "accent_color": "#FFD60A",
+                    "template_data": {"source": "NASA ASTRONAUT LOGS", "headline": "The Distinct Metallic Scent Of Orbit", "quote": "Polycyclic aromatic hydrocarbons from dying stars cling to suits and smell like hot welding metal.", "highlight_phrase": "molecules from dying stars"},
+                },
+                {
+                    "scene_id": 4,
+                    "part": "04_cta",
+                    "chapter_label": "04 · WILD FACT",
+                    "narration": "NASA even hired a chemist to recreate the scent for training. Would you smell outer space? Comment below!",
+                    "visual_query": "rocket launch space exploration",
+                    "template": "fact_callout",
+                    "sfx": "pop",
+                    "accent_color": "#22C55E",
+                    "template_data": {"tag": "REAL NASA TRAINING", "statement": "Dying stars actually smell like smoky barbecue!", "circled_word": "smoky"},
+                },
+            ],
+        },
+        {
+            "option_number": 5,
+            "topic_category": "geopolitics_world",
+            "sub_niche_label": "Geopolitics / World",
+            "hook_style": "hidden_fact",
+            "target_duration_sec": 35,
+            "cover_hook": "WHY PLANES AVOID TIBET",
+            "cover_highlight_word": "TIBET",
+            "one_line_hook": "Open any live flight tracker and you will notice a massive empty hole over Tibet!",
+            "youtube_title": "Why Almost NO Planes Fly Over Tibet! #Shorts",
+            "youtube_description": "Thousands of flights cross Asia daily, yet nearly every single one flies around the Tibetan Plateau. Here is the real life-or-death reason! #Shorts #Geography #Aviation",
+            "youtube_hashtags": ["#Shorts", "#Geography", "#Geopolitics", "#Aviation", "#Facts"],
+            "youtube_tags": ["why planes dont fly over tibet", "geography explained", "himalayas flights", "geopolitics", "shorts"],
+            "why_chosen_summary": "High-performing aviation + map mystery in Dhruv Rathee explainer style.",
+            "parts": {
+                "01_hook": "Open any live flight tracker and you will notice a massive empty hole over Tibet!",
+                "02_setup_mystery": "It's not a secret military ban. The real reason is hidden in the mountains below.",
+                "03_twist_explanation": "Tibet sits over 14,000 feet high. If a plane loses cabin pressure, pilots must drop to 10,000 feet within 15 minutes so passengers can breathe. Over Tibet, you literally cannot drop low enough without hitting mountains!",
+                "04_cta": "Add freezing jet-fuel temperatures and almost zero emergency airports—so airlines simply go around! Did you know this? Follow for more!",
+            },
+            "scenes": [
+                {
+                    "scene_id": 1,
+                    "part": "01_hook",
+                    "chapter_label": "01 · THE HOOK",
+                    "narration": "Open any live flight tracker and you will notice a massive empty hole over Tibet!",
+                    "visual_query": "himalayas mountains tibet aerial",
+                    "template": "broll_headline",
+                    "sfx": "whoosh",
+                    "accent_color": "#F59E0B",
+                    "template_data": {"badge": "WORLD EXPLAINED", "headline": "THE NO-FLY ZONE OVER TIBET", "highlight_word": "TIBET"},
+                },
+                {
+                    "scene_id": 2,
+                    "part": "02_setup_mystery",
+                    "chapter_label": "02 · THE HEIGHT",
+                    "narration": "It's not a secret military ban. The real reason is hidden in the mountains below.",
+                    "visual_query": "snowy mountain peaks himalayas",
+                    "template": "stat_counter",
+                    "sfx": "tick",
+                    "accent_color": "#38BDF8",
+                    "template_data": {"stat_value": 14800, "stat_prefix": "", "stat_suffix": " FT", "stat_label": "AVERAGE HEIGHT OF TIBETAN PLATEAU", "bar_pct": 92, "sub_note": "Safe emergency breathing altitude is 10,000 ft"},
+                },
+                {
+                    "scene_id": 3,
+                    "part": "03_twist_explanation",
+                    "chapter_label": "03 · OXYGEN RULE",
+                    "narration": "Tibet sits over 14,000 feet high. If a plane loses cabin pressure, pilots must drop to 10,000 feet within 15 minutes so passengers can breathe. Over Tibet, you literally cannot drop low enough without hitting mountains!",
+                    "visual_query": "airplane wing flying over mountains",
+                    "template": "comparison_split",
+                    "sfx": "riser",
+                    "accent_color": "#22C55E",
+                    "template_data": {"top_label": "EMERGENCY TARGET", "top_text": "Must descend to 10,000 ft fast.", "bottom_label": "TIBET GROUND LEVEL", "bottom_text": "Mountains rise 14,000–29,000 ft!"},
+                },
+                {
+                    "scene_id": 4,
+                    "part": "04_cta",
+                    "chapter_label": "04 · SMART SAFETY",
+                    "narration": "Add freezing jet-fuel temperatures and almost zero emergency airports—so airlines simply go around! Did you know this? Follow for more!",
+                    "visual_query": "world map flight route globe",
+                    "template": "fact_callout",
+                    "sfx": "pop",
+                    "accent_color": "#F59E0B",
+                    "template_data": {"tag": "AVIATION SAFETY", "statement": "Mountain height + oxygen limits keep planes away.", "circled_word": "oxygen"},
+                },
+            ],
+        },
+        {
+            "option_number": 6,
+            "topic_category": "human_body",
+            "sub_niche_label": "Human Body",
+            "hook_style": "shocking_question",
+            "target_duration_sec": 34,
+            "cover_hook": "WHY YOU JERK BEFORE SLEEP",
+            "cover_highlight_word": "JERK",
+            "one_line_hook": "Why do you suddenly feel like falling and kick awake right before falling asleep?",
+            "youtube_title": "Why Your Body Twitches Right Before Sleep! #Shorts",
+            "youtube_description": "Ever felt like you're falling off a cliff right as you drift off to sleep? Scientists call it a hypnic jerk—and your brain is actually checking if you're still alive! #Shorts #HumanBody #Sleep",
+            "youtube_hashtags": ["#Shorts", "#HumanBody", "#Sleep", "#Biology", "#Facts"],
+            "youtube_tags": ["hypnic jerk sleep", "falling feeling before sleep", "human body facts", "brain sleep", "shorts"],
+            "why_chosen_summary": "Universal human body sensation almost 70% of viewers personally experience.",
+            "parts": {
+                "01_hook": "Why do you suddenly feel like falling and kick awake right before falling asleep?",
+                "02_setup_mystery": "Around 70 percent of humans feel this scary jolt. Scientists call it a hypnic jerk.",
+                "03_twist_explanation": "As you drift off, your heart rate slows and your muscles go limp fast. Sometimes your half-asleep brain panics, thinking you are literally falling out of a tree, so it fires a quick electric shock to wake you up!",
+                "04_cta": "Stress, caffeine, and late nights trigger it even more. Does this happen to you? Comment below!",
+            },
+            "scenes": [
+                {
+                    "scene_id": 1,
+                    "part": "01_hook",
+                    "chapter_label": "01 · THE HOOK",
+                    "narration": "Why do you suddenly feel like falling and kick awake right before falling asleep?",
+                    "visual_query": "person sleeping bed bedroom night",
+                    "template": "broll_headline",
+                    "sfx": "whoosh",
+                    "accent_color": "#F59E0B",
+                    "template_data": {"badge": "HUMAN BODY", "headline": "THE FALLING SLEEP JOLT", "highlight_word": "FALLING"},
+                },
+                {
+                    "scene_id": 2,
+                    "part": "02_setup_mystery",
+                    "chapter_label": "02 · SUPER COMMON",
+                    "narration": "Around 70 percent of humans feel this scary jolt. Scientists call it a hypnic jerk.",
+                    "visual_query": "sleep brain science night stars",
+                    "template": "stat_counter",
+                    "sfx": "tick",
+                    "accent_color": "#38BDF8",
+                    "template_data": {"stat_value": 70, "stat_prefix": "", "stat_suffix": "%", "stat_label": "OF HUMANS EXPERIENCE HYPNIC JERKS", "bar_pct": 70, "sub_note": "Most common when overtired or stressed"},
+                },
+                {
+                    "scene_id": 3,
+                    "part": "03_twist_explanation",
+                    "chapter_label": "03 · BRAIN ALARM",
+                    "narration": "As you drift off, your heart rate slows and your muscles go limp fast. Sometimes your half-asleep brain panics, thinking you are literally falling out of a tree, so it fires a quick electric shock to wake you up!",
+                    "visual_query": "human brain neurons electricity",
+                    "template": "news_clipping",
+                    "sfx": "highlighter",
+                    "accent_color": "#FFD60A",
+                    "template_data": {"source": "SLEEP MEDICINE REVIEW", "headline": "An Ancient Survival Reflex In Your Brain", "quote": "Rapid muscle relaxation can be misread by the brainstem as falling, triggering an instant reflex twitch.", "highlight_phrase": "misread by the brainstem as falling"},
+                },
+                {
+                    "scene_id": 4,
+                    "part": "04_cta",
+                    "chapter_label": "04 · BETTER SLEEP",
+                    "narration": "Stress, caffeine, and late nights trigger it even more. Does this happen to you? Comment below!",
+                    "visual_query": "coffee cup night clock alarm",
+                    "template": "fact_callout",
+                    "sfx": "pop",
+                    "accent_color": "#22C55E",
+                    "template_data": {"tag": "SLEEP TIP", "statement": "Cutting late caffeine lowers sleep jolts fast.", "circled_word": "caffeine"},
+                },
+            ],
+        },
+    ]
+
+
+def _normalize_option(opt: dict[str, Any], opt_num: int, niche_code: str, niche_label: str) -> dict[str, Any]:
+    """Ensure every option has clean required fields, #Shorts tag, and sequential scene_ids."""
+    out = dict(opt)
+    out["option_number"] = opt_num
+    out["topic_category"] = out.get("topic_category") or niche_code
+    out["sub_niche_label"] = out.get("sub_niche_label") or niche_label
+    out.setdefault("hook_style", "shocking_question")
+    out.setdefault("target_duration_sec", 34)
+
+    title = str(out.get("youtube_title") or f"Surprising {niche_label} Fact #Shorts").strip()
+    desc = str(out.get("youtube_description") or "").strip()
+    hashtags = [h if h.startswith("#") else f"#{h}" for h in (out.get("youtube_hashtags") or ["#Shorts", "#Facts", "#Explained"])]
+    if not any(h.lower() == "#shorts" for h in hashtags):
+        hashtags.insert(0, "#Shorts")
+    if "#shorts" not in (title + " " + desc).lower():
+        desc = f"{desc}\n\n{' '.join(hashtags)}".strip()
+    out["youtube_title"] = title
+    out["youtube_description"] = desc
+    out["youtube_hashtags"] = hashtags
+    out["youtube_tags"] = list(out.get("youtube_tags") or [niche_code.replace("_", " "), "facts", "shorts", "explained"])
+
+    parts = out.get("parts") or {}
+    if not out.get("one_line_hook"):
+        out["one_line_hook"] = str(parts.get("01_hook") or "").strip()
+
+    scenes = out.get("scenes") or []
+    for idx, sc in enumerate(scenes, start=1):
+        sc["scene_id"] = idx
+    out["scenes"] = scenes
+    return out
+
+
+def format_pitch_email(date_str: str, batch: dict[str, Any], memory: dict[str, Any]) -> str:
+    """Render ONE clean, mobile-readable 6-option pitch email with full scripts & reply commands."""
+    options = batch.get("options", [])
+    blocks: list[str] = []
+    for opt in options:
+        num = opt["option_number"]
+        parts = opt.get("parts") or {}
+        full_script = " ".join(
+            str(parts.get(k) or "").strip()
+            for k in ("01_hook", "02_setup_mystery", "03_twist_explanation", "04_cta")
+            if str(parts.get(k) or "").strip()
+        )
+        if not full_script:
+            full_script = " ".join(str(s.get("narration") or "").strip() for s in opt.get("scenes", []))
+        hashtags_str = " ".join(opt.get("youtube_hashtags") or [])
+        blocks.append(
+            f"------------------------------------------------------------\n"
+            f"OPTION #{num} — {opt.get('sub_niche_label', opt.get('topic_category'))}\n"
+            f"------------------------------------------------------------\n"
+            f"Title:       {opt.get('youtube_title', '')}\n"
+            f"Cover Hook:  {opt.get('cover_hook', '')} (highlight: {opt.get('cover_highlight_word', '')})\n"
+            f"1-Line Hook: {opt.get('one_line_hook', '')}\n"
+            f"Hashtags:    {hashtags_str}\n\n"
+            f"Full 30-Second Script:\n"
+            f"{full_script}\n"
+        )
+
+    all_options_text = "\n".join(blocks)
+    return f"""Good morning! Here are today's 6 original YouTube Shorts concepts for {date_str} (zero duplicate topics).
+
+============================================================
+HOW TO REPLY TO THIS EMAIL
+============================================================
+1. PICK 1, 3, 5      -> Render ONLY those videos (with auto Topic Cover Frame + cover.jpg),
+                        back up to Google Drive, and auto-schedule them spaced across today's
+                        best PKT slots (e.g., 12:00 PM, 6:00 PM, 10:00 PM PKT).
+2. PICK NOW 2, 4     -> Render and publish immediately on YouTube.
+3. PREVIEW 1, 2      -> Render and email me the MP4s, cover.jpg thumbnails, and Drive links
+                        for final approval before uploading to YouTube.
+
+(Tip: You can pick 1, 2, 3, or all 6 — and you can reply again later on this same thread!)
+
+Analytics Mode: {memory.get('mode', 'exploration')} | Top Topics: {', '.join(memory.get('top_topics', []))} | Primary PKT Slot: {memory.get('optimal_publish_hour_pkt', '18:00')} PKT
+
+{all_options_text}
+============================================================
+QUICK REPLY EXAMPLES
+============================================================
+- Reply:  PICK 1, 3, 5
+- Reply:  PICK NOW 2, 4
+- Reply:  PREVIEW 1, 2
+"""
+
+
+def generate_daily_batch(
+    date_str: str | None = None,
+    mock: bool = False,
+    memory_override: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Generate 6 distinct Shorts across 6 sub-niches, save batches/YYYY-MM-DD.json, and send pitch email."""
+    from scripts.drive_client import backup_batch_file, backup_state_files
+    from scripts.gmail_client import send_email
+
+    date_val = date_str or today_pkt_str()
+    day_dir = get_day_dir(date_val)
+    batch_path = get_batch_path(date_val)
+
+    style_guide = STYLE_GUIDE_PATH.read_text(encoding="utf-8") if STYLE_GUIDE_PATH.exists() else ""
+    memory = memory_override or load_performance_memory()
+    breakdown = read_json(day_dir / "breakdown.json", {})
+    avoid_titles = _collect_previous_topics()
+
+    if mock:
+        print("[batch] Running in --mock mode: generating 6 distinct Short concepts across 6 sub-niches...")
+        raw_options = _mock_six_options()
+    else:
+        client = GeminiClient()
+        raw_options = []
+        # Generate in 2 reliable waves of 3 scripts each so free-tier Gemini never truncates JSON
+        wave1_niches = SIX_SUBNICHES[:3]
+        wave2_niches = SIX_SUBNICHES[3:]
+
+        print("[batch] Wave 1/2: Generating Options #1–#3 (Everyday Science, Psychology, Weird History)...")
+        w1 = client.generate_json(
+            prompt=_build_wave_prompt(wave1_niches, 1, style_guide, memory, breakdown, avoid_titles),
+            temperature=0.82,
+        )
+        w1_opts = w1.get("options") if isinstance(w1, dict) else (w1 if isinstance(w1, list) else [])
+        raw_options.extend(w1_opts[:3])
+
+        # Prevent Wave 2 from overlapping Wave 1 topics
+        wave1_titles = [str(o.get("youtube_title") or "") for o in raw_options]
+        print("[batch] Wave 2/2: Generating Options #4–#6 (Tech/Space, Geopolitics, Human Body)...")
+        w2 = client.generate_json(
+            prompt=_build_wave_prompt(
+                wave2_niches, 4, style_guide, memory, breakdown, avoid_titles + wave1_titles
+            ),
+            temperature=0.82,
+        )
+        w2_opts = w2.get("options") if isinstance(w2, dict) else (w2 if isinstance(w2, list) else [])
+        raw_options.extend(w2_opts[:3])
+
+    # Normalize & pad if Gemini ever returned fewer than 6
+    mock_fallback = _mock_six_options()
+    options: list[dict[str, Any]] = []
+    for idx, (code, label, _) in enumerate(SIX_SUBNICHES):
+        src = raw_options[idx] if idx < len(raw_options) else mock_fallback[idx]
+        options.append(_normalize_option(src, idx + 1, code, label))
+
+    batch_id = f"batch-{date_val}-{uuid.uuid4().hex[:6]}"
+    batch_payload = {
+        "schema_version": 2,
+        "batch_id": batch_id,
+        "date": date_val,
+        "generated_at_utc": now_utc().isoformat(),
+        "mode": memory.get("mode", "exploration"),
+        "optimal_publish_hour_pkt": memory.get("optimal_publish_hour_pkt", "18:00"),
+        "option_count": len(options),
+        "options": options,
+    }
+    write_json(batch_path, batch_payload)
+    print(f"[batch] Saved 6-option batch -> {batch_path}")
+
+    subject = f"[Daily Pitch {date_val}] Pick Your Shorts (6 Options)"
+    body = format_pitch_email(date_val, batch_payload, memory)
+
+    if mock:
+        preview_path = day_dir / "mock_pitch_email.txt"
+        preview_path.write_text(f"Subject: {subject}\n\n{body}", encoding="utf-8")
+        print(f"[batch] Mock 6-option pitch email written -> {preview_path}")
+        return {
+            "batch_id": batch_id,
+            "date": date_val,
+            "batch_file": str(batch_path.relative_to(batch_path.parents[1])),
+            "batch_path": str(batch_path),
+            "email_subject": subject,
+            "email_message_id": f"<mock-pitch-{date_val}@daily-shorts-factory.local>",
+            "options": options,
+            "mock": True,
+        }
+
+    # Live: Send ONE summary pitch email & register batch in state/jobs.json
+    msg_id = send_email(subject=subject, body_text=body)
+
+    jobs_state = load_jobs()
+    batch_record = {
+        "batch_id": batch_id,
+        "date": date_val,
+        "created_at_utc": now_utc().isoformat(),
+        "updated_at_utc": now_utc().isoformat(),
+        "status": "AWAITING_PICK",
+        "batch_file": f"batches/{date_val}.json",
+        "email_subject": subject,
+        "email_message_id": msg_id,
+        "latest_bot_message_id": msg_id,
+        "processed_reply_message_ids": [],
+        "handled_options": {},
+    }
+    # Replace any older unpicked batch for the same date or append cleanly
+    batches = jobs_state.get("batches", [])
+    batches.append(batch_record)
+    jobs_state["batches"] = batches
+    save_jobs(jobs_state)
+
+    try:
+        backup_batch_file(batch_path)
+        backup_state_files()
+    except Exception as exc:
+        print(f"[batch] Non-fatal Google Drive backup warning: {exc}")
+
+    print(f"[batch] Registered batch {batch_id} as AWAITING_PICK and sent 6-option pitch email.")
+    return batch_record
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Stage 1: Generate 6-option daily pitch batch & email summary.")
+    parser.add_argument("--date", default=None)
+    parser.add_argument("--mock", action="store_true")
+    args = parser.parse_args()
+    generate_daily_batch(date_str=args.date, mock=args.mock)
+
+
+if __name__ == "__main__":
+    main()

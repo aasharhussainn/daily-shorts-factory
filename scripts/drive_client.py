@@ -1,4 +1,4 @@
-"""Google Drive API helper (Pending/, Published/, State-Backups/ folders)."""
+"""Google Drive API helper (Pending/, Published/, Batches/, State-Backups/ folders)."""
 
 from __future__ import annotations
 
@@ -46,33 +46,58 @@ def ensure_drive_folders(service=None) -> dict[str, str]:
     root_id = _get_or_create_folder(svc, ROOT_FOLDER_NAME)
     pending_id = _get_or_create_folder(svc, "Pending", parent_id=root_id)
     published_id = _get_or_create_folder(svc, "Published", parent_id=root_id)
+    batches_id = _get_or_create_folder(svc, "Batches", parent_id=root_id)
     backups_id = _get_or_create_folder(svc, "State-Backups", parent_id=root_id)
     return {
         "root": root_id,
         "pending": pending_id,
         "published": published_id,
+        "batches": batches_id,
         "backups": backups_id,
     }
 
 
-def upload_video_to_pending(video_path: Path, filename: str | None = None) -> dict[str, str]:
+def _upload_file_to_folder(
+    file_path: Path,
+    folder_key: str,
+    mime_type: str,
+    filename: str | None = None,
+    resumable: bool = True,
+) -> dict[str, str]:
     svc = build_drive_service()
     folders = ensure_drive_folders(svc)
     file_meta = {
-        "name": filename or video_path.name,
-        "parents": [folders["pending"]],
+        "name": filename or file_path.name,
+        "parents": [folders[folder_key]],
     }
-    media = MediaFileUpload(str(video_path), mimetype="video/mp4", resumable=True)
+    media = MediaFileUpload(str(file_path), mimetype=mime_type, resumable=resumable)
     created = (
         svc.files()
         .create(body=file_meta, media_body=media, fields="id, webViewLink, webContentLink")
         .execute()
     )
-    print(f"[drive] Uploaded {video_path.name} to Daily-AI-Reels/Pending/ (id={created['id']})")
+    folder_title = folder_key.capitalize()
+    print(f"[drive] Uploaded {file_meta['name']} to Daily-AI-Reels/{folder_title}/ (id={created['id']})")
     return {
         "drive_file_id": created["id"],
         "drive_web_link": created.get("webViewLink", f"https://drive.google.com/file/d/{created['id']}/view"),
     }
+
+
+def upload_video_to_pending(video_path: Path, filename: str | None = None) -> dict[str, str]:
+    return _upload_file_to_folder(video_path, "pending", "video/mp4", filename=filename, resumable=True)
+
+
+def upload_video_to_published(video_path: Path, filename: str | None = None) -> dict[str, str]:
+    return _upload_file_to_folder(video_path, "published", "video/mp4", filename=filename, resumable=True)
+
+
+def upload_cover_to_pending(cover_path: Path, filename: str | None = None) -> dict[str, str]:
+    return _upload_file_to_folder(cover_path, "pending", "image/jpeg", filename=filename, resumable=False)
+
+
+def upload_cover_to_published(cover_path: Path, filename: str | None = None) -> dict[str, str]:
+    return _upload_file_to_folder(cover_path, "published", "image/jpeg", filename=filename, resumable=False)
 
 
 def download_video(drive_file_id: str, dest_path: Path) -> Path:
@@ -100,6 +125,27 @@ def move_file_to_published(drive_file_id: str) -> None:
         fields="id, parents",
     ).execute()
     print(f"[drive] Moved file {drive_file_id} -> Daily-AI-Reels/Published/")
+
+
+def backup_batch_file(batch_path: Path) -> None:
+    """Mirror batches/YYYY-MM-DD.json into Daily-AI-Reels/Batches/ (update in place)."""
+    if not batch_path.exists():
+        return
+    svc = build_drive_service()
+    folders = ensure_drive_folders(svc)
+    folder_id = folders["batches"]
+    q = f"name = '{batch_path.name}' and '{folder_id}' in parents and trashed = false"
+    existing = svc.files().list(q=q, fields="files(id)").execute().get("files", [])
+    media = MediaFileUpload(str(batch_path), mimetype="application/json", resumable=False)
+    if existing:
+        svc.files().update(fileId=existing[0]["id"], media_body=media).execute()
+    else:
+        svc.files().create(
+            body={"name": batch_path.name, "parents": [folder_id]},
+            media_body=media,
+            fields="id",
+        ).execute()
+    print(f"[drive] Backed up {batch_path.name} to Daily-AI-Reels/Batches/")
 
 
 def backup_state_files() -> None:

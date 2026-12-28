@@ -38,10 +38,15 @@ def write_json(path: Path, data: Any) -> None:
 
 
 def load_jobs() -> dict[str, Any]:
-    return read_json(JOBS_STATE_PATH, {"schema_version": 1, "jobs": []})
+    data = read_json(JOBS_STATE_PATH, {"schema_version": 1, "jobs": [], "batches": []})
+    data.setdefault("jobs", [])
+    data.setdefault("batches", [])
+    return data
 
 
 def save_jobs(data: dict[str, Any]) -> None:
+    data.setdefault("jobs", [])
+    data.setdefault("batches", [])
     write_json(JOBS_STATE_PATH, data)
 
 

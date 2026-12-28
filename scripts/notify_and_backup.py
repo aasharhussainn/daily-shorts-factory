@@ -1,4 +1,4 @@
-"""Stage 6 — Google Drive Backup, State Persistence & Gmail Review Email."""
+"""Stage 6 — Google Drive Backup (MP4 + cover.jpg), State Persistence & Gmail Review Email."""
 
 from __future__ import annotations
 
@@ -19,7 +19,11 @@ from scripts.core.state_store import (
     read_json,
     save_jobs,
 )
-from scripts.drive_client import backup_state_files, upload_video_to_pending
+from scripts.drive_client import (
+    backup_state_files,
+    upload_cover_to_pending,
+    upload_video_to_pending,
+)
 from scripts.gmail_client import send_email
 
 
@@ -29,9 +33,11 @@ def _format_review_email(
     qa_report: dict[str, Any],
     memory: dict[str, Any],
     drive_web_link: str,
+    cover_drive_web_link: str,
     recommended_human_pkt: str,
     slot_pkt: str,
     is_revision: bool = False,
+    option_num: int | None = None,
 ) -> str:
     parts = plan.get("parts", {})
     qa_passed = qa_report.get("passed", False)
@@ -42,21 +48,23 @@ def _format_review_email(
         if is_revision
         else ""
     )
+    opt_label = f" (Option #{option_num})" if option_num is not None else ""
 
-    return f"""{revision_banner}Hello! Your daily YouTube Short for {date_str} is rendered, QA-checked, and backed up to Google Drive.
+    return f"""{revision_banner}Hello! Your YouTube Short preview for {date_str}{opt_label} is rendered with its Topic Cover Frame, QA-checked, and backed up to Google Drive.
 
 ============================================================
 HOW TO REPLY TO THIS EMAIL
 ============================================================
-1. Reply "APPROVE"      -> Auto-schedule on YouTube for {recommended_human_pkt}
-2. Reply "APPROVE NOW"  -> Upload & publish immediately
+1. Reply "APPROVE"       -> Auto-schedule on YouTube for {recommended_human_pkt}
+2. Reply "APPROVE NOW"   -> Upload & publish immediately
 3. Reply "EDIT: <notes>" -> Regenerate script & video with your feedback and re-send here
 
 ============================================================
-VIDEO & GOOGLE DRIVE LINK
+VIDEO & COVER THUMBNAIL (GOOGLE DRIVE)
 ============================================================
-Full-Quality MP4 (Google Drive): {drive_web_link}
-(A mobile-friendly MP4 preview is also attached directly to this email.)
+Full-Quality MP4 (Google Drive):  {drive_web_link}
+Cover Thumbnail (cover.jpg):      {cover_drive_web_link}
+(Both the MP4 preview and cover.jpg for Instagram Reels are attached directly to this email!)
 
 ============================================================
 AUTOMATED QA STATUS: {qa_badge}
@@ -65,6 +73,7 @@ AUTOMATED QA STATUS: {qa_badge}
 - Codecs:       {checks.get('video_codec', {}).get('value', 'h264')} / {checks.get('audio_codec', {}).get('value', 'aac')}
 - Duration:     {checks.get('duration_sec', {}).get('value', '?')}s (A/V sync delta: {checks.get('audio_video_sync_delta_sec', {}).get('value', '?')}s)
 - File Size:    {qa_report.get('file_size_mb', '?')} MB
+- Cover Hook:   {plan.get('cover_hook', '')}
 
 ============================================================
 SELF-LEARNING ANALYTICS INSIGHT
@@ -72,7 +81,6 @@ SELF-LEARNING ANALYTICS INSIGHT
 - Mode:            {memory.get('mode', 'exploration')} ({memory.get('published_video_count', 0)} published videos analyzed)
 - Chosen Slot:     {slot_pkt} PKT -> Next scheduled window: {recommended_human_pkt}
 - Top Topics:      {', '.join(memory.get('top_topics', []))}
-- Strategy Note:   {memory.get('strategy_notes', '')}
 - Why This Script: {plan.get('why_chosen_summary', '')}
 
 ============================================================
@@ -109,13 +117,19 @@ def notify_and_backup(
     mock: bool = False,
     existing_job: dict[str, Any] | None = None,
     memory_override: dict[str, Any] | None = None,
+    plan_override: dict[str, Any] | None = None,
+    option_num: int | None = None,
+    batch_id: str | None = None,
 ) -> dict[str, Any]:
     date_val = date_str or today_pkt_str()
     day_dir = get_day_dir(date_val)
-    plan = read_json(day_dir / "script_plan.json", {})
-    qa_report = read_json(day_dir / "qa_report.json", {})
+    opt_tag = f"_opt{option_num}" if option_num is not None else ""
+
+    plan = plan_override if plan_override is not None else read_json(day_dir / "script_plan.json", {})
+    qa_report = read_json(day_dir / f"qa_report{opt_tag}.json", {})
     memory = memory_override or load_performance_memory()
-    video_path = day_dir / "renders" / f"daily_short_{date_val}.mp4"
+    video_path = day_dir / "renders" / f"daily_short_{date_val}{opt_tag}.mp4"
+    cover_path = day_dir / "renders" / f"daily_short_{date_val}{opt_tag}_cover.jpg"
     if not video_path.exists():
         raise FileNotFoundError(f"Rendered video missing: {video_path}")
 
@@ -124,48 +138,80 @@ def notify_and_backup(
 
     is_revision = existing_job is not None
     clean_title = str(plan.get("youtube_title") or "Daily Educational Short").replace("#Shorts", "").strip()
+    opt_subject_tag = f" #{option_num}" if option_num is not None else ""
     subject = (
         f"Re: {existing_job['email_subject']}"
         if is_revision and existing_job.get("email_subject")
-        else f"[Daily Reel {date_val}] Ready to Publish — {clean_title}"
+        else f"[Daily Reel {date_val}{opt_subject_tag}] Ready to Publish — {clean_title}"
     )
 
     if mock:
         drive_info = {
-            "drive_file_id": f"MOCK_DRIVE_{date_val}",
-            "drive_web_link": f"https://drive.google.com/file/d/MOCK_DRIVE_{date_val}/view",
+            "drive_file_id": f"MOCK_DRIVE_{date_val}{opt_tag}",
+            "drive_web_link": f"https://drive.google.com/file/d/MOCK_DRIVE_{date_val}{opt_tag}/view",
+        }
+        cover_info = {
+            "drive_file_id": f"MOCK_COVER_{date_val}{opt_tag}",
+            "drive_web_link": f"https://drive.google.com/file/d/MOCK_COVER_{date_val}{opt_tag}/view",
         }
         email_body = _format_review_email(
-            date_val, plan, qa_report, memory, drive_info["drive_web_link"], human_pkt, slot_pkt, is_revision
+            date_val,
+            plan,
+            qa_report,
+            memory,
+            drive_info["drive_web_link"],
+            cover_info["drive_web_link"],
+            human_pkt,
+            slot_pkt,
+            is_revision,
+            option_num=option_num,
         )
-        preview_email_path = day_dir / "mock_review_email.txt"
+        preview_email_path = day_dir / f"mock_review_email{opt_tag}.txt"
         preview_email_path.write_text(f"Subject: {subject}\n\n{email_body}", encoding="utf-8")
-        msg_id = f"<mock-{date_val}@daily-shorts-factory.local>"
+        msg_id = f"<mock-{date_val}{opt_tag}@daily-shorts-factory.local>"
         print(f"[stage-6] Mock Drive backup + Gmail preview written -> {preview_email_path}")
         return {
-            "job_id": f"mock-job-{date_val}",
+            "job_id": f"mock-job-{date_val}{opt_tag}",
             "date": date_val,
             "status": "PENDING_APPROVAL",
             "title": plan.get("youtube_title", ""),
             "recommended_publish_at": iso_utc,
             "publish_slot_pkt": slot_pkt,
             "drive_file_id": drive_info["drive_file_id"],
+            "cover_drive_file_id": cover_info["drive_file_id"],
+            "cover_drive_web_link": cover_info["drive_web_link"],
             "email_message_id": msg_id,
             "mock": True,
         }
 
-    # Live Stage 6: Upload to Drive -> Send Gmail -> Save jobs.json -> Backup state to Drive
+    # Live Stage 6: Upload MP4 + cover.jpg to Drive -> Send Gmail -> Save jobs.json -> Backup state
     rev_suffix = f"_rev{int(existing_job.get('revision_count', 0)) + 1}" if is_revision else ""
-    drive_filename = f"daily_short_{date_val}{rev_suffix}.mp4"
+    drive_filename = f"daily_short_{date_val}{opt_tag}{rev_suffix}.mp4"
     drive_info = upload_video_to_pending(video_path, filename=drive_filename)
 
+    cover_info = {"drive_file_id": None, "drive_web_link": "(not available)"}
+    attachments: list[Path] = [video_path]
+    if cover_path.exists():
+        cover_filename = f"daily_short_{date_val}{opt_tag}{rev_suffix}_cover.jpg"
+        cover_info = upload_cover_to_pending(cover_path, filename=cover_filename)
+        attachments.append(cover_path)
+
     email_body = _format_review_email(
-        date_val, plan, qa_report, memory, drive_info["drive_web_link"], human_pkt, slot_pkt, is_revision
+        date_val,
+        plan,
+        qa_report,
+        memory,
+        drive_info["drive_web_link"],
+        str(cover_info["drive_web_link"]),
+        human_pkt,
+        slot_pkt,
+        is_revision,
+        option_num=option_num,
     )
     msg_id = send_email(
         subject=subject,
         body_text=email_body,
-        attachment_path=video_path,
+        attachments=attachments,
         in_reply_to=existing_job.get("email_message_id") if is_revision else None,
         references=existing_job.get("email_message_id") if is_revision else None,
     )
@@ -180,6 +226,8 @@ def notify_and_backup(
                     {
                         "drive_file_id": drive_info["drive_file_id"],
                         "drive_web_link": drive_info["drive_web_link"],
+                        "cover_drive_file_id": cover_info["drive_file_id"],
+                        "cover_drive_web_link": cover_info["drive_web_link"],
                         "title": plan.get("youtube_title", ""),
                         "description": plan.get("youtube_description", ""),
                         "tags": plan.get("youtube_tags", []),
@@ -203,13 +251,17 @@ def notify_and_backup(
             job_record = existing_job
     else:
         job_record = {
-            "job_id": f"job-{date_val}-{uuid.uuid4().hex[:6]}",
+            "job_id": f"job-{date_val}{opt_tag}-{uuid.uuid4().hex[:6]}",
             "date": date_val,
+            "batch_id": batch_id,
+            "option_number": option_num,
             "created_at_utc": now_utc().isoformat(),
             "updated_at_utc": now_utc().isoformat(),
             "status": "PENDING_APPROVAL",
             "drive_file_id": drive_info["drive_file_id"],
             "drive_web_link": drive_info["drive_web_link"],
+            "cover_drive_file_id": cover_info["drive_file_id"],
+            "cover_drive_web_link": cover_info["drive_web_link"],
             "title": plan.get("youtube_title", ""),
             "description": plan.get("youtube_description", ""),
             "tags": plan.get("youtube_tags", []),
@@ -240,12 +292,12 @@ def notify_and_backup(
     except Exception as exc:
         print(f"[stage-6] Non-fatal state backup warning: {exc}")
 
-    print(f"[stage-6] Job {job_record['job_id']} saved as PENDING_APPROVAL.")
+    print(f"[stage-6] Job {job_record['job_id']} saved as PENDING_APPROVAL (with cover.jpg).")
     return job_record
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Stage 6: Upload to Drive, save state, and send Gmail review email.")
+    parser = argparse.ArgumentParser(description="Stage 6: Upload MP4 + cover.jpg to Drive, save state, and email preview.")
     parser.add_argument("--date", default=None)
     parser.add_argument("--mock", action="store_true")
     args = parser.parse_args()
