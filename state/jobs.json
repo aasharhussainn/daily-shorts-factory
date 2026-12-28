@@ -1,4 +1,39 @@
 {
   "schema_version": 1,
-  "jobs": []
+  "jobs": [
+    {
+      "job_id": "job-2026-12-28-1906ef",
+      "date": "2026-12-28",
+      "created_at_utc": "2026-12-28T02:02:26.676290+00:00",
+      "updated_at_utc": "2026-12-28T02:02:26.676310+00:00",
+      "status": "PENDING_APPROVAL",
+      "drive_file_id": "1sfzVFrGvXw0pmjqB4uZlOUG1Q4FK4mHn",
+      "drive_web_link": "https://drive.google.com/file/d/1sfzVFrGvXw0pmjqB4uZlOUG1Q4FK4mHn/view?usp=drivesdk",
+      "title": "Why Your Brain Deletes Half Your Life! 🧠⏱️ #Shorts #Facts",
+      "description": "Ever wonder why time flies faster as you get older? The neuroscience behind your brain's memory shortcut will blow your mind. What age do you feel like right now? Let us know below! #Shorts #Psychology #Brain #Facts",
+      "tags": [
+        "psychology",
+        "brain facts",
+        "why time flies",
+        "mind tricks",
+        "science",
+        "education",
+        "shorts",
+        "facts"
+      ],
+      "topic_category": "psychology_mind",
+      "hook_style": "shocking_question",
+      "target_duration_sec": 30,
+      "recommended_publish_at": "2026-12-28T13:00:00Z",
+      "publish_slot_pkt": "18:00",
+      "email_subject": "[Daily Reel 2026-12-28] Ready to Publish — Why Your Brain Deletes Half Your Life! 🧠⏱️  #Facts",
+      "email_message_id": "<179842334199.3250.11541493862429610393@daily-shorts-factory.local>",
+      "latest_bot_message_id": "<179842334199.3250.11541493862429610393@daily-shorts-factory.local>",
+      "processed_reply_message_ids": [],
+      "revision_count": 0,
+      "youtube_video_id": null,
+      "youtube_url": null,
+      "published_at_utc": null
+    }
+  ]
 }

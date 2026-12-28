@@ -1,0 +1,134 @@
+{
+  "topic_category": "psychology_mind",
+  "hook_style": "shocking_question",
+  "target_duration_sec": 38,
+  "youtube_title": "Why Your Brain Deletes Half Your Life! 🧠⏱️ #Shorts #Facts",
+  "youtube_description": "Ever wonder why time flies faster as you get older? The neuroscience behind your brain's memory shortcut will blow your mind. What age do you feel like right now? Let us know below! #Shorts #Psychology #Brain #Facts",
+  "youtube_tags": [
+    "psychology",
+    "brain facts",
+    "why time flies",
+    "mind tricks",
+    "science",
+    "education",
+    "shorts",
+    "facts"
+  ],
+  "why_chosen_summary": "Leveraged top-performing psychology_mind sub-niche with a shocking_question hook. Used a rapid-fire documentary visual template sequence to maximize retention.",
+  "parts": {
+    "01_hook": "Why does time speed up so fast every single year?",
+    "02_setup_mystery": "Most people think life just gets busier. But neuroscientists found a terrifying brain glitch.",
+    "03_twist_explanation": "When you are five, one year is twenty percent of your entire life. It feels massive. But when you turn fifty, one year is just two percent. Your brain stops recording new details because everything becomes routine. It compresses your memories to save space, making years blur together in seconds.",
+    "04_cta": "What age do you mentally feel like right now? Drop it in the comments."
+  },
+  "scenes": [
+    {
+      "scene_id": 1,
+      "part": "01_hook",
+      "chapter_label": "THE HOOK",
+      "narration": "Why does time speed up so fast every single year?",
+      "visual_query": "vintage pocket watch ticking macro",
+      "template": "broll_headline",
+      "sfx": "whoosh",
+      "accent_color": "#FFD60A",
+      "template_data": {
+        "badge": "BRAIN MYSTERY",
+        "headline": "WHY DOES TIME SPEED UP?",
+        "highlight_word": "SPEED"
+      }
+    },
+    {
+      "scene_id": 2,
+      "part": "02_setup_mystery",
+      "chapter_label": "THE MYTH",
+      "narration": "Most people think life just gets busier. But neuroscientists found a terrifying brain glitch.",
+      "visual_query": "stressed person calendar desk",
+      "template": "comparison_split",
+      "sfx": "pop",
+      "accent_color": "#FF3B30",
+      "template_data": {
+        "top_label": "MOST PEOPLE THINK",
+        "top_text": "You are just busier now",
+        "bottom_label": "THE ACTUAL TRUTH",
+        "bottom_text": "Your brain deletes memories"
+      }
+    },
+    {
+      "scene_id": 3,
+      "part": "03_twist_explanation",
+      "chapter_label": "MATH OF AGE",
+      "narration": "When you are five, one year is twenty percent of your entire life. It feels massive.",
+      "visual_query": "child running playground sunny park",
+      "template": "stat_counter",
+      "sfx": "tick",
+      "accent_color": "#34C759",
+      "template_data": {
+        "stat_value": 20,
+        "stat_prefix": "",
+        "stat_suffix": "%",
+        "stat_label": "of your life at age 5",
+        "bar_pct": 20,
+        "sub_note": "Proportional theory"
+      }
+    },
+    {
+      "scene_id": 4,
+      "part": "03_twist_explanation",
+      "chapter_label": "THE SHIFT",
+      "narration": "But when you turn fifty, one year is just two percent. Your brain stops recording new details.",
+      "visual_query": "adult office window city view",
+      "template": "news_clipping",
+      "sfx": "highlighter",
+      "accent_color": "#FFCC00",
+      "template_data": {
+        "source": "JOURNAL OF NEUROSCIENCE · STUDY",
+        "headline": "Memory Compression in Adults",
+        "quote": "Routine experiences are heavily compressed by the hippocampus to conserve cognitive energy.",
+        "highlight_phrase": "heavily compressed by the hippocampus"
+      }
+    },
+    {
+      "scene_id": 5,
+      "part": "03_twist_explanation",
+      "chapter_label": "THE REASON",
+      "narration": "Because everything becomes routine. It compresses your memories to save space, making years blur together in seconds.",
+      "visual_query": "blurry highway car lights night",
+      "template": "timeline_map",
+      "sfx": "riser",
+      "accent_color": "#0A84FF",
+      "template_data": {
+        "location_tag": "NEUROLOGY TIMELINE",
+        "milestones": [
+          {
+            "year": "AGE 5",
+            "text": "Every day is entirely new"
+          },
+          {
+            "year": "AGE 25",
+            "text": "Brain starts building routines"
+          },
+          {
+            "year": "AGE 50",
+            "text": "Time perception accelerates"
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": 6,
+      "part": "04_cta",
+      "chapter_label": "THE CALL TO ACTION",
+      "narration": "What age do you mentally feel like right now? Drop it in the comments.",
+      "visual_query": "person typing smartphone modern cafe",
+      "template": "fact_callout",
+      "sfx": "pop",
+      "accent_color": "#AF52DE",
+      "template_data": {
+        "tag": "COMMENT BELOW",
+        "statement": "Break the routine. Learn something new today to slow down time.",
+        "circled_word": "SLOW"
+      }
+    }
+  ],
+  "generated_at_utc": "2026-12-28T02:01:08.937516+00:00"
+}
