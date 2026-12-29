@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_synced_utc": "2026-12-28T19:55:08.711194+00:00",
+  "last_synced_utc": "2026-12-29T07:51:23.478891+00:00",
   "published_video_count": 2,
   "mode": "exploration",
   "exploration_threshold_videos": 15,
@@ -16,7 +16,7 @@
     "18:00": {
       "videos": 2,
       "avg_views_1h": 0.0,
-      "avg_views_24h": 177.0,
+      "avg_views_24h": 215.0,
       "avg_retention_pct": 0.0
     },
     "20:00": {
@@ -39,15 +39,15 @@
     }
   },
   "top_topics": [
-    "psychology_mind",
-    "everyday_science"
+    "everyday_science",
+    "psychology_mind"
   ],
   "top_hook_styles": [
     "shocking_question"
   ],
   "top_durations_sec": [
-    30,
-    29
+    29,
+    30
   ],
   "avoid_patterns": [],
   "top_viewer_countries": [],

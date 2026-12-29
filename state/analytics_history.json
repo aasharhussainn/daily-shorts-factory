@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_updated_utc": "2026-12-28T19:55:08.710301+00:00",
+  "last_updated_utc": "2026-12-29T07:51:23.478423+00:00",
   "videos": [
     {
       "youtube_video_id": "ByP4qJyaBrI",
@@ -10,7 +10,7 @@
       "duration_sec": 30,
       "publish_slot_pkt": "18:00",
       "published_at_utc": "2026-12-28T10:59:51.402446+00:00",
-      "views": 139,
+      "views": 156,
       "likes": 3,
       "comments": 0
     },
@@ -22,8 +22,8 @@
       "duration_sec": 29,
       "publish_slot_pkt": "18:00",
       "published_at_utc": "2026-12-28T11:00:08.164105+00:00",
-      "views": 215,
-      "likes": 2,
+      "views": 274,
+      "likes": 4,
       "comments": 0
     }
   ]

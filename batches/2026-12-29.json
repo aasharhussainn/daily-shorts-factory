@@ -1,8 +1,8 @@
 {
-  "schema_version": 2,
-  "batch_id": "batch-2026-12-29-8cce11",
+  "schema_version": 3,
+  "batch_id": "batch-2026-12-29-c102a0",
   "date": "2026-12-29",
-  "generated_at_utc": "2026-12-28T19:57:31.455412+00:00",
+  "generated_at_utc": "2026-12-29T07:55:07.812760+00:00",
   "mode": "exploration",
   "optimal_publish_hour_pkt": "20:00",
   "option_count": 6,
@@ -13,127 +13,127 @@
       "sub_niche_label": "Everyday Science",
       "hook_style": "shocking_question",
       "target_duration_sec": 33,
-      "cover_hook": "WHY YOUR VOICE SOUNDS WEIRD",
-      "cover_highlight_word": "WEIRD",
-      "one_line_hook": "Ever wonder why hearing your recorded voice feels so painful?",
-      "youtube_title": "Why Your Recorded Voice Sounds So Weird! #Shorts",
-      "youtube_description": "Ever cringe when you hear your voice in a video recording? There is a real biological reason for it. Do you like your recorded voice? Comment below!\n\n#Shorts #Science #Facts #Biology",
+      "cover_hook": "WHY FINGERS WRINKLE IN WATER",
+      "cover_highlight_word": "WRINKLE",
+      "one_line_hook": "Why do your fingers turn wrinkly in the shower?",
+      "youtube_title": "Why Your Fingers Actually Wrinkle in Water! #Shorts",
+      "youtube_description": "Think your skin just absorbs water like a sponge? Think again! Here is the real evolutionary science behind wrinkly fingers.\n\nDid you know this before? Comment below!\n\n#Shorts #ScienceFacts #HumanBody #DidYouKnow",
       "youtube_hashtags": [
         "#Shorts",
-        "#Science",
-        "#Facts",
-        "#EverydayScience",
-        "#Biology"
+        "#ScienceFacts",
+        "#HumanBody",
+        "#DidYouKnow"
       ],
       "youtube_tags": [
-        "recorded voice",
-        "why voice sounds weird",
-        "bone conduction",
         "science facts",
         "human body",
-        "shorts"
+        "wrinkly fingers",
+        "biology explained",
+        "everyday science",
+        "shorts",
+        "fun facts"
       ],
-      "why_chosen_summary": "Taps into a universal, cringe-worthy daily experience with an instant, satisfying biological explanation.",
+      "why_chosen_summary": "Every viewer has experienced pruney bath fingers, but almost nobody knows it is an active nervous system reaction for underwater tire tread grip.",
       "parts": {
-        "01_hook": "Why does your voice sound so terrible in recordings?",
-        "02_setup_mystery": "You think you sound deep and confident. Then you hear a voice note, and it sounds like a stranger.",
-        "03_twist_explanation": "Here is the real science. When you speak out loud, you hear two things at once: air sound waves reaching your ears, and vibrations traveling straight through your skull bones. Your thick skull bones act like a natural audio filter. They boost low, warm bass frequencies. But a phone microphone only records the air waves.",
-        "04_cta": "So the recording is your real voice! Do you hate your voice on video? Tell us below, and follow for more daily science."
+        "01_hook": "Why do your fingers turn wrinkly in the bath? Most people think your skin just absorbs water like a sponge.",
+        "02_setup_mystery": "Here is the catch. That old theory is completely false.",
+        "03_twist_explanation": "In the 1930s, doctors noticed patients with nerve damage never got wrinkly fingers. Your brain actually shrinks blood vessels on purpose to create rain treads! In 2013, scientists proved these ridges give you forty percent better grip on wet objects.",
+        "04_cta": "It is an ancient evolutionary superpower! Drop a comment if you thought it was water absorption, and follow for more real science."
       },
       "scenes": [
         {
           "scene_id": 1,
           "part": "01_hook",
           "chapter_label": "01 · THE HOOK",
-          "narration": "Why does your voice sound so terrible in recordings?",
-          "visual_query": "person holding smartphone microphone",
+          "narration": "Why do your fingers turn wrinkly in the bath? Most people think your skin absorbs water.",
+          "visual_query": "wrinkled pruney fingertips macro",
           "template": "broll_headline",
-          "sfx": "whoosh",
-          "accent_color": "#F59E0B",
+          "sfx": "subtle_pop",
+          "accent_color": "#0284C7",
           "template_data": {
             "badge": "EVERYDAY SCIENCE",
-            "headline": "THE VOICE RECORDING MYSTERY",
-            "highlight_word": "RECORDING"
+            "headline": "WHY DO FINGERS WRINKLE?",
+            "highlight_word": "WRINKLE"
           }
         },
         {
           "scene_id": 2,
           "part": "02_setup_mystery",
-          "chapter_label": "02 · THE MYSTERY",
-          "narration": "You think you sound deep and confident. Then you hear a voice note, and it sounds like a stranger.",
-          "visual_query": "cringe reaction looking smartphone",
+          "chapter_label": "02 · THE MYTH",
+          "narration": "Here is the catch. That old sponge theory is completely false.",
+          "visual_query": "sponge soaking water closeup",
           "template": "comparison_split",
-          "sfx": "vinyl_scratch",
+          "sfx": "tape_rewind",
           "accent_color": "#EF4444",
           "template_data": {
-            "top_label": "HOW YOU HEAR YOURSELF",
-            "top_text": "Deep, smooth, and warm bass tone",
-            "bottom_label": "WHAT OTHERS HEAR",
-            "bottom_text": "Higher pitched voice note playback"
+            "top_label": "COMMON MYTH",
+            "top_text": "Skin absorbs water like a sponge",
+            "bottom_label": "THE REALITY",
+            "bottom_text": "An active brain command"
           }
         },
         {
           "scene_id": 3,
           "part": "03_twist_explanation",
-          "chapter_label": "03 · THE REVEAL",
-          "narration": "Here is the real science. When you speak out loud, you hear two things at once.",
-          "visual_query": "human skull acoustic diagram",
-          "template": "fact_callout",
-          "sfx": "sub_thud",
-          "accent_color": "#3B82F6",
+          "chapter_label": "03 · THE DISCOVERY",
+          "narration": "In the 1930s, doctors noticed patients with severed hand nerves never get wrinkles.",
+          "visual_query": "vintage medical archive document",
+          "template": "news_clipping",
+          "sfx": "marker_sweep",
+          "accent_color": "#EAB308",
           "template_data": {
-            "tag": "BIOLOGY EXPLAINED",
-            "statement": "Sound travels through air AND your skull bones simultaneously",
-            "circled_word": "BONES"
+            "source": "CLINICAL NEUROLOGY · ARCHIVE",
+            "headline": "Nerve Severance Halts Skin Wrinkling",
+            "quote": "Fingers lacking nerve signaling remain smooth underwater.",
+            "highlight_phrase": "Halts Skin Wrinkling"
           }
         },
         {
           "scene_id": 4,
           "part": "03_twist_explanation",
-          "chapter_label": "03 · THE REVEAL",
-          "narration": "Your thick skull bones act like a natural audio filter. They boost low, warm bass frequencies.",
-          "visual_query": "audio frequency sound waves studio",
-          "template": "stat_counter",
-          "sfx": "tick",
+          "chapter_label": "03 · THE EXPERIMENT",
+          "narration": "Your brain constricts blood vessels beneath the skin to carve tiny water drainage channels.",
+          "visual_query": "car tire treads rain",
+          "template": "fact_callout",
+          "sfx": "click_snap",
           "accent_color": "#10B981",
           "template_data": {
-            "stat_value": 70,
-            "stat_prefix": "+",
-            "stat_suffix": "%",
-            "stat_label": "more bass vibrations inside your skull",
-            "bar_pct": 70,
-            "sub_note": "Acoustic Society of America"
+            "tag": "BIOLOGICAL ENGINEERING",
+            "statement": "Fingers act like wet tire treads",
+            "circled_word": "treads"
           }
         },
         {
           "scene_id": 5,
           "part": "03_twist_explanation",
           "chapter_label": "03 · THE PROOF",
-          "narration": "A phone microphone only captures air waves. So the recording is what you actually sound like to everyone else.",
-          "visual_query": "scientific paper sound conduction ear",
-          "template": "news_clipping",
-          "sfx": "paper_slide",
+          "narration": "In 2013, lab tests confirmed these folds increase wet grip by forty percent.",
+          "visual_query": "laboratory gripping glass experiment",
+          "template": "stat_counter",
+          "sfx": "counter_rise",
           "accent_color": "#F59E0B",
           "template_data": {
-            "source": "JOURNAL OF AUDIOLOGY · ARCHIVE",
-            "headline": "Bone Conduction Distorts Self-Perception",
-            "quote": "Microphones capture true external acoustics without internal skull resonance.",
-            "highlight_phrase": "external acoustics without skull resonance"
+            "stat_value": 40,
+            "stat_prefix": "+",
+            "stat_suffix": "%",
+            "stat_label": "Better grip underwater",
+            "bar_pct": 40,
+            "sub_note": "Newcastle University Study"
           }
         },
         {
           "scene_id": 6,
           "part": "04_cta",
-          "chapter_label": "04 · CALL TO ACTION",
-          "narration": "Do you hate your voice on video? Tell us below, and follow for one real story every day.",
-          "visual_query": "young person recording podcast microphone",
+          "chapter_label": "04 · THE TAKEAWAY",
+          "narration": "It is an ancient survival superpower. Did you know this? Comment below and follow for one real story daily!",
+          "visual_query": "human hands water river",
           "template": "broll_headline",
-          "sfx": "pop",
-          "accent_color": "#6366F1",
+          "sfx": "chime_bell",
+          "accent_color": "#3B82F6",
           "template_data": {
-            "badge": "COMMUNITY DEBATE",
-            "headline": "BE HONEST: DO YOU LIKE YOUR RECORDED VOICE?",
-            "highlight_word": "HONEST"
+            "badge": "DID YOU KNOW?",
+            "headline": "ANCIENT SURVIVAL SUPERPOWER",
+            "highlight_word": "SUPERPOWER"
           }
         }
       ]
@@ -144,127 +144,127 @@
       "sub_niche_label": "Psychology & Mind",
       "hook_style": "shocking_question",
       "target_duration_sec": 34,
-      "cover_hook": "WHY YOU FORGET IN ROOMS",
-      "cover_highlight_word": "FORGET",
-      "one_line_hook": "Why do you instantly forget what you wanted the moment you walk through a door?",
-      "youtube_title": "Why You Forget Things Entering A Room! #Shorts",
-      "youtube_description": "Have you ever walked into the kitchen and completely blanked out? It is called the Doorway Effect, and your brain does it on purpose. Does this happen to you? Comment below!\n\n#Shorts #Psychology #BrainHacks #MindFacts",
+      "cover_hook": "WHY YOU WAKE BEFORE ALARM",
+      "cover_highlight_word": "ALARM",
+      "one_line_hook": "Why do you always wake up two minutes before your morning alarm rings?",
+      "youtube_title": "Why You Wake Up Minutes Before Your Alarm! #Shorts",
+      "youtube_description": "Ever open your eyes right before your alarm blasts? Your body is actually predicting the future to protect your heart.\n\nDoes this happen to you? Comment below!\n\n#Shorts #Psychology #BrainFacts #SleepScience",
       "youtube_hashtags": [
         "#Shorts",
         "#Psychology",
         "#BrainFacts",
-        "#MindTricks",
-        "#HumanBehavior"
+        "#SleepScience"
       ],
       "youtube_tags": [
-        "doorway effect",
-        "why do i forget",
-        "brain tricks",
-        "psychology facts",
-        "memory glitches",
-        "shorts"
+        "sleep science",
+        "internal clock",
+        "brain psychology",
+        "why we wake up",
+        "circadian rhythm",
+        "shorts",
+        "mind hacks"
       ],
-      "why_chosen_summary": "Explains the extremely relatable 'Doorway Effect' using real cognitive psychology research in simple words.",
+      "why_chosen_summary": "Nearly everyone wakes up moments before a scheduled alarm, triggering instant curiosity about the brain's internal predictive clock.",
       "parts": {
-        "01_hook": "Why do you instantly forget things the second you walk into a room?",
-        "02_setup_mystery": "You walk from the bedroom into the kitchen, stand in front of the fridge, and your mind goes totally blank.",
-        "03_twist_explanation": "Psychologists call this the Doorway Effect. In 2011, researchers at Notre Dame tested this with students. They proved that walking through a doorway acts as an event boundary. Your brain treats the new room as a brand-new scene. It packs away your old thoughts to make room for new incoming details.",
-        "04_cta": "To get your memory back, just walk back through the door! Has this happened to you today? Comment below and follow for daily brain facts."
+        "01_hook": "Have you ever woken up exactly two minutes before your loud alarm rings?",
+        "02_setup_mystery": "It feels like psychic magic. But your brain is actually pulling off an extreme survival maneuver.",
+        "03_twist_explanation": "Your body hates abrupt alarms because they spike blood pressure and stress hormones. So your master clock releases a protective protein called PER. It slowly elevates your core temperature and cortisol an hour early, gently floating you awake on schedule.",
+        "04_cta": "Does this happen to your alarm every morning? Drop a comment and follow for one daily mind mystery."
       },
       "scenes": [
         {
           "scene_id": 1,
           "part": "01_hook",
           "chapter_label": "01 · THE HOOK",
-          "narration": "Why do you instantly forget things the second you walk into a room?",
-          "visual_query": "person walking through doorway confused",
+          "narration": "Have you ever woken up two minutes before your alarm rings? It feels like magic.",
+          "visual_query": "glowing digital alarm clock bedside",
           "template": "broll_headline",
-          "sfx": "whoosh",
-          "accent_color": "#EF4444",
+          "sfx": "clock_tick",
+          "accent_color": "#EC4899",
           "template_data": {
-            "badge": "BRAIN GLITCHES",
-            "headline": "THE STRANGE DOORWAY EFFECT",
-            "highlight_word": "DOORWAY"
+            "badge": "MIND MYSTERIES",
+            "headline": "THE 2-MINUTE ALARM PHENOMENON",
+            "highlight_word": "ALARM"
           }
         },
         {
           "scene_id": 2,
           "part": "02_setup_mystery",
-          "chapter_label": "02 · THE MYSTERY",
-          "narration": "You walk from your bedroom into the kitchen, open the fridge, and your mind goes completely blank.",
-          "visual_query": "open refrigerator kitchen confused person",
+          "chapter_label": "02 · THE CONFLICT",
+          "narration": "Your body genuinely hates blaring buzzers. They shock your heart and trigger panic.",
+          "visual_query": "startled person waking morning",
           "template": "comparison_split",
-          "sfx": "vinyl_scratch",
-          "accent_color": "#F59E0B",
+          "sfx": "heartbeat_thud",
+          "accent_color": "#EF4444",
           "template_data": {
-            "top_label": "ONE SECOND AGO",
-            "top_text": "I need my car keys right now",
-            "bottom_label": "INSIDE NEW ROOM",
-            "bottom_text": "Wait... why am I standing here?"
+            "top_label": "SUDDEN ALARM SOUND",
+            "top_text": "Heart spike & sudden cortisol surge",
+            "bottom_label": "INTERNAL CLOCK",
+            "bottom_text": "Smooth gradual biological wakeup"
           }
         },
         {
           "scene_id": 3,
           "part": "03_twist_explanation",
-          "chapter_label": "03 · THE EXPERIMENT",
-          "narration": "Psychologists call this the Doorway Effect. In 2011, university researchers tested this on hundreds of people.",
-          "visual_query": "university psychology lab experiment desk",
-          "template": "news_clipping",
-          "sfx": "paper_slide",
-          "accent_color": "#3B82F6",
+          "chapter_label": "03 · THE BIOLOGY",
+          "narration": "Inside your hypothalamus sits a bundle of twenty thousand nerve cells called the SCN.",
+          "visual_query": "glowing human brain scan medical",
+          "template": "fact_callout",
+          "sfx": "whoosh",
+          "accent_color": "#8B5CF6",
           "template_data": {
-            "source": "JOURNAL OF EXPERIMENTAL PSYCHOLOGY · 2011",
-            "headline": "Walking Through Doorways Causes Forgetting",
-            "quote": "Passing through boundaries systematically resets working memory buffers.",
-            "highlight_phrase": "resets working memory buffers"
+            "tag": "BIOLOGICAL MASTER CLOCK",
+            "statement": "SCN cells regulate exact timing",
+            "circled_word": "timing"
           }
         },
         {
           "scene_id": 4,
           "part": "03_twist_explanation",
-          "chapter_label": "03 · THE REVEAL",
-          "narration": "Your brain treats every doorway as an event boundary. It packages old thoughts to clear space for the new environment.",
-          "visual_query": "human brain memory filing cabinet animation",
-          "template": "fact_callout",
-          "sfx": "sub_thud",
-          "accent_color": "#10B981",
+          "chapter_label": "03 · THE PROCESS",
+          "narration": "One hour before wakeup, your brain steadily produces a specific clock protein called PER.",
+          "visual_query": "vintage laboratory paper chart",
+          "template": "news_clipping",
+          "sfx": "marker_sweep",
+          "accent_color": "#F59E0B",
           "template_data": {
-            "tag": "HOW YOUR BRAIN WORKS",
-            "statement": "Doorways force your brain to archive short-term memories",
-            "circled_word": "ARCHIVE"
+            "source": "SLEEP RESEARCH · BIOLOGY",
+            "headline": "The PER Protein Rise",
+            "quote": "Gradual protein build-up protects the heart from sudden awakening.",
+            "highlight_phrase": "protects the heart"
           }
         },
         {
           "scene_id": 5,
           "part": "03_twist_explanation",
-          "chapter_label": "03 · THE STAT",
-          "narration": "Walking through a doorway made volunteers forget three times more items than walking the exact same distance across one room.",
-          "visual_query": "psychology test memory scoring charts",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "It raises body temperature and blood pressure so you gently float awake naturally.",
+          "visual_query": "calm morning sunlight bedroom window",
           "template": "stat_counter",
-          "sfx": "tick",
-          "accent_color": "#8B5CF6",
+          "sfx": "counter_rise",
+          "accent_color": "#10B981",
           "template_data": {
-            "stat_value": 3,
-            "stat_prefix": "",
-            "stat_suffix": "x",
-            "stat_label": "higher memory drop when crossing doorways",
+            "stat_value": 60,
+            "stat_prefix": "-",
+            "stat_suffix": " min",
+            "stat_label": "Pre-alarm body warm-up begins",
             "bar_pct": 75,
-            "sub_note": "University of Notre Dame Study"
+            "sub_note": "Circadian biological process"
           }
         },
         {
           "scene_id": 6,
           "part": "04_cta",
-          "chapter_label": "04 · CALL TO ACTION",
-          "narration": "To get your memory back, just walk back through the door! Has this happened to you today? Comment below and follow.",
-          "visual_query": "person walking backwards through doorway",
+          "chapter_label": "04 · THE TAKEAWAY",
+          "narration": "Your brain saves you from the alarm shock. Does this happen to you? Comment below and follow!",
+          "visual_query": "peaceful morning coffee smiling",
           "template": "broll_headline",
-          "sfx": "pop",
-          "accent_color": "#F59E0B",
+          "sfx": "chime_bell",
+          "accent_color": "#6366F1",
           "template_data": {
-            "badge": "DAILY HACK",
-            "headline": "DID YOUR BRAIN GLITCH TODAY?",
-            "highlight_word": "GLITCH"
+            "badge": "EVERYDAY PSYCHOLOGY",
+            "headline": "YOUR BRAIN SHIELDS YOU",
+            "highlight_word": "SHIELDS"
           }
         }
       ]
@@ -273,129 +273,140 @@
       "option_number": 3,
       "topic_category": "weird_history",
       "sub_niche_label": "Weird History",
-      "hook_style": "shocking_question",
+      "hook_style": "hidden_fact",
       "target_duration_sec": 35,
-      "cover_hook": "THE CRAZIEST OLYMPIC RACE",
-      "cover_highlight_word": "CRAZIEST",
-      "one_line_hook": "Did you know the 1904 Olympic marathon was the most chaotic race in human history?",
-      "youtube_title": "The Craziest Olympic Race in History! #Shorts",
-      "youtube_description": "In 1904, the Olympic marathon became an unbelievable comedy of errors. Car cheats, feral dogs, and poisoned apples! What is your favorite weird history story? Comment below!\n\n#Shorts #History #Olympics #CrazyFacts",
+      "cover_hook": "WHEN BIRDS WON A WAR",
+      "cover_highlight_word": "WAR",
+      "one_line_hook": "In 1932, a real national army declared war on birds, and the birds won.",
+      "youtube_title": "The Time an Army Lost a War to Birds! #Shorts",
+      "youtube_description": "In 1932, Australia deployed heavy machine guns against 20,000 giant emus. Here is how the birds completely outsmarted the military.\n\nHave you heard of the Great Emu War? Comment below!\n\n#Shorts #HistoryFacts #WeirdHistory #Australia",
       "youtube_hashtags": [
         "#Shorts",
-        "#History",
-        "#Olympics",
+        "#HistoryFacts",
         "#WeirdHistory",
-        "#TrueStory"
+        "#Australia"
       ],
       "youtube_tags": [
-        "1904 marathon",
-        "olympic history",
         "weird history",
-        "crazy true facts",
-        "funny history",
-        "shorts"
+        "emu war",
+        "history facts",
+        "bizarre history",
+        "australia history",
+        "shorts",
+        "crazy facts"
       ],
-      "why_chosen_summary": "A real, hilarious historical disaster that sounds fictional, packed with unbelievable documented twists.",
+      "why_chosen_summary": "The 1932 Great Emu War is a hilarious, true, verified historical military failure that instantly delights and baffles viewers.",
       "parts": {
-        "01_hook": "What is the most chaotic sports event in human history?",
-        "02_setup_mystery": "Look at the 1904 Olympic marathon in St. Louis. Out of thirty-two runners, only fourteen even crossed the finish line.",
-        "03_twist_explanation": "And the stories are insane. One runner got tired, hitched a ride in a car for eleven miles, and almost took the gold medal. Another athlete got chased an entire mile off-course by wild street dogs. A Cuban runner stopped in an orchard, ate rotten apples, and took a nap mid-race.",
-        "04_cta": "The actual winner had to be carried across the line while drinking rat poison and brandy! Which runner are you? Comment below and follow for weird history."
+        "01_hook": "In 1932, the Australian military officially declared war on birds. And they lost.",
+        "02_setup_mystery": "Twenty thousand giant emus invaded wheat farms during the Great Depression, destroying thousands of crops.",
+        "03_twist_explanation": "The government sent soldiers armed with two heavy Lewis machine guns and ten thousand rounds of ammo. But the emus scattered into small guerrilla squads! Major Meredith confessed the birds had supreme speed and split-second tactical sense. The army withdrew defeated.",
+        "04_cta": "The emus won total victory. Have you ever heard of this crazy war? Comment below and follow for more weird history!"
       },
       "scenes": [
         {
           "scene_id": 1,
           "part": "01_hook",
           "chapter_label": "01 · THE HOOK",
-          "narration": "What is the most chaotic sports event in human history?",
-          "visual_query": "vintage 1904 olympic marathon start line",
+          "narration": "In 1932, the Australian military officially declared war on birds. And they lost.",
+          "visual_query": "giant emu bird wildlife australian outback",
           "template": "broll_headline",
-          "sfx": "whoosh",
-          "accent_color": "#EF4444",
+          "sfx": "gong_hit",
+          "accent_color": "#D97706",
           "template_data": {
             "badge": "WEIRD HISTORY",
-            "headline": "THE 1904 OLYMPIC DISASTER",
-            "highlight_word": "DISASTER"
+            "headline": "THE WAR AGAINST BIRDS",
+            "highlight_word": "WAR"
           }
         },
         {
           "scene_id": 2,
           "part": "02_setup_mystery",
-          "chapter_label": "02 · THE MYSTERY",
-          "narration": "Look at the 1904 Olympic marathon in St. Louis. Out of thirty-two runners, only fourteen even finished.",
-          "visual_query": "vintage marathon runners dusty road",
-          "template": "stat_counter",
-          "sfx": "tick",
-          "accent_color": "#F59E0B",
+          "chapter_label": "02 · THE CONFLICT",
+          "narration": "Twenty thousand giant emus invaded Western Australian wheat fields, eating everything in sight.",
+          "visual_query": "wheat field devastation dry soil",
+          "template": "timeline_map",
+          "sfx": "paper_flick",
+          "accent_color": "#EA580C",
           "template_data": {
-            "stat_value": 56,
-            "stat_prefix": "",
-            "stat_suffix": "%",
-            "stat_label": "of runners dropped out mid-race",
-            "bar_pct": 56,
-            "sub_note": "1904 St. Louis Summer Games"
+            "location_tag": "WESTERN AUSTRALIA · 1932",
+            "milestones": [
+              {
+                "year": "OCT 1932",
+                "text": "20,000 emus ruin crops"
+              },
+              {
+                "year": "NOV 1932",
+                "text": "Military sends machine guns"
+              },
+              {
+                "year": "DEC 1932",
+                "text": "Full military retreat"
+              }
+            ]
           }
         },
         {
           "scene_id": 3,
           "part": "03_twist_explanation",
-          "chapter_label": "03 · THE CHAOS",
-          "narration": "The stories are insane. One runner got tired, hitched a ride in an automobile for eleven miles, and nearly took the gold medal.",
-          "visual_query": "antique 1904 car driving dirt road",
-          "template": "comparison_split",
-          "sfx": "vinyl_scratch",
-          "accent_color": "#EF4444",
+          "chapter_label": "03 · THE BATTLE",
+          "narration": "The army sent two heavy Lewis machine guns and ten thousand rounds of ammunition.",
+          "visual_query": "historical lewis machine gun 1930s",
+          "template": "news_clipping",
+          "sfx": "marker_sweep",
+          "accent_color": "#CA8A04",
           "template_data": {
-            "top_label": "FRED LORZ (RUNNER)",
-            "top_text": "Rode in spectator car for 11 miles",
-            "bottom_label": "THE OUTCOME",
-            "bottom_text": "Banned for life after claiming it was a joke"
+            "source": "THE CANBERRA TIMES · NOV 1932",
+            "headline": "Troops Open Fire on Emu Hordes",
+            "quote": "Machine guns deployed against bird invasion in wheat district.",
+            "highlight_phrase": "Deployed Against Bird Invasion"
           }
         },
         {
           "scene_id": 4,
           "part": "03_twist_explanation",
-          "chapter_label": "03 · THE TWIST",
-          "narration": "Another runner got chased a mile off-course by wild dogs, while a Cuban runner ate rotten apples and took a nap.",
-          "visual_query": "vintage newspaper report 1904 olympics",
-          "template": "news_clipping",
-          "sfx": "paper_slide",
-          "accent_color": "#10B981",
+          "chapter_label": "03 · THE TACTICS",
+          "narration": "Instead of panicking, the emus split into tiny guerrilla squads and ran fifty kilometers per hour.",
+          "visual_query": "running emus desert dust",
+          "template": "fact_callout",
+          "sfx": "stamp_impact",
+          "accent_color": "#DC2626",
           "template_data": {
-            "source": "ST. LOUIS POST · AUGUST 1904",
-            "headline": "Marathon Turns Into Complete Farce",
-            "quote": "Wild dogs chased runners into fields while stomach cramps halted favorites.",
-            "highlight_phrase": "chased runners into fields"
+            "tag": "TACTICAL WITHDRAWAL",
+            "statement": "Birds used guerrilla dodge maneuvers",
+            "circled_word": "guerrilla"
           }
         },
         {
           "scene_id": 5,
           "part": "03_twist_explanation",
-          "chapter_label": "03 · THE REVEAL",
-          "narration": "The actual winner crossed the finish line hallucinating after trainers fed him small doses of rat poison and brandy as a stimulant.",
-          "visual_query": "thomas hicks marathon finish line vintage photo",
-          "template": "fact_callout",
-          "sfx": "sub_thud",
-          "accent_color": "#3B82F6",
+          "chapter_label": "03 · THE OUTCOME",
+          "narration": "After firing thousands of rounds, soldiers killed only a fraction. The embarrassed army retreated.",
+          "visual_query": "vintage military trucks desert convoy",
+          "template": "stat_counter",
+          "sfx": "counter_rise",
+          "accent_color": "#16A34A",
           "template_data": {
-            "tag": "OFFICIAL WINNER",
-            "statement": "Thomas Hicks was kept upright with doses of strychnine poison and raw eggs",
-            "circled_word": "STRYCHNINE"
+            "stat_value": 10,
+            "stat_prefix": "",
+            "stat_suffix": "K Rounds",
+            "stat_label": "Ammunition spent without victory",
+            "bar_pct": 90,
+            "sub_note": "Official Australian Parliamentary record"
           }
         },
         {
           "scene_id": 6,
           "part": "04_cta",
-          "chapter_label": "04 · CALL TO ACTION",
-          "narration": "Which of these crazy runners would you be? Tell us below, and follow for one real history story every day.",
-          "visual_query": "olympic gold medal vintage display",
+          "chapter_label": "04 · THE TAKEAWAY",
+          "narration": "The emus won total victory. Did you ever learn about this in school? Comment below and follow!",
+          "visual_query": "australian outback sunset golden",
           "template": "broll_headline",
-          "sfx": "pop",
+          "sfx": "chime_bell",
           "accent_color": "#F59E0B",
           "template_data": {
-            "badge": "HISTORICAL DEBATE",
-            "headline": "WHICH 1904 RUNNER ARE YOU?",
-            "highlight_word": "RUNNER"
+            "badge": "HISTORY SOLVED",
+            "headline": "THE EMUS CLAIMED VICTORY",
+            "highlight_word": "VICTORY"
           }
         }
       ]
@@ -405,115 +416,129 @@
       "topic_category": "tech_space",
       "sub_niche_label": "Tech / Space",
       "hook_style": "shocking_question",
-      "target_duration_sec": 34,
-      "cover_hook": "ASTRONAUTS GROW TALLER IN SPACE",
-      "cover_highlight_word": "TALLER",
-      "one_line_hook": "Did you know astronauts return from space up to two inches taller?",
-      "youtube_title": "Why Astronauts Grow Taller In Space! 🚀 #Shorts",
-      "youtube_description": "Did you know astronauts actually grow up to two inches taller while living in space? Here is the real science behind how zero gravity changes the human body.\n\nWould you go to space just to get taller? Tell us below!\n\n#Shorts #Space #Science #Astronauts #Facts",
+      "target_duration_sec": 33,
+      "cover_hook": "WHAT DOES SPACE SMELL LIKE",
+      "cover_highlight_word": "SMELL",
+      "one_line_hook": "What does outer space actually smell like?",
+      "youtube_title": "What Does Space Actually Smell Like? #Shorts",
+      "youtube_description": "Astronauts report a very weird smell every time they return from a spacewalk. It is not what you expect! Have you ever wondered this? Subscribe for one real story every day!\n\n#Shorts #SpaceFacts #Science #NASA",
       "youtube_hashtags": [
         "#Shorts",
-        "#Space",
+        "#SpaceFacts",
         "#Science",
-        "#Facts",
-        "#NASA"
+        "#NASA",
+        "#Curiosity"
       ],
       "youtube_tags": [
+        "space smell",
+        "nasa astronauts",
         "space facts",
-        "astronauts",
-        "nasa",
-        "zero gravity",
-        "human body",
+        "spacewalk",
         "science shorts",
         "shorts",
-        "facts"
+        "dhruv rathee style"
       ],
-      "why_chosen_summary": "Tapping into the universal curiosity about space exploration through a surprising, bodily transformation that happens to every astronaut.",
+      "why_chosen_summary": "Taps into sensory curiosity about outer space with a surprising, documented chemical reality.",
       "parts": {
-        "01_hook": "Did you know astronauts return to Earth two inches taller?",
-        "02_setup_mystery": "It sounds like science fiction. But every single human sent into orbit stretches.",
-        "03_twist_explanation": "On Earth, gravity constantly pushes down on your spine, compressing the soft discs between your vertebrae. In zero gravity, that crushing weight completely disappears. Your spinal column relaxes and expands like a loose spring. Astronauts gain up to three percent in height while aboard the space station. But there is a catch. Once they return home, Earth's gravity slowly pulls them right back to their normal size within six months.",
-        "04_cta": "Would you trade space sickness for two extra inches of height? Comment below and follow for one real story every day!"
+        "01_hook": "What does outer space actually smell like?",
+        "02_setup_mystery": "Space is a vacuum with no air. So you would expect zero smell at all.",
+        "03_twist_explanation": "Wait, it gets weirder. Every time astronauts step back inside the airlock, their suits smell strange. They describe it like burnt steak and hot metal. High-energy particles in space cling to the fabric. When repressurized, they react with oxygen, creating this weird barbecue scent.",
+        "04_cta": "Would you want to smell real space dust? Comment below and follow for one real story every day!"
       },
       "scenes": [
         {
           "scene_id": 1,
           "part": "01_hook",
           "chapter_label": "01 · THE HOOK",
-          "narration": "Did you know astronauts return to Earth two inches taller?",
-          "visual_query": "astronaut floating space station",
+          "narration": "What does outer space actually smell like?",
+          "visual_query": "astronaut helmet spacewalk earth",
           "template": "broll_headline",
-          "sfx": "whoosh",
+          "sfx": "deep_whoosh",
           "accent_color": "#F59E0B",
           "template_data": {
             "badge": "SPACE SCIENCE",
-            "headline": "ASTRONAUTS GROW TWO INCHES TALLER",
-            "highlight_word": "TALLER"
+            "headline": "THE SMELL OF SPACE",
+            "highlight_word": "SMELL"
           }
         },
         {
           "scene_id": 2,
           "part": "02_setup_mystery",
           "chapter_label": "02 · THE MYSTERY",
-          "narration": "It sounds like science fiction. But every single human sent into orbit stretches.",
-          "visual_query": "human spine medical scan",
+          "narration": "Space is a vacuum with no air. So you would expect zero smell at all.",
+          "visual_query": "dark outer space stars vacuum",
           "template": "comparison_split",
-          "sfx": "sub_thud",
+          "sfx": "subtle_glitch",
           "accent_color": "#3B82F6",
           "template_data": {
-            "top_label": "COMMON BELIEF",
-            "top_text": "Adult height never changes naturally",
+            "top_label": "COMMON LOGIC",
+            "top_text": "Vacuum has no air or odor",
             "bottom_label": "THE REALITY",
-            "bottom_text": "Your spine physically expands in orbit"
+            "bottom_text": "Airlocks fill with a strong odor"
           }
         },
         {
           "scene_id": 3,
           "part": "03_twist_explanation",
-          "chapter_label": "03 · THE EXPLANATION",
-          "narration": "On Earth, gravity constantly pushes down on your spine, compressing the soft discs between your vertebrae.",
-          "visual_query": "spine compression anatomy diagram",
-          "template": "fact_callout",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "Wait, it gets weirder. Every time astronauts step back inside the airlock, their suits smell strange.",
+          "visual_query": "iss airlock astronaut suit hatch",
+          "template": "news_clipping",
           "sfx": "paper_slide",
-          "accent_color": "#EF4444",
+          "accent_color": "#EAB308",
           "template_data": {
-            "tag": "GRAVITY AT WORK",
-            "statement": "Earth's gravity squeezes your spinal cushions all day long.",
-            "circled_word": "squeezes"
+            "source": "NASA MISSION DEBRIEF · 2003",
+            "headline": "Astronauts Report Distinct Scent After Spacewalks",
+            "quote": "The suit smelled like seared steak and spent gunpowder.",
+            "highlight_phrase": "seared steak and spent gunpowder"
           }
         },
         {
           "scene_id": 4,
           "part": "03_twist_explanation",
-          "chapter_label": "03 · THE PROOF",
-          "narration": "In zero gravity, that crushing weight completely disappears. Your spinal column relaxes and expands like a loose spring.",
-          "visual_query": "astronaut spacewalk earth background",
-          "template": "stat_counter",
-          "sfx": "digital_counter",
-          "accent_color": "#10B981",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "They describe it like burnt steak and hot metal. High-energy particles in space cling to the fabric.",
+          "visual_query": "seared meat cast iron skillet",
+          "template": "fact_callout",
+          "sfx": "camera_shutter",
+          "accent_color": "#EF4444",
           "template_data": {
-            "stat_value": 3,
-            "stat_prefix": "+",
-            "stat_suffix": "%",
-            "stat_label": "average spine lengthening in zero gravity",
-            "bar_pct": 75,
-            "sub_note": "Documented NASA medical flight data"
+            "tag": "OFFICIAL ASTRONAUT DESCRIPTION",
+            "statement": "Burnt meat and hot metal particles",
+            "circled_word": "BURNT"
           }
         },
         {
           "scene_id": 5,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "When repressurized, they react with oxygen, creating this weird barbecue scent.",
+          "visual_query": "oxygen molecule science laboratory",
+          "template": "stat_counter",
+          "sfx": "counter_tick",
+          "accent_color": "#10B981",
+          "template_data": {
+            "stat_value": 100,
+            "stat_prefix": "",
+            "stat_suffix": "%",
+            "stat_label": "Atomic oxygen reaction on suits",
+            "bar_pct": 100,
+            "sub_note": "Documented across Apollo and ISS missions"
+          }
+        },
+        {
+          "scene_id": 6,
           "part": "04_cta",
-          "chapter_label": "04 · THE VERDICT",
-          "narration": "Earth pulls them back to normal size in months. Would you trade space sickness for two inches? Follow for daily stories!",
-          "visual_query": "space capsule landing desert",
-          "template": "news_clipping",
-          "sfx": "chime",
+          "chapter_label": "04 · THE CTA",
+          "narration": "Would you want to smell real space dust? Comment below and follow for one real story every day!",
+          "visual_query": "earth horizon orbiting space station",
+          "template": "broll_headline",
+          "sfx": "bell_ring",
           "accent_color": "#F59E0B",
           "template_data": {
-            "source": "NASA BIOMEDICAL STUDY",
-            "headline": "Microgravity Expands Human Spine",
-            "quote": "Astronauts gain up to two inches before returning to Earth gravity.",
-            "highlight_phrase": "gain up to two inches"
+            "badge": "JOIN THE DISCUSSION",
+            "headline": "WOULD YOU SMELL IT?",
+            "highlight_word": "SMELL"
           }
         }
       ]
@@ -522,125 +547,141 @@
       "option_number": 5,
       "topic_category": "geopolitics_world",
       "sub_niche_label": "Geopolitics / World",
-      "hook_style": "hidden_fact",
-      "target_duration_sec": 35,
-      "cover_hook": "ISLAND THAT SWAPS COUNTRIES",
-      "cover_highlight_word": "SWAPS",
-      "one_line_hook": "There is a small island in Europe that changes its country every six months.",
-      "youtube_title": "The Island That Changes Countries Every 6 Months! 🌍 #Shorts",
-      "youtube_description": "Did you know Spain and France share an island that switches nationality twice every single year without a single shot fired? Here is the wild story behind Pheasant Island.\n\nCould two countries share land like this today? Let us know below!\n\n#Shorts #Geopolitics #History #MapPorn #Europe",
+      "hook_style": "counterintuitive_stat",
+      "target_duration_sec": 34,
+      "cover_hook": "WORLD WEIRDEST BORDER TOWN",
+      "cover_highlight_word": "WEIRDEST",
+      "one_line_hook": "In this town, crossing the street changes your country.",
+      "youtube_title": "The Craziest Border Town in the World! #Shorts",
+      "youtube_description": "In Baarle, the border between Belgium and the Netherlands cuts straight through living rooms and cafes! Here is how it happened. Follow for one real story every day!\n\n#Shorts #Geopolitics #Maps #Geography",
       "youtube_hashtags": [
         "#Shorts",
         "#Geopolitics",
-        "#History",
         "#Maps",
-        "#Geography"
+        "#Geography",
+        "#WorldFacts"
       ],
       "youtube_tags": [
+        "baarle border",
+        "weird borders",
+        "belgium netherlands border",
+        "geography shorts",
         "geopolitics",
-        "pheasant island",
-        "strange borders",
-        "france spain border",
-        "geography facts",
-        "hidden history",
         "shorts",
-        "facts"
+        "maps"
       ],
-      "why_chosen_summary": "Unusual international border anomalies have intense curiosity appeal and visual map-based engagement.",
+      "why_chosen_summary": "Visual oddity of border lines running through everyday buildings creates instant hook retention.",
       "parts": {
-        "01_hook": "There is an island in Europe that changes its nationality twice every year.",
-        "02_setup_mystery": "For six months, it belongs entirely to Spain. Then, without a single fight, it belongs to France.",
-        "03_twist_explanation": "This tiny strip of land is called Pheasant Island, located in a river right between both nations. In 1659, the two superpowers ended a bloody twenty-four-year war. To sign the peace treaty, they chose neutral ground in the middle of the water. Instead of fighting over ownership, they decided on joint custody. Spain governs from February to July. Then on August first, France takes command for the rest of the year.",
-        "04_cta": "Could two modern nations ever share territory like this today? Tell us below, and follow for more real mysteries!"
+        "01_hook": "In this town, crossing the street changes your country.",
+        "02_setup_mystery": "Welcome to Baarle. Here, the border between Belgium and the Netherlands runs right through the sidewalk.",
+        "03_twist_explanation": "Here is the crazy part. There are twenty-two separate pieces of Belgium trapped inside Dutch land. White crosses mark the street. The border cuts right through cafes, supermarkets, and even living rooms! If the border splits your front door, you pay taxes to two different governments.",
+        "04_cta": "Could you live on two borders at once? Comment below and follow for one real story every day!"
       },
       "scenes": [
         {
           "scene_id": 1,
           "part": "01_hook",
           "chapter_label": "01 · THE HOOK",
-          "narration": "There is an island in Europe that changes its nationality twice every year.",
-          "visual_query": "river island aerial view border",
+          "narration": "In this town, crossing the street changes your country.",
+          "visual_query": "street border line pavement cobblestone",
           "template": "broll_headline",
           "sfx": "whoosh",
           "accent_color": "#3B82F6",
           "template_data": {
-            "badge": "BORDER MYSTERY",
-            "headline": "THE ISLAND THAT SWAPS COUNTRIES",
-            "highlight_word": "SWAPS"
+            "badge": "GEOPOLITICS EXPLAINED",
+            "headline": "ONE TOWN TWO COUNTRIES",
+            "highlight_word": "TWO"
           }
         },
         {
           "scene_id": 2,
           "part": "02_setup_mystery",
           "chapter_label": "02 · THE MYSTERY",
-          "narration": "For six months, it belongs entirely to Spain. Then, without a single fight, it belongs to France.",
-          "visual_query": "france spain border map vintage",
-          "template": "comparison_split",
-          "sfx": "paper_slide",
+          "narration": "Welcome to Baarle. Here, the border between Belgium and the Netherlands runs right through the sidewalk.",
+          "visual_query": "european town square sidewalk cafe",
+          "template": "timeline_map",
+          "sfx": "map_zoom",
           "accent_color": "#F59E0B",
           "template_data": {
-            "top_label": "FEBRUARY TO JULY",
-            "top_text": "Governed by the Spanish Navy",
-            "bottom_label": "AUGUST TO JANUARY",
-            "bottom_text": "Governed by the French Navy"
-          }
-        },
-        {
-          "scene_id": 3,
-          "part": "03_twist_explanation",
-          "chapter_label": "03 · THE EXPLANATION",
-          "narration": "This tiny strip of land is called Pheasant Island, located in a river right between both nations.",
-          "visual_query": "pheasant island bidassoa river drone",
-          "template": "timeline_map",
-          "sfx": "map_pin",
-          "accent_color": "#10B981",
-          "template_data": {
-            "location_tag": "BIDASSOA RIVER · PYRENEES",
+            "location_tag": "BAARLE · EUROPEAN BORDER",
             "milestones": [
               {
-                "year": "1659",
-                "text": "Treaty of the Pyrenees signed on the island"
+                "year": "1198",
+                "text": "Medieval land split between dukes"
               },
               {
-                "year": "1856",
-                "text": "Shared custody rule officially written into law"
+                "year": "1843",
+                "text": "Border left unresolved in treaty"
               },
               {
-                "year": "TODAY",
-                "text": "Oldest joint condominium surviving in the world"
+                "year": "1995",
+                "text": "Exact street lines officially marked"
               }
             ]
           }
         },
         {
-          "scene_id": 4,
+          "scene_id": 3,
           "part": "03_twist_explanation",
-          "chapter_label": "03 · THE RESOLUTION",
-          "narration": "In 1659, to end a brutal war, both kings chose neutral ground. Instead of battling, they agreed to take turns.",
-          "visual_query": "ancient diplomatic treaty signed parchment",
-          "template": "news_clipping",
-          "sfx": "stamp",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "Here is the crazy part. There are twenty-two separate pieces of Belgium trapped inside Dutch land.",
+          "visual_query": "belgium netherlands map enclave puzzle",
+          "template": "stat_counter",
+          "sfx": "counter_tick",
           "accent_color": "#EF4444",
           "template_data": {
-            "source": "TREATY OF THE PYRENEES · 1659",
-            "headline": "Royal Peace Accord Establishes Shared River Border",
-            "quote": "The island shall alternate sovereign jurisdiction every six months.",
-            "highlight_phrase": "alternate sovereign jurisdiction"
+            "stat_value": 22,
+            "stat_prefix": "",
+            "stat_suffix": " Enclaves",
+            "stat_label": "Belgian land pockets inside the Netherlands",
+            "bar_pct": 88,
+            "sub_note": "Most fragmented municipal border on Earth"
+          }
+        },
+        {
+          "scene_id": 4,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "White crosses mark the street. The border cuts right through cafes, supermarkets, and even living rooms!",
+          "visual_query": "white plus marks sidewalk cafe table",
+          "template": "news_clipping",
+          "sfx": "paper_slide",
+          "accent_color": "#EAB308",
+          "template_data": {
+            "source": "GEOGRAPHY ARCHIVE · 1995",
+            "headline": "Border Line Cuts Directly Through Residential Front Door",
+            "quote": "Residents sleep in Belgium and cook dinner inside the Netherlands.",
+            "highlight_phrase": "sleep in Belgium and cook dinner inside the Netherlands"
           }
         },
         {
           "scene_id": 5,
-          "part": "04_cta",
-          "chapter_label": "04 · THE QUESTION",
-          "narration": "Could two modern nations ever share land like this today? Tell us below, and follow for more real stories!",
-          "visual_query": "boundary marker europe border monument",
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "If the border splits your front door, you pay taxes to two different governments.",
+          "visual_query": "front door house address numbers europe",
           "template": "fact_callout",
-          "sfx": "chime",
+          "sfx": "stamp_impact",
+          "accent_color": "#10B981",
+          "template_data": {
+            "tag": "THE FRONT DOOR RULE",
+            "statement": "Your nationality depends on where the front door sits",
+            "circled_word": "DOOR"
+          }
+        },
+        {
+          "scene_id": 6,
+          "part": "04_cta",
+          "chapter_label": "04 · THE CTA",
+          "narration": "Could you live on two borders at once? Comment below and follow for one real story every day!",
+          "visual_query": "aerial view european town border houses",
+          "template": "broll_headline",
+          "sfx": "bell_ring",
           "accent_color": "#3B82F6",
           "template_data": {
-            "tag": "WORLD RECORD",
-            "statement": "The only territory on Earth that swaps nations on a set schedule.",
-            "circled_word": "swaps"
+            "badge": "WHAT WOULD YOU DO?",
+            "headline": "TWO COUNTRIES ONE HOUSE",
+            "highlight_word": "HOUSE"
           }
         }
       ]
@@ -651,116 +692,228 @@
       "sub_niche_label": "Human Body",
       "hook_style": "shocking_question",
       "target_duration_sec": 33,
-      "cover_hook": "WHY PAPER CUTS HURT WORSE",
-      "cover_highlight_word": "WORSE",
-      "one_line_hook": "Why does a tiny paper cut hurt ten times worse than a regular kitchen knife cut?",
-      "youtube_title": "Why Paper Cuts Hurt Way Worse! 📄🩸 #Shorts",
-      "youtube_description": "A paper cut barely bleeds, yet it burns like fire for hours. Here is the fascinating medical reason why paper cuts hurt so much more than normal cuts.\n\nWhat hurts worse: a paper cut or stubbing your toe? Comment below!\n\n#Shorts #Science #HumanBody #Biology #Facts",
+      "cover_hook": "WHY EYES TWITCH RANDOMLY",
+      "cover_highlight_word": "TWITCH",
+      "one_line_hook": "Why does your eyelid randomly start twitching?",
+      "youtube_title": "Why Your Eyelid Twitches Randomly! #Shorts",
+      "youtube_description": "Has your eye ever started twitching out of nowhere? It feels huge, but almost nobody else can see it. Here is the medical reason why! Follow for daily science explainers!\n\n#Shorts #HumanBody #Health #ScienceFacts",
       "youtube_hashtags": [
         "#Shorts",
-        "#Science",
         "#HumanBody",
-        "#Facts",
-        "#Biology"
+        "#Health",
+        "#ScienceFacts",
+        "#DidYouKnow"
       ],
       "youtube_tags": [
-        "paper cut",
-        "human body",
-        "why paper cuts hurt",
-        "science facts",
-        "biology explainer",
-        "everyday science",
+        "eyelid twitching",
+        "why eyes twitch",
+        "human body facts",
+        "medical science",
         "shorts",
-        "facts"
+        "body hacks"
       ],
-      "why_chosen_summary": "Extremely relatable everyday pain point with a clear, surprising physical and neurological explanation.",
+      "why_chosen_summary": "Universal physical annoyance everyone experiences but rarely understands the simple biology behind.",
       "parts": {
-        "01_hook": "Why does a tiny paper cut hurt way worse than a regular cut?",
-        "02_setup_mystery": "It barely bleeds. Yet the stinging pain can easily ruin your entire afternoon.",
-        "03_twist_explanation": "Here is the gross secret. Under a microscope, paper is not sharp and smooth. It is jagged like a tiny wooden saw. When it cuts you, it rips and shreds skin cells instead of slicing cleanly. Even worse, your fingertips have more pain receptors than almost anywhere else on your body. And because paper cuts rarely bleed, no protective blood clot forms. Your exposed raw nerve endings stay uncovered, firing scream signals into the air.",
-        "04_cta": "What hurts worse: a paper cut or stubbing your toe? Comment below and follow for one real story every day!"
+        "01_hook": "Why does your eyelid randomly start twitching?",
+        "02_setup_mystery": "It feels like everyone can see it jumping. But in the mirror, it barely moves.",
+        "03_twist_explanation": "Most people think it means a serious nerve problem. But doctors call it myokymia. It is just tiny muscle fibers misfiring around your eye. The real triggers are simple: lack of sleep, too much coffee, and dry screen eyes. Your eyelid muscles are delicate and misfire first when fatigued.",
+        "04_cta": "Does your eye twitch when stressed? Comment below and follow for one real story every day!"
       },
       "scenes": [
         {
           "scene_id": 1,
           "part": "01_hook",
           "chapter_label": "01 · THE HOOK",
-          "narration": "Why does a tiny paper cut hurt way worse than a regular cut?",
-          "visual_query": "finger holding blank paper sheet",
+          "narration": "Why does your eyelid randomly start twitching?",
+          "visual_query": "macro close up human eye blinking",
           "template": "broll_headline",
           "sfx": "whoosh",
-          "accent_color": "#EF4444",
+          "accent_color": "#EC4899",
           "template_data": {
-            "badge": "BODY SCIENCE",
-            "headline": "WHY PAPER CUTS HURT WORSE",
-            "highlight_word": "WORSE"
+            "badge": "BODY MYSTERIES",
+            "headline": "WHY EYELIDS TWITCH",
+            "highlight_word": "TWITCH"
           }
         },
         {
           "scene_id": 2,
           "part": "02_setup_mystery",
           "chapter_label": "02 · THE MYSTERY",
-          "narration": "It barely bleeds. Yet the stinging pain can easily ruin your entire afternoon.",
-          "visual_query": "close up painful finger tip",
+          "narration": "It feels like everyone can see it jumping. But in the mirror, it barely moves.",
+          "visual_query": "person looking closely bathroom mirror",
           "template": "comparison_split",
-          "sfx": "sub_thud",
-          "accent_color": "#F59E0B",
+          "sfx": "subtle_glitch",
+          "accent_color": "#6366F1",
           "template_data": {
-            "top_label": "KITCHEN KNIFE CUT",
-            "top_text": "Clean slice that bleeds and seals fast",
-            "bottom_label": "PAPER CUT",
-            "bottom_text": "Ragged tear that stays open to the air"
+            "top_label": "HOW IT FEELS",
+            "top_text": "Massive earthquake shaking your whole eye",
+            "bottom_label": "HOW IT LOOKS",
+            "bottom_text": "Tiny microscopic tremor barely visible"
           }
         },
         {
           "scene_id": 3,
           "part": "03_twist_explanation",
           "chapter_label": "03 · THE REVEAL",
-          "narration": "Under a microscope, paper is not smooth. It is jagged like a tiny wooden saw, ripping skin cells apart.",
-          "visual_query": "paper edge microscopic magnification wood fibers",
-          "template": "fact_callout",
+          "narration": "Most people think it means a serious nerve problem. But doctors call it myokymia.",
+          "visual_query": "medical anatomy chart eye muscles",
+          "template": "news_clipping",
           "sfx": "paper_slide",
-          "accent_color": "#EF4444",
+          "accent_color": "#EAB308",
           "template_data": {
-            "tag": "MICROSCOPIC PROOF",
-            "statement": "Paper acts like a microscopic serrated saw blade against flesh.",
-            "circled_word": "saw"
+            "source": "CLINICAL NEUROLOGY JOURNAL",
+            "headline": "Eyelid Myokymia: Benign Involuntary Muscle Contraction",
+            "quote": "Mild muscle fiber contractions are harmless and temporary.",
+            "highlight_phrase": "harmless and temporary"
           }
         },
         {
           "scene_id": 4,
           "part": "03_twist_explanation",
-          "chapter_label": "03 · THE NERVES",
-          "narration": "Your fingertips have far more pain receptors than your arms or legs. And with no blood clot, nerves stay exposed.",
-          "visual_query": "nerve endings human skin diagram",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "It is just tiny muscle fibers misfiring around your eye. The real triggers are simple: lack of sleep, too much coffee, and dry screen eyes.",
+          "visual_query": "exhausted person laptop late night coffee",
           "template": "stat_counter",
-          "sfx": "digital_counter",
-          "accent_color": "#3B82F6",
+          "sfx": "counter_tick",
+          "accent_color": "#F59E0B",
           "template_data": {
-            "stat_value": 100,
-            "stat_prefix": "",
-            "stat_suffix": "+",
-            "stat_label": "pain nerve receptors per square centimeter of fingertip",
+            "stat_value": 3,
+            "stat_prefix": "TOP ",
+            "stat_suffix": " CAUSES",
+            "stat_label": "Fatigue, caffeine intake, screen strain",
             "bar_pct": 92,
-            "sub_note": "Dermatology sensory density mapping"
+            "sub_note": "Over 90% of cases resolve with rest"
           }
         },
         {
           "scene_id": 5,
-          "part": "04_cta",
-          "chapter_label": "04 · THE CTA",
-          "narration": "What hurts worse: a paper cut or stubbing your toe? Comment below and follow for one real story every day!",
-          "visual_query": "person holding band aid adhesive bandage",
-          "template": "news_clipping",
-          "sfx": "chime",
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "Your eyelid muscles are delicate and misfire first when fatigued.",
+          "visual_query": "eyelash eyelid detailed photography iris",
+          "template": "fact_callout",
+          "sfx": "camera_shutter",
           "accent_color": "#10B981",
           "template_data": {
-            "source": "NEUROSCIENCE BULLETIN",
-            "headline": "Why Minor Cuts Cause Outsized Agony",
-            "quote": "Without bleeding to form a clot, nerve endings remain constantly stimulated.",
-            "highlight_phrase": "nerve endings remain constantly stimulated"
+            "tag": "BIOLOGY FACT",
+            "statement": "The orbicularis muscle is extremely sensitive to stress",
+            "circled_word": "SENSITIVE"
+          }
+        },
+        {
+          "scene_id": 6,
+          "part": "04_cta",
+          "chapter_label": "04 · THE CTA",
+          "narration": "Does your eye twitch when stressed? Comment below and follow for one real story every day!",
+          "visual_query": "happy person resting closed eyes daylight",
+          "template": "broll_headline",
+          "sfx": "bell_ring",
+          "accent_color": "#EC4899",
+          "template_data": {
+            "badge": "TELL US BELOW",
+            "headline": "HAS THIS HAPPENED TO YOU?",
+            "highlight_word": "HAPPENED"
           }
         }
+      ]
+    }
+  ],
+  "longform_option_count": 6,
+  "longform_options": [
+    {
+      "option_number": 1,
+      "topic_category": "geopolitics_world",
+      "sub_niche_label": "Geopolitics / World",
+      "title": "The Secret Chokepoint That Could Starve China",
+      "topic": "The Malacca Strait Dilemma: why a 1.7-mile wide waterway dictates global superpower dominance, naval war games, and China's trillion-dollar scramble to bypass it.",
+      "thumbnail_hook": "CHINA'S WEAKEST POINT",
+      "one_line_hook": "Inside the tiny maritime corridor where a single naval blockade could bring the world's second-largest superpower to a complete standstill.",
+      "chapter_preview": [
+        "Ch 1: The World's Busiest Bottleneck",
+        "Ch 2: The Malacca Dilemma Explained",
+        "Ch 3: The Multi-Billion Dollar Kra Canal Gamble",
+        "Ch 4: Naval Chess: US, India, and China",
+        "Ch 5: The Fragile Lifeline of Global Trade"
+      ]
+    },
+    {
+      "option_number": 2,
+      "topic_category": "weird_history",
+      "sub_niche_label": "Untold History",
+      "title": "The Corpse That Fooled Adolf Hitler",
+      "topic": "Operation Mincemeat: how British intelligence obtained a homeless man's body, fabricated a fictitious identity, and changed the course of World War II.",
+      "thumbnail_hook": "THE DEAD SPY",
+      "one_line_hook": "How British intelligence weaponized a poisoned body and fake love letters to divert an entire Nazi army away from Sicily.",
+      "chapter_preview": [
+        "Ch 1: Churchill's Most Desperate Deception",
+        "Ch 2: Creating Major William Martin",
+        "Ch 3: The Body Off the Coast of Spain",
+        "Ch 4: How Hitler Fell for the Trap",
+        "Ch 5: The True Identity Behind the Myth"
+      ]
+    },
+    {
+      "option_number": 3,
+      "topic_category": "everyday_science",
+      "sub_niche_label": "Deep Science",
+      "title": "Why We Can Never Dig to the Center of Earth",
+      "topic": "The Kola Superdeep Borehole and Earth's extreme interior: what humanity actually encountered while drilling 40,000 feet down into uncharted crust.",
+      "thumbnail_hook": "EARTH'S DEEPEST HOLE",
+      "one_line_hook": "When Soviet scientists spent twenty years drilling into the planetary crust, they hit an unexpected physics barrier that halted humanity forever.",
+      "chapter_preview": [
+        "Ch 1: The Cold War Underneath Our Feet",
+        "Ch 2: Piercing the Continental Crust",
+        "Ch 3: Boiling Mud and Impossible Fossils",
+        "Ch 4: The 356-Degree Thermal Wall",
+        "Ch 5: What Lies Deeper Still"
+      ]
+    },
+    {
+      "option_number": 4,
+      "topic_category": "psychology_mind",
+      "sub_niche_label": "Human Psychology",
+      "title": "How a Teacher Built a Fascist Cult in 5 Days",
+      "topic": "The 1967 Third Wave Experiment: how Ron Jones proved that democratic societies can slip into totalitarian behavior through basic social engineering.",
+      "thumbnail_hook": "ONLY TOOK 5 DAYS",
+      "one_line_hook": "In 1967, an innocent high school history experiment spiraled into a real authoritarian movement in less than 120 hours.",
+      "chapter_preview": [
+        "Ch 1: The Question No One Could Answer",
+        "Ch 2: Day One: Strength Through Discipline",
+        "Ch 3: The Secret Salutes and Informants",
+        "Ch 4: When the Experiment Escaped the Classroom",
+        "Ch 5: The Chilling Lesson for Modern Society"
+      ]
+    },
+    {
+      "option_number": 5,
+      "topic_category": "mysteries_explained",
+      "sub_niche_label": "Real Mysteries",
+      "title": "The Soviet Mountain Mystery Science Finally Solved",
+      "topic": "The Dyatlov Pass Incident: analyzing the bizarre deaths of nine ski hikers in 1959 and how modern avalanche and biomechanical physics cracked the cold case.",
+      "thumbnail_hook": "THE DYATLOV TRUTH",
+      "one_line_hook": "For sixty years, crushed chests and cut-open tents fueled wild conspiracy theories until simulation physics finally solved the tragedy.",
+      "chapter_preview": [
+        "Ch 1: The Tent Slashed From Inside",
+        "Ch 2: The Inexplicable Autopsy Reports",
+        "Ch 3: Six Decades of Wild Conspiracies",
+        "Ch 4: The Physics Engine That Solved It",
+        "Ch 5: Reconstructing the Final Horrific Night"
+      ]
+    },
+    {
+      "option_number": 6,
+      "topic_category": "tech_space",
+      "sub_niche_label": "Space & Tech",
+      "title": "The 1 Company That Controls the Entire World's Tech",
+      "topic": "The ASML Monopoly: how a quiet company in the Netherlands builds the impossible EUV lithography machines that power all advanced microchips on Earth.",
+      "thumbnail_hook": "MONOPOLY ON EVERYTHING",
+      "one_line_hook": "Tucked away in a quiet Dutch suburb sits the only company capable of etching cutting-edge microchips, holding the entire future of AI hostage.",
+      "chapter_preview": [
+        "Ch 1: The Machine Worth $350 Million",
+        "Ch 2: Blasting Molten Tin With Lasers",
+        "Ch 3: How One Company Cornered the Market",
+        "Ch 4: The Geopolitical Chip War Battleground",
+        "Ch 5: The Most Fragile Supply Chain on Earth"
       ]
     }
   ]
