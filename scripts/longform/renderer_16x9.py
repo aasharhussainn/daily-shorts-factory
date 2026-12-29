@@ -313,16 +313,27 @@ def _render_single_beat_clip(
     """Native FFmpeg Ken Burns zoom/pan + overlay fade-in at 1920x1080 @ 24fps."""
     dur = max(1.0, float(duration_sec))
     frames = max(24, int(round(dur * FPS_16X9)))
-    # Alternate subtle zoom-in vs zoom-out for smooth documentary cinema movement
-    if beat_idx % 2 == 0:
+    # Cycle 4 subtle cinematic documentary camera moves (zoom-in, zoom-out, drift-right, drift-left)
+    mode = beat_idx % 4
+    if mode == 0:
         zp = (
             f"zoompan=z='min(1.0+0.10*on/{frames},1.10)':"
             f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W_16X9}x{H_16X9}:fps={FPS_16X9}"
         )
-    else:
+    elif mode == 1:
         zp = (
             f"zoompan=z='max(1.10-0.10*on/{frames},1.0)':"
             f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W_16X9}x{H_16X9}:fps={FPS_16X9}"
+        )
+    elif mode == 2:
+        zp = (
+            f"zoompan=z='1.08':"
+            f"x='(iw-iw/zoom)*on/{frames}':y='ih/2-(ih/zoom/2)':d={frames}:s={W_16X9}x{H_16X9}:fps={FPS_16X9}"
+        )
+    else:
+        zp = (
+            f"zoompan=z='1.08':"
+            f"x='(iw-iw/zoom)*(1-on/{frames})':y='ih/2-(ih/zoom/2)':d={frames}:s={W_16X9}x{H_16X9}:fps={FPS_16X9}"
         )
 
     # First beat (beat_idx == 0) starts immediately bright (zero fade-from-black!)

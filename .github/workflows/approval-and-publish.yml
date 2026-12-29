@@ -2,8 +2,8 @@ name: Gmail Approval Listener, Smart Scheduler & Velocity Tracker
 
 on:
   schedule:
-    # Every 20 minutes — exits in <10s when idle to save GitHub Actions minutes!
-    - cron: "*/20 * * * *"
+    # Every 20 minutes on off-peak odd minutes (avoids congested :00/:20/:40 GitHub cron queues!)
+    - cron: "7,27,47 * * * *"
   workflow_dispatch:
 
 permissions:

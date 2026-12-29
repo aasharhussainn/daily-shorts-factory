@@ -207,55 +207,56 @@ def _parse_single_line_command(line: str, full_clean_text: str) -> dict[str, Any
     upper = line.upper()
 
     # Long-form custom topic commands (check before generic LONG!)
-    m_lc_now = re.match(r"^LONG\s+CUSTOM\s+NOW\s*:\s*(.+)$", line, flags=re.IGNORECASE)
+    m_lc_now = re.match(r"^LONG(?:\s+VIDEO)?\s+CUSTOM\s+NOW\s*:\s*(.+)$", line, flags=re.IGNORECASE)
     if m_lc_now and m_lc_now.group(1).strip():
         return {"command": "LONG_CUSTOM_NOW", "picks": [], "topic": m_lc_now.group(1).strip(), "feedback": ""}
 
-    m_lc_prev = re.match(r"^LONG\s+CUSTOM\s+PREVIEW\s*:\s*(.+)$", line, flags=re.IGNORECASE)
+    m_lc_prev = re.match(r"^LONG(?:\s+VIDEO)?\s+CUSTOM\s+PREVIEW\s*:\s*(.+)$", line, flags=re.IGNORECASE)
     if m_lc_prev and m_lc_prev.group(1).strip():
         return {"command": "LONG_CUSTOM_PREVIEW", "picks": [], "topic": m_lc_prev.group(1).strip(), "feedback": ""}
 
-    m_lc = re.match(r"^LONG\s+CUSTOM\s*:\s*(.+)$", line, flags=re.IGNORECASE)
+    m_lc = re.match(r"^LONG(?:\s+VIDEO)?\s+CUSTOM\s*:\s*(.+)$", line, flags=re.IGNORECASE)
     if m_lc and m_lc.group(1).strip():
         return {"command": "LONG_CUSTOM", "picks": [], "topic": m_lc.group(1).strip(), "feedback": ""}
 
-    # Long-form numbered picks (accepts `LONG 1, 4` or `LONG L1, L4`)
-    m_l_now = re.match(r"^LONG\s+NOW\b[:\s]*(.*)$", line, flags=re.IGNORECASE)
+    # Long-form numbered picks (accepts `LONG 1, 4`, `LONG L1, L4`, `LONG VIDEO 2`, `LONG VIDEOS 1 and 3`, `L1, L4`)
+    m_l_now = re.match(r"^LONG(?:\s+VIDEOS?)?\s+NOW\b[:\s]*(.*)$", line, flags=re.IGNORECASE)
     if m_l_now:
         picks = _extract_option_numbers(m_l_now.group(1))
         if picks:
             return {"command": "LONG_NOW", "picks": picks, "topic": "", "feedback": ""}
 
-    m_l_prev = re.match(r"^LONG\s+PREVIEW\b[:\s]*(.*)$", line, flags=re.IGNORECASE)
+    m_l_prev = re.match(r"^LONG(?:\s+VIDEOS?)?\s+PREVIEW\b[:\s]*(.*)$", line, flags=re.IGNORECASE)
     if m_l_prev:
         picks = _extract_option_numbers(m_l_prev.group(1))
         if picks:
             return {"command": "LONG_PREVIEW", "picks": picks, "topic": "", "feedback": ""}
 
-    m_l = re.match(r"^LONG\b[:\s]*(.*)$", line, flags=re.IGNORECASE)
+    m_l = re.match(r"^(?:LONG(?:\s+VIDEOS?)?\b|L(?=[1-6]\b))[:\s]*(.*)$", line, flags=re.IGNORECASE)
     if m_l:
-        picks = _extract_option_numbers(m_l.group(1))
+        raw_arg = line if re.match(r"^L[1-6]\b", line, flags=re.IGNORECASE) else m_l.group(1)
+        picks = _extract_option_numbers(raw_arg)
         if picks:
             return {"command": "LONG", "picks": picks, "topic": "", "feedback": ""}
 
-    # Shorts batch commands
-    m_pick_now = re.match(r"^PICK\s+NOW\b[:\s]*(.*)$", line, flags=re.IGNORECASE)
+    # Shorts batch commands (accepts `PICK`, `SHORT`, `SHORTS`, `REEL`, `REELS`)
+    m_pick_now = re.match(r"^(?:PICK|SHORTS?|REELS?)\s+NOW\b[:\s]*(.*)$", line, flags=re.IGNORECASE)
     if m_pick_now:
         picks = _extract_option_numbers(m_pick_now.group(1))
         if picks:
             return {"command": "PICK_NOW", "picks": picks, "topic": "", "feedback": ""}
 
-    m_pick = re.match(r"^PICK\b[:\s]*(.*)$", line, flags=re.IGNORECASE)
-    if m_pick:
-        picks = _extract_option_numbers(m_pick.group(1))
-        if picks:
-            return {"command": "PICK", "picks": picks, "topic": "", "feedback": ""}
-
-    m_preview = re.match(r"^PREVIEW\b[:\s]*(.*)$", line, flags=re.IGNORECASE)
+    m_preview = re.match(r"^(?:PREVIEW|SHORTS?\s+PREVIEW|REELS?\s+PREVIEW)\b[:\s]*(.*)$", line, flags=re.IGNORECASE)
     if m_preview:
         picks = _extract_option_numbers(m_preview.group(1))
         if picks:
             return {"command": "PREVIEW", "picks": picks, "topic": "", "feedback": ""}
+
+    m_pick = re.match(r"^(?:PICK|SHORTS?|REELS?)\b[:\s]*(.*)$", line, flags=re.IGNORECASE)
+    if m_pick:
+        picks = _extract_option_numbers(m_pick.group(1))
+        if picks:
+            return {"command": "PICK", "picks": picks, "topic": "", "feedback": ""}
 
     # Single-video approval & edit commands
     if re.match(r"^APPROVE\s+NOW\b", upper):
@@ -268,8 +269,21 @@ def _parse_single_line_command(line: str, full_clean_text: str) -> dict[str, Any
     return None
 
 
+def _split_combined_command_line(line: str) -> list[str]:
+    """Split single-line combined replies like 'PICK 1, 3 and LONG 2, 4' or 'PICK 1, 3; LONG 2'."""
+    if re.match(r"^(?:EDIT|LONG(?:\s+VIDEO)?\s+CUSTOM)", line, flags=re.IGNORECASE):
+        return [line]
+    # Split on ';', '|', or ' and ' right before a second command keyword
+    parts = re.split(
+        r"\s*(?:;|\||\band\b)\s*(?=(?:PICK|PREVIEW|SHORTS?|REELS?|LONG(?:\s+VIDEOS?)?|L[1-6]\b))",
+        line,
+        flags=re.IGNORECASE,
+    )
+    return [p.strip() for p in parts if p.strip()]
+
+
 def parse_reply_commands(reply_text: str) -> list[dict[str, Any]]:
-    """Parse one or more commands from a reply email (supports combining PICK + LONG on separate lines!)."""
+    """Parse one or more commands from a reply email (supports multi-line AND single-line combined replies!)."""
     clean = _strip_quoted_reply(reply_text)
     if not clean:
         return []
@@ -278,11 +292,12 @@ def parse_reply_commands(reply_text: str) -> list[dict[str, Any]]:
         line = raw_line.strip()
         if not line:
             continue
-        cmd = _parse_single_line_command(line, clean)
-        if cmd:
-            commands.append(cmd)
-            if cmd["command"] == "EDIT":
-                break
+        for sub_line in _split_combined_command_line(line):
+            cmd = _parse_single_line_command(sub_line, clean)
+            if cmd:
+                commands.append(cmd)
+                if cmd["command"] == "EDIT":
+                    return commands
     return commands
 
 
@@ -359,6 +374,9 @@ def _search_imap_replies_for_thread(
                     "reply_subject": subject,
                     "reply_date": dt_iso,
                 }
+            else:
+                snippet = _strip_quoted_reply(body).replace("\n", " | ")[:120]
+                print(f"[gmail] Saw reply on thread '{subject}' but no matching command parsed: '{snippet}'")
     return None
 
 

@@ -41,17 +41,18 @@ def _build_outline_prompt(topic: str, niche: str, style_guide: str) -> str:
 {style_guide}
 
 TASK:
-Design a gripping, fact-checked **14 to 17 minute YouTube Documentary** (~2,200 spoken words total) on this topic:
+Design a deeply detailed, emotionally gripping, fact-checked **14 to 17 minute YouTube Documentary** (~2,250–2,500 spoken words total) on this topic:
 - **Topic:** {topic}
 - **Niche:** {niche}
 
-LANGUAGE & GROWTH RULES:
-- Very easy, simple English — short conversational sentences anyone worldwide can follow effortlessly.
+IMMERSIVE STORYTELLING & GROWTH RULES:
+- **Simple words, deep detail:** Write in crystal-clear everyday English (short 8–14 word sentences), NEVER academic jargon—yet go genuinely DEEP into the real dates, exact mechanisms, real human stories, mistakes, turning points, and surprising consequences!
+- **Make the viewer FEEL the scene:** Every chapter must drop the viewer into a vivid real-world moment (time, place, atmosphere, tension, human perspective) rather than reading a dry Wikipedia summary.
 - High-CTR YouTube Title (<68 chars, curiosity-driven, zero cheap clickbait).
-- `thumbnail_hook`: **3 to 4 BOLD ALL-CAPS WORDS** (NO emojis, NO hashtags) that complement the title rather than repeating it word-for-word (e.g., if title is "How Singapore Became Rich From Nothing", thumbnail_hook = "FROM SLUMS TO BILLIONS").
+- `thumbnail_hook`: **3 to 4 BOLD ALL-CAPS WORDS** (NO emojis, NO hashtags) that complement the title rather than repeating it word-for-word.
 - `thumbnail_highlight_word`: EXACTLY ONE power word from `thumbnail_hook` to highlight in amber/gold.
-- `thumbnail_query`: Best concrete 2–4 word English Wikipedia article query for the dramatic background photo (e.g., "Singapore Marina Bay skyline").
-- Structure into **EXACTLY 7 chapters** (Chapter 0 = 0:45 Cold Open Hook with an open loop; Chapters 1–5 = ~2.5 min deep dives each; Chapter 6 = ~1.5 min Big Takeaway + Subscribe/Comment CTA).
+- `thumbnail_query`: Best concrete 2–4 word English Wikipedia article query for the dramatic hero photo.
+- Structure into **EXACTLY 7 chapters** (Chapter 0 = ~1:00 Cold Open Hook dropping viewers straight into a dramatic moment; Chapters 1–5 = ~2.5–3 min deep-dive scenes each; Chapter 6 = ~1.5 min Big Takeaway + Subscribe/Comment CTA).
 
 Return ONLY valid JSON matching this schema:
 {{
@@ -66,18 +67,18 @@ Return ONLY valid JSON matching this schema:
   "chapters": [
     {{
       "chapter_index": 0,
-      "chapter_label": "Intro: The Mystery",
-      "target_words": 150,
-      "beat_count": 4,
-      "summary": "Hook viewers in first 10 seconds with a shocking paradox and promise the big reveal later.",
+      "chapter_label": "Intro: The Moment Everything Changed",
+      "target_words": 170,
+      "beat_count": 5,
+      "summary": "Drop the viewer directly into the most vivid sensory moment of this story, expose the central mystery, and open a curiosity loop.",
       "cliffhanger_bridge": "Transition line pulling viewers into Chapter 1."
     }}
   ]
 }}
 Make sure `chapters` has EXACTLY 7 entries:
-- chapter_index 0: Intro Hook (~150 words, 4 beats)
-- chapter_index 1..5: 5 deep-dive chapters (~360 words each, 7 beats each)
-- chapter_index 6: Takeaway & Discussion CTA (~230 words, 5 beats)
+- chapter_index 0: Cold Open Scene (~170 words, 5 beats)
+- chapter_index 1..5: 5 deep-dive chapters (~380 words each, 8 beats each = fresh scene every ~18 seconds!)
+- chapter_index 6: Real-World Takeaway & Discussion CTA (~240 words, 5 beats)
 """
 
 
@@ -88,11 +89,11 @@ def _build_chapter_prompt(
     style_guide: str,
 ) -> str:
     idx = int(chapter["chapter_index"])
-    target_words = int(chapter.get("target_words") or (150 if idx == 0 else (230 if idx == 6 else 360)))
-    beat_count = int(chapter.get("beat_count") or (4 if idx == 0 else (5 if idx == 6 else 7)))
+    target_words = int(chapter.get("target_words") or (170 if idx == 0 else (240 if idx == 6 else 380)))
+    beat_count = int(chapter.get("beat_count") or (5 if idx in (0, 6) else 8))
     first_overlay = "cinematic_photo" if idx == 0 else "chapter_title"
 
-    return f"""You are writing Chapter {idx} of a 15-minute easy-English YouTube documentary (Dhruv Rathee / Vox style).
+    return f"""You are writing Chapter {idx} of an immersive 15-minute easy-English YouTube documentary (Dhruv Rathee / Johnny Harris / Fern style).
 
 Documentary Title: {outline.get('youtube_title')}
 Topic: {outline.get('topic')}
@@ -101,14 +102,16 @@ All Chapters Outline:
 
 NOW WRITE CHAPTER {idx}: "{chapter.get('chapter_label')}"
 - Chapter Goal: {chapter.get('summary')}
-- Previous Chapter Bridge: {previous_bridge or "(This is the very opening — start IMMEDIATELY with a scroll-stopping hook!)"}
+- Previous Chapter Bridge: {previous_bridge or "(This is the very opening — drop the viewer straight into a vivid real scene in the first 5 seconds!)"}
 - End this chapter with this retention bridge: {chapter.get('cliffhanger_bridge', 'Keep viewers curious for the next chapter.')}
-- Target length: **~{target_words} spoken words** split cleanly across **EXACTLY {beat_count} visual beats** (~{max(35, target_words // max(beat_count, 1))}–{max(55, target_words // max(beat_count, 1) + 15)} spoken words per beat).
+- Target length: **~{target_words} spoken words** split cleanly across **EXACTLY {beat_count} visual beats** (~{max(38, target_words // max(beat_count, 1))}–{max(55, target_words // max(beat_count, 1) + 12)} spoken words per beat).
 
-STYLE RULES:
-- Very easy, simple English! Short 7–14 word sentences. Conversational, vivid, fact-based storytelling.
-- Every single beat MUST have a **specific, real English Wikipedia article or Wikimedia Commons `visual_query`** (real places, historical people, real objects, maps, landmarks — 2–4 plain nouns so Wikipedia returns crisp real photos!).
-- Beat 1 overlay_type MUST be `"{first_overlay}"`. Vary the remaining beats across `cinematic_photo`, `stat_callout`, `news_clipping`, `quote_card`, `timeline_card`, `comparison_card`.
+DETAIL-ORIENTED & IMMERSIVE STORYTELLING RULES (CRITICAL):
+1. **Simple Words, Rich Visual Feeling:** Use easy Grade 5–6 English words and short sentences (8–14 words), but paint the scene vividly so the listener FEELS like they are standing there! Mention real times, places, sounds, tension, human reactions, and exact numbers.
+2. **Explain Deeply With Simple Analogies:** Never rush past how or why something happened. Break complex science, economics, or history into clear step-by-step cause-and-effect ("Think of it like...", "Here is what actually happened next...").
+3. **Zero Robotic AI Clichés:** NEVER write "In this video", "It is important to note", "Furthermore", "Delve into", "Tapestry", or "In conclusion". Speak like a brilliant friend telling an unforgettable true story.
+4. **Tight Visual-to-Narration Match:** Every beat MUST have a specific, real English Wikipedia article or Wikimedia Commons `visual_query` (2–4 plain nouns: real place, person, map, machine, historical event) matching the EXACT moment being narrated!
+5. Beat 1 overlay_type MUST be `"{first_overlay}"`. Vary the remaining beats across `cinematic_photo`, `stat_callout`, `news_clipping`, `quote_card`, `timeline_card`, `comparison_card` so the viewer's eyes stay engaged every 15–18 seconds.
 
 {LONGFORM_OVERLAY_DOC}
 
@@ -119,8 +122,8 @@ Return ONLY valid JSON:
   "beats": [
     {{
       "beat_in_chapter": 1,
-      "narration": "Exact simple English narration sentences for this beat...",
-      "visual_query": "concrete Wikipedia article photo query",
+      "narration": "Vivid, detailed, easy-English narration sentences for this beat...",
+      "visual_query": "concrete Wikipedia article photo query matching this exact beat",
       "overlay_type": "{first_overlay}",
       "sfx": "whoosh | pop | highlighter | tick | riser | none",
       "overlay_data": {{}}
