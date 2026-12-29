@@ -153,6 +153,8 @@ def produce_longform_documentary(
         "video_path": str(output_mp4),
         "thumbnail_path": str(thumbnail_jpg),
         "title": script["youtube_title"],
+        "alt_titles": script.get("alt_titles", []),
+        "engagement_comment": script.get("engagement_comment", ""),
         "description": full_description,
         "tags": script.get("youtube_tags", []),
         "topic_category": script.get("topic_category", niche),

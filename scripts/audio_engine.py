@@ -398,8 +398,8 @@ def build_audio_track(
         voice_segments.append(np.zeros((int(SCENE_PAUSE_SEC * SAMPLE_RATE), 2), dtype=np.float32))
         cursor_sec = scene_end
 
-    # Short clean tail
-    tail_sec = 0.45
+    # Tight crisp tail (0.12s) so YouTube Shorts loop seamlessly back to frame 0 before viewers swipe!
+    tail_sec = 0.12
     voice_segments.append(np.zeros((int(tail_sec * SAMPLE_RATE), 2), dtype=np.float32))
     total_duration = cursor_sec + tail_sec
 

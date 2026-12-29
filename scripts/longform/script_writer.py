@@ -58,7 +58,9 @@ Return ONLY valid JSON matching this schema:
 {{
   "topic": "{topic}",
   "topic_category": "{niche}",
-  "youtube_title": "High-CTR documentary title under 68 chars",
+  "youtube_title": "High-CTR curiosity-gap title under 58 chars (never spoil the twist!)",
+  "alt_titles": ["Alternative CTR title #1 under 58 chars", "Alternative CTR title #2 under 58 chars"],
+  "engagement_comment": "A short, provocative 1-tap question to pin as the first YouTube comment to spark instant debate.",
   "thumbnail_hook": "3 TO 4 BOLD WORDS",
   "thumbnail_highlight_word": "ONE_WORD",
   "thumbnail_query": "concrete Wikipedia photo query",
@@ -93,6 +95,14 @@ def _build_chapter_prompt(
     beat_count = int(chapter.get("beat_count") or (5 if idx in (0, 6) else 8))
     first_overlay = "cinematic_photo" if idx == 0 else "chapter_title"
 
+    growth_beat_note = ""
+    if idx in (2, 4):
+        growth_beat_note = "- **RETENTION RE-HOOK:** Open Beat 2 with a strong pattern-interrupt ('Wait—if you thought that was wild, what happened next broke every rule...') to reset viewer attention!\n"
+    elif idx == 3:
+        growth_beat_note = "- **VALUE-FIRST SUBSCRIBE NUDGE:** In the final sentence of this chapter, include ONE warm, 1-second natural subscribe nudge ('If you are enjoying this deep dive, hit subscribe—it is free and helps us investigate real stories like this every day.').\n"
+    elif idx == 6:
+        growth_beat_note = "- **COMMENT DEBATE CTA:** End the final beat with a punchy opinion question viewers can answer in 3 words to boost comments, and NEVER drag out a boring goodbye!\n"
+
     return f"""You are writing Chapter {idx} of an immersive 15-minute easy-English YouTube documentary (Dhruv Rathee / Johnny Harris / Fern style).
 
 Documentary Title: {outline.get('youtube_title')}
@@ -105,7 +115,7 @@ NOW WRITE CHAPTER {idx}: "{chapter.get('chapter_label')}"
 - Previous Chapter Bridge: {previous_bridge or "(This is the very opening — drop the viewer straight into a vivid real scene in the first 5 seconds!)"}
 - End this chapter with this retention bridge: {chapter.get('cliffhanger_bridge', 'Keep viewers curious for the next chapter.')}
 - Target length: **~{target_words} spoken words** split cleanly across **EXACTLY {beat_count} visual beats** (~{max(38, target_words // max(beat_count, 1))}–{max(55, target_words // max(beat_count, 1) + 12)} spoken words per beat).
-
+{growth_beat_note}
 DETAIL-ORIENTED & IMMERSIVE STORYTELLING RULES (CRITICAL):
 1. **Simple Words, Rich Visual Feeling:** Use easy Grade 5–6 English words and short sentences (8–14 words), but paint the scene vividly so the listener FEELS like they are standing there! Mention real times, places, sounds, tension, human reactions, and exact numbers.
 2. **Explain Deeply With Simple Analogies:** Never rush past how or why something happened. Break complex science, economics, or history into clear step-by-step cause-and-effect ("Think of it like...", "Here is what actually happened next...").
@@ -319,6 +329,8 @@ def generate_longform_script(
         "topic": topic,
         "topic_category": outline.get("topic_category") or niche,
         "youtube_title": str(outline.get("youtube_title") or topic)[:95],
+        "alt_titles": list(outline.get("alt_titles") or []),
+        "engagement_comment": str(outline.get("engagement_comment") or ""),
         "thumbnail_hook": str(outline.get("thumbnail_hook") or topic[:28]).upper(),
         "thumbnail_highlight_word": str(outline.get("thumbnail_highlight_word") or "").upper(),
         "thumbnail_query": str(outline.get("thumbnail_query") or topic),

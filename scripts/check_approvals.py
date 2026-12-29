@@ -101,6 +101,8 @@ def _needs_work() -> tuple[bool, str]:
         if not pub_dt:
             continue
         age_hours = (now - pub_dt).total_seconds() / 3600.0
+        if 0.05 <= age_hours <= 4.0 and j.get("engagement_comment") and j.get("engagement_comment_posted") is False:
+            return True, f"Video {j['youtube_video_id']} is now live and needs its starter engagement comment."
         rec = history_videos.get(j["youtube_video_id"], {})
         if 0.85 <= age_hours <= 4.0 and rec.get("views_1h") is None:
             return True, f"Video {j['youtube_video_id']} needs 1-hour view velocity snapshot."
@@ -117,15 +119,19 @@ def _run_velocity_snapshots(mock: bool = False) -> bool:
         load_analytics_history,
         load_jobs,
         save_analytics_history,
+        save_jobs,
     )
+    from scripts.youtube_uploader import post_engagement_comment
 
-    jobs = load_jobs().get("jobs", [])
+    jobs_state = load_jobs()
+    jobs = jobs_state.get("jobs", [])
     history = load_analytics_history()
     by_vid = {v["youtube_video_id"]: v for v in history.get("videos", []) if v.get("youtube_video_id")}
     now = now_utc()
 
     due_1h: list[dict[str, Any]] = []
     due_24h: list[dict[str, Any]] = []
+    due_comments: list[dict[str, Any]] = []
 
     for j in jobs:
         if j.get("status") != "PUBLISHED" or not j.get("youtube_video_id"):
@@ -134,15 +140,30 @@ def _run_velocity_snapshots(mock: bool = False) -> bool:
         if not pub_dt:
             continue
         age_hours = (now - pub_dt).total_seconds() / 3600.0
+        if 0.05 <= age_hours <= 4.0 and j.get("engagement_comment") and j.get("engagement_comment_posted") is False:
+            due_comments.append(j)
         rec = by_vid.get(j["youtube_video_id"], {})
         if 0.85 <= age_hours <= 4.0 and rec.get("views_1h") is None:
             due_1h.append(j)
         if 23.0 <= age_hours <= 36.0 and rec.get("views_24h") is None:
             due_24h.append(j)
 
+    # Auto-post starter engagement comments for scheduled videos that just flipped live!
+    if due_comments and not mock and has_google_oauth_config():
+        yt_c = build_youtube_service()
+        comment_updated = False
+        for j in due_comments:
+            ok = post_engagement_comment(j["youtube_video_id"], j["engagement_comment"], youtube_service=yt_c)
+            if ok:
+                j["engagement_comment_posted"] = True
+                j["updated_at_utc"] = now.isoformat()
+                comment_updated = True
+        if comment_updated:
+            save_jobs(jobs_state)
+
     target_ids = list({j["youtube_video_id"] for j in due_1h + due_24h})
     if not target_ids:
-        return False
+        return bool(due_comments)
 
     views_map: dict[str, tuple[int, int, int]] = {}
     if mock:
@@ -328,6 +349,7 @@ def _process_pending_batches(mock: bool = False) -> bool:
                             description=opt.get("youtube_description", "#Shorts"),
                             tags=opt.get("youtube_tags", []),
                             publish_at_utc=publish_at_utc,
+                            engagement_comment=opt.get("engagement_comment"),
                         )
 
                     now_iso = now_utc().isoformat()
@@ -359,6 +381,8 @@ def _process_pending_batches(mock: bool = False) -> bool:
                         "revision_count": 0,
                         "youtube_video_id": yt_res["youtube_video_id"],
                         "youtube_url": yt_res["youtube_url"],
+                        "engagement_comment": yt_res.get("engagement_comment") or opt.get("engagement_comment", ""),
+                        "engagement_comment_posted": bool(yt_res.get("engagement_comment_posted", False)),
                         "published_at_utc": now_iso,
                         "effective_live_at_utc": publish_at_utc or now_iso,
                     }
@@ -366,10 +390,16 @@ def _process_pending_batches(mock: bool = False) -> bool:
                     handled_shorts[str(opt_num)] = {"action": cmd, "youtube_url": yt_res["youtube_url"], "job_id": pub_job["job_id"]}
                     save_jobs(jobs_state)
 
+                    alt_line = (
+                        f"  A/B Alt Titles: {' | '.join(opt.get('alt_titles') or [])}\n"
+                        if opt.get("alt_titles")
+                        else ""
+                    )
                     summary_lines.append(
                         f"[SHORT #{opt_num}] {opt.get('youtube_title', '')}\n"
                         f"  Status:       {'Scheduled for ' + human_pkt if publish_at_utc else 'Published IMMEDIATELY (LIVE)'}\n"
                         f"  YouTube URL:  {yt_res['youtube_url']}\n"
+                        f"{alt_line}"
                         f"  Drive MP4:    {drive_vid['drive_web_link']}\n"
                         f"  Cover JPG:    {drive_cov['drive_web_link']}\n"
                         f"  QA Check:     {'PASS' if qa.get('passed') else 'WARN'}\n"
@@ -546,6 +576,7 @@ def _process_pending_batches(mock: bool = False) -> bool:
                                 tags=doc_res["tags"],
                                 thumbnail_path=thumb_path if thumb_path.exists() else None,
                                 publish_at_utc=publish_at_utc,
+                                engagement_comment=doc_res.get("engagement_comment"),
                             )
                         longform_published_any = True
                         now_iso = now_utc().isoformat()
@@ -576,16 +607,24 @@ def _process_pending_batches(mock: bool = False) -> bool:
                             "revision_count": 0,
                             "youtube_video_id": yt_res["youtube_video_id"],
                             "youtube_url": yt_res["youtube_url"],
+                            "engagement_comment": yt_res.get("engagement_comment") or doc_res.get("engagement_comment", ""),
+                            "engagement_comment_posted": bool(yt_res.get("engagement_comment_posted", False)),
                             "published_at_utc": now_iso,
                             "effective_live_at_utc": publish_at_utc or now_iso,
                         }
                         jobs_state["jobs"].append(pub_long_job)
                         handled_long[opt_key] = {"action": cmd, "youtube_url": yt_res["youtube_url"], "job_id": pub_long_job["job_id"]}
                         save_jobs(jobs_state)
+                        alt_line = (
+                            f"  A/B Alt Titles: {' | '.join(doc_res.get('alt_titles') or [])}\n"
+                            if doc_res.get("alt_titles")
+                            else ""
+                        )
                         summary_lines.append(
                             f"[LONG VIDEO {slot_tag}] {doc_res['title']} ({dur_min:.1f} min)\n"
                             f"  Status:       {'Scheduled for ' + human_pkt if publish_at_utc else 'Published IMMEDIATELY (LIVE)'}\n"
                             f"  YouTube URL:  {yt_res['youtube_url']}\n"
+                            f"{alt_line}"
                             f"  Drive MP4:    {drive_vid['drive_web_link']}\n"
                             f"  Thumbnail:    {drive_th['drive_web_link']} (API set: {yt_res.get('thumbnail_uploaded')})\n"
                             f"  Wikipedia:    {doc_res['wikipedia_photo_count']}/{doc_res['total_beats']} real photos\n"

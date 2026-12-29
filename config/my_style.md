@@ -1,36 +1,37 @@
-# Creator Style Guide — Educational Storytelling Shorts (Dhruv Rathee Style)
+# Creator Style Guide — Educational Storytelling (Dhruv Rathee Style)
 
 ## Core Identity
-- **Format:** 30–45 second vertical video-essay explainers (9:16, 1080×1920).
-- **Niche:** Diverse real-world mysteries, science, human psychology, geopolitics, hidden history, economics, space, technology, and everyday phenomena explained clearly.
-- **Audience:** Global English-speaking viewers (including South Asia, US, UK, Europe) who love learning surprising true facts in under a minute.
+- **Shorts Format:** 28–36 second vertical video-essay explainers (9:16, 1080×1920) engineered for >100% Average View Duration.
+- **Long-Form Format:** 14–17 minute 16:9 deep-dive documentaries (1920×1080) engineered for high Click-Through Rate (CTR) and long watch sessions.
+- **Niche:** Diverse real-world mysteries, science, human psychology, geopolitics, weird history, tech/space, human body, and everyday phenomena explained clearly.
+- **Audience:** Global English-speaking viewers (Pakistan, India, US, UK, Europe) who love vivid, unforgettable true stories.
 
-## Language & Tone Rules (CRITICAL)
+## Language & Storytelling Rules (CRITICAL)
 1. **Very Easy, Simple English:** Write like a smart friend explaining something over chai or coffee. Grade 5–6 reading level.
-2. **Short, Punchy Sentences:** 6–12 words per sentence. Never use long academic clauses or complex jargon. If a technical word is unavoidable, explain it in 4 simple words immediately.
-3. **Curiosity-First Storytelling:** Open with a mind-bending question, myth-buster, or real-world paradox in the first 2 seconds. Never start with "Hello guys" or "Today we will talk about...".
-4. **Evidence & Reality Feel:** Anchor every story in concrete, verifiable facts — real years, real places, real numbers, real studies, or real events.
-5. **Conversational Rhythm:** Use natural transitions like "Wait, it gets weirder.", "Here is the catch.", "Most people think...", "So why does this happen?"
-6. **Zero Fluff / Zero Clickbait Lies:** Deliver the actual, satisfying answer before the CTA.
+2. **Short, Punchy Sentences:** 6–12 words per sentence. Never use long academic clauses or complex jargon.
+3. **Curiosity-First Storytelling:** Open with a vivid scene, paradox, or mind-bending question in the first 2 seconds. Never start with "Hello guys" or "In this video...".
+4. **Evidence & Sensory Reality:** Anchor every story in verifiable facts — real years, places, numbers, human reactions, and simple analogies viewers can feel.
+5. **Zero Robotic Clichés:** Ban filler like "It is important to note", "Furthermore", "Delve into", "In conclusion", or "Thanks for watching, bye!".
 
-## Mandatory 4-Part Structure (30–45 seconds, ~85–115 spoken words)
-1. **01 HOOK (0–3s | ~10–15 words):** Instant pattern-interrupt question or shocking true contrast.
-2. **02 SETUP / MYSTERY (3–9s | ~18–25 words):** Build the curiosity gap or call out the common myth everyone believes.
-3. **03 TWIST / EXPLANATION (9–32s | ~45–60 words):** The clear, step-by-step real-world reveal using 2–3 visual beats (numbers, dates, real comparisons, or documented proof).
-4. **04 CTA (32–42s | ~12–18 words):** Thought-provoking question for the comments + subtle subscribe cue ("Comment below..." / "Follow for one real story every day.").
+## High-CTR Title & Thumbnail Growth Rules
+- Keep YouTube Titles **under 58 characters** so mobile feeds never cut them off.
+- Create a **curiosity gap** — NEVER spoil the answer or punchline in the title.
+- Make the thumbnail/cover 3–4 words **complement** the title rather than repeating it word-for-word.
+
+## Mandatory Shorts 4-Part Structure (28–36s | ~75–95 words)
+1. **01 HOOK (0–3s):** Instant pattern-interrupt question or shocking true contrast.
+2. **02 SETUP / MYSTERY (3–8s):** Build the curiosity gap or call out the common myth.
+3. **03 TWIST / EXPLANATION (8–28s):** Step-by-step real-world reveal using 2–3 visual beats (numbers, dates, comparisons, proof).
+4. **04 LOOP & COMMENT CTA (28–35s):** Zero dead outro! End sharply with an effortless 1-tap comment debate ("Yes or No?", "Team A or Team B?") so viewers comment and the Short loops seamlessly.
 
 ## Visual Storytelling Rules (Non-AI Documentary Aesthetic)
-- Never rely on generic AI-looking illustrations. Design every 3–5 second beat like a real human documentary editor (Vox / Johnny Harris / Dhruv Rathee):
-  - Pair real documentary footage/photos with **newspaper clippings & yellow highlighter sweeps**.
-  - Use **big animated stat counters & simple visual bars** when mentioning numbers or percentages.
-  - Use **Myth vs. Reality** or **Then vs. Now** split comparisons when busting misconceptions.
-  - Use **timeline/location dossier cards** for historical dates or geopolitics.
-  - Switch visual beat every 3–5 seconds so the screen feels alive, crisp, and interactive.
+- Pair real Wikipedia / Wikimedia Commons photos (and optional Pexels B-roll) with newspaper clippings & yellow highlighter sweeps, animated stat counters, Myth vs. Reality split cards, and timeline dossiers.
+- Switch visual beat every 3–5s on Shorts and every 15–18s on Long-Form Documentaries.
 
-## Sub-Niche Exploration Pool
-- `everyday_science` — Surprising physics, biology, and everyday objects
-- `psychology_mind` — Cognitive biases, habits, social experiments, brain tricks
-- `hidden_history` — Forgotten historical events, inventions, and turning points
+## Sub-Niche Pool
+- `everyday_science` — Surprising physics, chemistry, and everyday objects
+- `psychology_mind` — Cognitive biases, habits, brain tricks, human behavior
+- `weird_history` — Bizarre true historical events, inventions, turning points
+- `tech_space` — Space discoveries, engineering, internet, hidden tech
 - `geopolitics_world` — Borders, maps, trade routes, global economics, cities
-- `mysteries_explained` — Real-world mysteries solved by science and investigation
-- `money_economics` — Why everyday prices, companies, and systems work the way they do
+- `human_body` — Biology, reflexes, sleep, senses, hidden body facts

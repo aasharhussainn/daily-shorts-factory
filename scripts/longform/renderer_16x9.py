@@ -299,6 +299,22 @@ def render_beat_overlay_png(
             y2 += 54
         _paste_shadow_card_16x9(canvas, c2, 1000, 290)
 
+    # Non-intrusive Subscribe + Like growth nudge at mid-video (~55%) and final takeaway beat
+    mid_beat = total_beats // 2
+    if total_beats >= 4 and beat_idx in (mid_beat, total_beats - 1) and otype != "chapter_title":
+        pill_w, pill_h = 460, 56
+        px0, py0 = W_16X9 - pill_w - 54, 38
+        draw.rounded_rectangle([px0, py0, px0 + pill_w, py0 + pill_h], radius=28, fill=(14, 16, 24, 224))
+        draw.rounded_rectangle([px0, py0, px0 + pill_w, py0 + pill_h], radius=28, outline=(239, 68, 68, 235), width=2)
+        draw.rounded_rectangle([px0 + 12, py0 + 10, px0 + 58, py0 + 46], radius=10, fill=(235, 38, 38, 255))
+        draw.polygon([(px0 + 30, py0 + 19), (px0 + 30, py0 + 37), (px0 + 45, py0 + 28)], fill=(255, 255, 255, 255))
+        draw.text(
+            (px0 + 72, py0 + 15),
+            "LIKE & SUBSCRIBE · DAILY STORIES",
+            font=get_font("sans_bold", 20),
+            fill=(255, 255, 255, 248),
+        )
+
     canvas.save(out_png, format="PNG")
     return out_png
 

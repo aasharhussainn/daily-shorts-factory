@@ -113,16 +113,19 @@ def _build_wave_prompt(
 {SCENE_TEMPLATES_DOC}
 
 TASK:
-Generate EXACTLY {len(niches_subset)} completely original, fact-checked, 30–38 second (~80–100 spoken words each) educational Shorts in VERY EASY, SIMPLE ENGLISH — one for each sub-niche below:
+Generate EXACTLY {len(niches_subset)} completely original, fact-checked, **28–36 second** (~75–95 spoken words each — the viral YouTube Shorts sweet spot!) educational Shorts in VERY EASY, SIMPLE ENGLISH — one for each sub-niche below:
 {niche_lines}
 
 REQUIREMENTS FOR EVERY OPTION:
 - Completely unique topic (ZERO overlap with the avoid list or with the other options!).
 - Easy, conversational English (short 6–12 word sentences, zero jargon).
-- `cover_hook`: A punchy **3 to 5 word** ALL-CAPS thumbnail title hook extracted from the topic (NO emojis, NO hashtags — e.g. "WHY AIRPLANE FOOD TASTES WEIRD").
-- `cover_highlight_word`: EXACTLY ONE impactful word from `cover_hook` to highlight in warm gold/amber on the cover thumbnail (e.g. "WEIRD").
-- 5 to 6 visual scenes per Short (5–7 seconds each) using varied templates (never repeat the same template back-to-back) and concrete 2–4 word real-world photography `visual_query` strings.
-- Include `youtube_title` (catchy, <68 chars, includes `#Shorts`), `youtube_description`, `youtube_hashtags` (4-6 hashtags including `#Shorts`), and `youtube_tags` (6-10 tags).
+- **Zero dead outro / Seamless Loop:** NEVER say "Thanks for watching" or "Bye". End sharply on an effortless 1-tap comment question ("Yes or No? Comment below!") so retention stays >95%.
+- `youtube_title`: High-CTR curiosity-gap title **under 58 chars** (never spoil the twist!), includes `#Shorts`.
+- `alt_titles`: 2 alternative high-CTR title ideas under 58 chars (for A/B title testing if CTR starts low).
+- `engagement_comment`: 1 short, debate-sparking comment to auto-post immediately under the Short to boost early comments!
+- `cover_hook`: A punchy **3 to 5 word** ALL-CAPS thumbnail title hook that complements (does NOT verbatim repeat) the title (NO emojis, NO hashtags).
+- `cover_highlight_word`: EXACTLY ONE impactful word from `cover_hook` to highlight in warm gold/amber on the cover thumbnail.
+- 5 to 6 visual scenes per Short (5–6 seconds each) using varied templates (never repeat the same template back-to-back) and concrete 2–4 word real-world Wikipedia/Wikimedia photography `visual_query` strings.
 
 Return ONLY valid JSON matching this exact schema:
 {{
@@ -132,11 +135,13 @@ Return ONLY valid JSON matching this exact schema:
       "topic_category": "{niches_subset[0][0]}",
       "sub_niche_label": "{niches_subset[0][1]}",
       "hook_style": "shocking_question | myth_buster | hidden_fact | counterintuitive_stat",
-      "target_duration_sec": 34,
+      "target_duration_sec": 32,
       "cover_hook": "3 TO 5 BOLD WORDS",
       "cover_highlight_word": "ONE_WORD",
       "one_line_hook": "Single scroll-stopping opening sentence.",
-      "youtube_title": "Catchy curiosity title under 68 chars #Shorts",
+      "youtube_title": "High-CTR curiosity title under 58 chars #Shorts",
+      "alt_titles": ["Alt high-CTR title 1 #Shorts", "Alt high-CTR title 2 #Shorts"],
+      "engagement_comment": "Quick debate question for comments (Yes/No or A vs B)!",
       "youtube_description": "2-3 simple lines + question for comments + hashtags",
       "youtube_hashtags": ["#Shorts", "#Facts", "#Explained", "#Science"],
       "youtube_tags": ["tag1", "tag2", "tag3", "tag4", "shorts", "facts"],

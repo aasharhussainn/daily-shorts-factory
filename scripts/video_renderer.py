@@ -673,6 +673,53 @@ def _draw_global_hud(
     draw.text((px + 46, py + 9), lbl, font=f_ch, fill=(244, 247, 252, 245))
 
 
+def _draw_subscribe_cta_pill(
+    canvas: Image.Image,
+    t: float,
+    total_duration: float,
+) -> None:
+    """Sleek animated Subscribe + Like nudge in the final 4.2s (strictly inside Shorts safe zone)."""
+    remaining = total_duration - t
+    if remaining > 4.2 or remaining < 0.0:
+        return
+    enter = ease_out_back((4.2 - remaining) / 0.38)
+    draw = ImageDraw.Draw(canvas)
+
+    pill_w, pill_h = 560, 66
+    # Centered inside safe zone X=[76..904], above karaoke captions (Y=1320)
+    cx = 490
+    x0 = cx - pill_w // 2
+    y0 = int(1176 + (1.0 - enter) * 42)
+    alpha = int(238 * min(1.0, enter))
+
+    draw.rounded_rectangle(
+        [x0, y0, x0 + pill_w, y0 + pill_h],
+        radius=33,
+        fill=(14, 16, 24, alpha),
+    )
+    draw.rounded_rectangle(
+        [x0, y0, x0 + pill_w, y0 + pill_h],
+        radius=33,
+        outline=(239, 68, 68, alpha),
+        width=3,
+    )
+    # Crisp red YouTube-style play badge with subtle pulse
+    pulse_r = int(225 + 30 * math.sin(t * 7.5))
+    draw.rounded_rectangle(
+        [x0 + 14, y0 + 13, x0 + 68, y0 + 53],
+        radius=12,
+        fill=(pulse_r, 38, 38, alpha),
+    )
+    # White play triangle inside badge
+    draw.polygon([(x0 + 35, y0 + 23), (x0 + 35, y0 + 43), (x0 + 52, y0 + 33)], fill=(255, 255, 255, alpha))
+    draw.text(
+        (x0 + 84, y0 + 18),
+        "LIKE & SUBSCRIBE FOR DAILY STORIES",
+        font=get_font("sans_bold", 23),
+        fill=(255, 255, 255, alpha),
+    )
+
+
 # ---------------------------------------------------------------------------
 # Auto-Generated Topic Cover Frame (Frame 0 / First 0.4s + cover.jpg export)
 # ---------------------------------------------------------------------------
@@ -1078,7 +1125,7 @@ def render_video(
             # 4. Safe-zone Word-by-Word Karaoke Captions
             _draw_karaoke_captions(canvas, caption_chunks, t, accent)
 
-            # 5. Global Top Progress Bar & Chapter Pill
+            # 5. Global Top Progress Bar, Chapter Pill & Final Subscribe/Like Micro-Prompt
             _draw_global_hud(
                 canvas,
                 t,
@@ -1086,6 +1133,7 @@ def render_video(
                 str(scene.get("chapter_label") or "EXPLAINED"),
                 accent,
             )
+            _draw_subscribe_cta_pill(canvas, t, total_duration)
 
             # Crisp cut between scenes (no dark fade at 0.0s!)
             rgb = canvas.convert("RGB")

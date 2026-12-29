@@ -117,12 +117,19 @@ def _compute_memory_from_history(
     duration_scores: list[tuple[int, float]] = []
     country_counts: dict[str, int] = defaultdict(int)
 
+    topic_sub_rates: dict[str, list[float]] = defaultdict(list)
+    hook_sub_rates: dict[str, list[float]] = defaultdict(list)
+
     for v in videos:
         sc = _score_video(v)
+        views_v = max(float(v.get("views", 0)), 1.0)
+        subs_per_1k = (float(v.get("subscribers_gained", 0)) / views_v) * 1000.0
         if v.get("topic_category"):
             topic_scores[v["topic_category"]].append(sc)
+            topic_sub_rates[v["topic_category"]].append(subs_per_1k)
         if v.get("hook_style"):
             hook_scores[v["hook_style"]].append(sc)
+            hook_sub_rates[v["hook_style"]].append(subs_per_1k)
         if v.get("duration_sec"):
             duration_scores.append((int(v["duration_sec"]), sc))
         if v.get("top_country"):
@@ -152,11 +159,24 @@ def _compute_memory_from_history(
         )
         weak_hooks = []
 
+    best_sub_topics = [
+        k
+        for k, _ in sorted(
+            topic_sub_rates.items(), key=lambda kv: sum(kv[1]) / len(kv[1]), reverse=True
+        )[:3]
+    ] or top_topics
+    best_sub_hooks = [
+        k
+        for k, _ in sorted(
+            hook_sub_rates.items(), key=lambda kv: sum(kv[1]) / len(kv[1]), reverse=True
+        )[:3]
+    ] or top_hooks
+
     if duration_scores:
         duration_scores.sort(key=lambda x: x[1], reverse=True)
         top_durations = [d for d, _ in duration_scores[:3]]
     else:
-        top_durations = prev_memory.get("top_durations_sec", [35, 38, 42])
+        top_durations = prev_memory.get("top_durations_sec", [32, 35, 38])
 
     avoid_patterns = []
     for wt in weak_topics:
@@ -189,6 +209,8 @@ def _compute_memory_from_history(
         "slot_performance": slot_stats,
         "top_topics": top_topics,
         "top_hook_styles": top_hooks,
+        "best_subscriber_topics": best_sub_topics,
+        "best_subscriber_hooks": best_sub_hooks,
         "top_durations_sec": top_durations,
         "avoid_patterns": avoid_patterns,
         "top_viewer_countries": top_countries,
