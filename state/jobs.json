@@ -286,14 +286,15 @@
       "batch_id": "batch-2026-12-29-8cce11",
       "date": "2026-12-29",
       "created_at_utc": "2026-12-28T19:57:32.061169+00:00",
-      "updated_at_utc": "2026-12-29T10:08:55.639941+00:00",
+      "updated_at_utc": "2026-12-29T17:55:04.225547+00:00",
       "status": "AWAITING_PICK",
       "batch_file": "batches/2026-12-29.json",
       "email_subject": "[Daily Pitch 2026-12-29] Pick Your Shorts (6 Options)",
       "email_message_id": "<179848785145.3253.12149679520767896611@daily-shorts-factory.local>",
-      "latest_bot_message_id": "<179853893563.3265.15478424299172635134@daily-shorts-factory.local>",
+      "latest_bot_message_id": "<179856690422.3253.9182230460342799394@daily-shorts-factory.local>",
       "processed_reply_message_ids": [
-        "<CAHPa9yvc1ERrNhMd80dRdN=NsozAwSt2kgOtQKtJd6=OFXuoEg@mail.gmail.com>"
+        "<CAHPa9yvc1ERrNhMd80dRdN=NsozAwSt2kgOtQKtJd6=OFXuoEg@mail.gmail.com>",
+        "<CAHPa9ys3E+uJ00ud9Vw0tGr+wYGguaws=fgfnzBggrUhpd7jxA@mail.gmail.com>"
       ],
       "handled_options": {
         "1": {

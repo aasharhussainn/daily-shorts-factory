@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_updated_utc": "2026-12-29T10:03:19.373496+00:00",
+  "last_updated_utc": "2026-12-29T17:54:57.999374+00:00",
   "videos": [
     {
       "youtube_video_id": "ByP4qJyaBrI",
@@ -27,6 +27,32 @@
       "likes": 4,
       "comments": 0,
       "views_24h": 284
+    },
+    {
+      "youtube_video_id": "DkoLBeZ75HE",
+      "title": "The Time an Army Lost a War to Birds! #Shorts",
+      "topic_category": "weird_history",
+      "hook_style": "hidden_fact",
+      "duration_sec": 35,
+      "publish_slot_pkt": "20:00",
+      "published_at_utc": "2026-12-29T15:00:00Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "views_1h": 0
+    },
+    {
+      "youtube_video_id": "0jG8iUrgcFg",
+      "title": "What Does Space Actually Smell Like? #Shorts",
+      "topic_category": "tech_space",
+      "hook_style": "shocking_question",
+      "duration_sec": 29,
+      "publish_slot_pkt": "20:00",
+      "published_at_utc": "2026-12-29T15:00:00Z",
+      "views": 25,
+      "likes": 0,
+      "comments": 0,
+      "views_1h": 25
     }
   ]
 }
