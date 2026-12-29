@@ -1,0 +1,567 @@
+{
+  "master_wav": "/home/runner/work/daily-shorts-factory/daily-shorts-factory/data/2026-12-29/audio/opt3/master_audio.wav",
+  "total_duration": 35.05,
+  "tts_engine": "edge-tts (en-US-BrianNeural)",
+  "scene_timings": [
+    {
+      "scene_id": 1,
+      "start": 0.4,
+      "end": 6.836,
+      "duration": 6.436,
+      "sfx": "gong_hit"
+    },
+    {
+      "scene_id": 2,
+      "start": 6.836,
+      "end": 12.384,
+      "duration": 5.548,
+      "sfx": "paper_flick"
+    },
+    {
+      "scene_id": 3,
+      "start": 12.384,
+      "end": 17.116,
+      "duration": 4.732,
+      "sfx": "marker_sweep"
+    },
+    {
+      "scene_id": 4,
+      "start": 17.116,
+      "end": 22.904,
+      "duration": 5.788,
+      "sfx": "stamp_impact"
+    },
+    {
+      "scene_id": 5,
+      "start": 22.904,
+      "end": 28.86,
+      "duration": 5.956,
+      "sfx": "counter_rise"
+    },
+    {
+      "scene_id": 6,
+      "start": 28.86,
+      "end": 34.6,
+      "duration": 5.74,
+      "sfx": "chime_bell"
+    }
+  ],
+  "words": [
+    {
+      "word": "In 1932",
+      "start": 0.5,
+      "end": 1.797,
+      "scene_id": 1
+    },
+    {
+      "word": "the",
+      "start": 1.833,
+      "end": 1.95,
+      "scene_id": 1
+    },
+    {
+      "word": "Australian",
+      "start": 1.962,
+      "end": 2.599,
+      "scene_id": 1
+    },
+    {
+      "word": "military",
+      "start": 2.611,
+      "end": 3.2,
+      "scene_id": 1
+    },
+    {
+      "word": "officially",
+      "start": 3.212,
+      "end": 3.672,
+      "scene_id": 1
+    },
+    {
+      "word": "declared",
+      "start": 3.684,
+      "end": 4.179,
+      "scene_id": 1
+    },
+    {
+      "word": "war",
+      "start": 4.191,
+      "end": 4.592,
+      "scene_id": 1
+    },
+    {
+      "word": "on",
+      "start": 4.616,
+      "end": 4.757,
+      "scene_id": 1
+    },
+    {
+      "word": "birds",
+      "start": 4.769,
+      "end": 5.205,
+      "scene_id": 1
+    },
+    {
+      "word": "And",
+      "start": 5.544,
+      "end": 5.709,
+      "scene_id": 1
+    },
+    {
+      "word": "they",
+      "start": 5.721,
+      "end": 5.816,
+      "scene_id": 1
+    },
+    {
+      "word": "lost",
+      "start": 5.827,
+      "end": 6.276,
+      "scene_id": 1
+    },
+    {
+      "word": "Twenty",
+      "start": 6.936,
+      "end": 7.278,
+      "scene_id": 2
+    },
+    {
+      "word": "thousand",
+      "start": 7.29,
+      "end": 7.691,
+      "scene_id": 2
+    },
+    {
+      "word": "giant",
+      "start": 7.703,
+      "end": 8.045,
+      "scene_id": 2
+    },
+    {
+      "word": "emus",
+      "start": 8.068,
+      "end": 8.457,
+      "scene_id": 2
+    },
+    {
+      "word": "invaded",
+      "start": 8.469,
+      "end": 8.905,
+      "scene_id": 2
+    },
+    {
+      "word": "Western",
+      "start": 8.917,
+      "end": 9.401,
+      "scene_id": 2
+    },
+    {
+      "word": "Australian",
+      "start": 9.412,
+      "end": 10.049,
+      "scene_id": 2
+    },
+    {
+      "word": "wheat",
+      "start": 10.061,
+      "end": 10.25,
+      "scene_id": 2
+    },
+    {
+      "word": "fields",
+      "start": 10.261,
+      "end": 10.721,
+      "scene_id": 2
+    },
+    {
+      "word": "eating",
+      "start": 10.769,
+      "end": 10.957,
+      "scene_id": 2
+    },
+    {
+      "word": "everything",
+      "start": 10.981,
+      "end": 11.37,
+      "scene_id": 2
+    },
+    {
+      "word": "in",
+      "start": 11.382,
+      "end": 11.464,
+      "scene_id": 2
+    },
+    {
+      "word": "sight",
+      "start": 11.476,
+      "end": 11.818,
+      "scene_id": 2
+    },
+    {
+      "word": "The",
+      "start": 12.484,
+      "end": 12.649,
+      "scene_id": 3
+    },
+    {
+      "word": "army",
+      "start": 12.661,
+      "end": 12.897,
+      "scene_id": 3
+    },
+    {
+      "word": "sent",
+      "start": 12.909,
+      "end": 13.192,
+      "scene_id": 3
+    },
+    {
+      "word": "two",
+      "start": 13.203,
+      "end": 13.368,
+      "scene_id": 3
+    },
+    {
+      "word": "heavy",
+      "start": 13.38,
+      "end": 13.663,
+      "scene_id": 3
+    },
+    {
+      "word": "Lewis",
+      "start": 13.675,
+      "end": 13.993,
+      "scene_id": 3
+    },
+    {
+      "word": "machine",
+      "start": 14.005,
+      "end": 14.371,
+      "scene_id": 3
+    },
+    {
+      "word": "guns",
+      "start": 14.383,
+      "end": 14.725,
+      "scene_id": 3
+    },
+    {
+      "word": "and",
+      "start": 14.736,
+      "end": 14.854,
+      "scene_id": 3
+    },
+    {
+      "word": "ten",
+      "start": 14.866,
+      "end": 15.102,
+      "scene_id": 3
+    },
+    {
+      "word": "thousand",
+      "start": 15.114,
+      "end": 15.515,
+      "scene_id": 3
+    },
+    {
+      "word": "rounds",
+      "start": 15.526,
+      "end": 15.857,
+      "scene_id": 3
+    },
+    {
+      "word": "of",
+      "start": 15.868,
+      "end": 15.951,
+      "scene_id": 3
+    },
+    {
+      "word": "ammunition",
+      "start": 15.963,
+      "end": 16.552,
+      "scene_id": 3
+    },
+    {
+      "word": "Instead",
+      "start": 17.216,
+      "end": 17.605,
+      "scene_id": 4
+    },
+    {
+      "word": "of",
+      "start": 17.617,
+      "end": 17.711,
+      "scene_id": 4
+    },
+    {
+      "word": "panicking",
+      "start": 17.723,
+      "end": 18.195,
+      "scene_id": 4
+    },
+    {
+      "word": "the",
+      "start": 18.218,
+      "end": 18.325,
+      "scene_id": 4
+    },
+    {
+      "word": "emus",
+      "start": 18.348,
+      "end": 18.702,
+      "scene_id": 4
+    },
+    {
+      "word": "split",
+      "start": 18.714,
+      "end": 18.997,
+      "scene_id": 4
+    },
+    {
+      "word": "into",
+      "start": 19.008,
+      "end": 19.185,
+      "scene_id": 4
+    },
+    {
+      "word": "tiny",
+      "start": 19.197,
+      "end": 19.575,
+      "scene_id": 4
+    },
+    {
+      "word": "guerrilla",
+      "start": 19.586,
+      "end": 19.952,
+      "scene_id": 4
+    },
+    {
+      "word": "squads",
+      "start": 19.964,
+      "end": 20.424,
+      "scene_id": 4
+    },
+    {
+      "word": "and",
+      "start": 20.435,
+      "end": 20.612,
+      "scene_id": 4
+    },
+    {
+      "word": "ran",
+      "start": 20.624,
+      "end": 20.86,
+      "scene_id": 4
+    },
+    {
+      "word": "fifty",
+      "start": 20.872,
+      "end": 21.225,
+      "scene_id": 4
+    },
+    {
+      "word": "kilometers",
+      "start": 21.237,
+      "end": 21.803,
+      "scene_id": 4
+    },
+    {
+      "word": "per",
+      "start": 21.815,
+      "end": 22.027,
+      "scene_id": 4
+    },
+    {
+      "word": "hour",
+      "start": 22.039,
+      "end": 22.346,
+      "scene_id": 4
+    },
+    {
+      "word": "After",
+      "start": 23.004,
+      "end": 23.322,
+      "scene_id": 5
+    },
+    {
+      "word": "firing",
+      "start": 23.334,
+      "end": 23.747,
+      "scene_id": 5
+    },
+    {
+      "word": "thousands",
+      "start": 23.759,
+      "end": 24.23,
+      "scene_id": 5
+    },
+    {
+      "word": "of",
+      "start": 24.242,
+      "end": 24.325,
+      "scene_id": 5
+    },
+    {
+      "word": "rounds",
+      "start": 24.337,
+      "end": 24.749,
+      "scene_id": 5
+    },
+    {
+      "word": "soldiers",
+      "start": 24.796,
+      "end": 25.256,
+      "scene_id": 5
+    },
+    {
+      "word": "killed",
+      "start": 25.268,
+      "end": 25.634,
+      "scene_id": 5
+    },
+    {
+      "word": "only",
+      "start": 25.669,
+      "end": 25.94,
+      "scene_id": 5
+    },
+    {
+      "word": "a",
+      "start": 25.952,
+      "end": 26.032,
+      "scene_id": 5
+    },
+    {
+      "word": "fraction",
+      "start": 26.023,
+      "end": 26.495,
+      "scene_id": 5
+    },
+    {
+      "word": "The",
+      "start": 26.834,
+      "end": 26.987,
+      "scene_id": 5
+    },
+    {
+      "word": "embarrassed",
+      "start": 26.999,
+      "end": 27.494,
+      "scene_id": 5
+    },
+    {
+      "word": "army",
+      "start": 27.506,
+      "end": 27.824,
+      "scene_id": 5
+    },
+    {
+      "word": "retreated",
+      "start": 27.836,
+      "end": 28.296,
+      "scene_id": 5
+    },
+    {
+      "word": "The",
+      "start": 28.96,
+      "end": 29.137,
+      "scene_id": 6
+    },
+    {
+      "word": "emus",
+      "start": 29.196,
+      "end": 29.609,
+      "scene_id": 6
+    },
+    {
+      "word": "won",
+      "start": 29.62,
+      "end": 29.88,
+      "scene_id": 6
+    },
+    {
+      "word": "total",
+      "start": 29.892,
+      "end": 30.175,
+      "scene_id": 6
+    },
+    {
+      "word": "victory",
+      "start": 30.186,
+      "end": 30.599,
+      "scene_id": 6
+    },
+    {
+      "word": "Did",
+      "start": 30.938,
+      "end": 31.115,
+      "scene_id": 6
+    },
+    {
+      "word": "you",
+      "start": 31.127,
+      "end": 31.207,
+      "scene_id": 6
+    },
+    {
+      "word": "ever",
+      "start": 31.21,
+      "end": 31.375,
+      "scene_id": 6
+    },
+    {
+      "word": "learn",
+      "start": 31.386,
+      "end": 31.634,
+      "scene_id": 6
+    },
+    {
+      "word": "about",
+      "start": 31.646,
+      "end": 31.882,
+      "scene_id": 6
+    },
+    {
+      "word": "this",
+      "start": 31.894,
+      "end": 32.07,
+      "scene_id": 6
+    },
+    {
+      "word": "in",
+      "start": 32.082,
+      "end": 32.177,
+      "scene_id": 6
+    },
+    {
+      "word": "school",
+      "start": 32.188,
+      "end": 32.578,
+      "scene_id": 6
+    },
+    {
+      "word": "Comment",
+      "start": 32.919,
+      "end": 33.273,
+      "scene_id": 6
+    },
+    {
+      "word": "below",
+      "start": 33.285,
+      "end": 33.521,
+      "scene_id": 6
+    },
+    {
+      "word": "and",
+      "start": 33.533,
+      "end": 33.651,
+      "scene_id": 6
+    },
+    {
+      "word": "follow",
+      "start": 33.662,
+      "end": 34.04,
+      "scene_id": 6
+    }
+  ]
+}

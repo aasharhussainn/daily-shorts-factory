@@ -74,6 +74,211 @@
       "youtube_url": "https://www.youtube.com/shorts/RzhUompasYs",
       "published_at_utc": "2026-12-28T11:00:08.164105+00:00",
       "effective_live_at_utc": "2026-12-28T11:00:08.164105+00:00"
+    },
+    {
+      "job_id": "job-2026-12-29-opt1-f1a06a",
+      "format": "short",
+      "date": "2026-12-29",
+      "batch_id": "batch-2026-12-29-8cce11",
+      "option_number": 1,
+      "created_at_utc": "2026-12-29T10:05:17.737492+00:00",
+      "updated_at_utc": "2026-12-29T10:05:17.737492+00:00",
+      "status": "PUBLISHED",
+      "drive_file_id": "17RuKDE5vusGWBtJhmeMMtEWyWkV_Ln6f",
+      "drive_web_link": "https://drive.google.com/file/d/17RuKDE5vusGWBtJhmeMMtEWyWkV_Ln6f/view?usp=drivesdk",
+      "cover_drive_file_id": "1GzOPmXl1d4_Mww_JB2yYsf2slBJC6IlM",
+      "cover_drive_web_link": "https://drive.google.com/file/d/1GzOPmXl1d4_Mww_JB2yYsf2slBJC6IlM/view?usp=drivesdk",
+      "title": "Why Your Fingers Actually Wrinkle in Water! #Shorts",
+      "description": "Think your skin just absorbs water like a sponge? Think again! Here is the real evolutionary science behind wrinkly fingers.\n\nDid you know this before? Comment below!\n\n#Shorts #ScienceFacts #HumanBody #DidYouKnow",
+      "tags": [
+        "science facts",
+        "human body",
+        "wrinkly fingers",
+        "biology explained",
+        "everyday science",
+        "shorts",
+        "fun facts"
+      ],
+      "topic_category": "everyday_science",
+      "hook_style": "shocking_question",
+      "target_duration_sec": 32,
+      "recommended_publish_at": "2026-12-29T13:00:00Z",
+      "publish_slot_pkt": "18:00",
+      "email_subject": "[Daily Pitch 2026-12-29] Pick Your Shorts (6 Options)",
+      "email_message_id": "<179848785145.3253.12149679520767896611@daily-shorts-factory.local>",
+      "latest_bot_message_id": "<179848785145.3253.12149679520767896611@daily-shorts-factory.local>",
+      "processed_reply_message_ids": [
+        "<CAHPa9yvc1ERrNhMd80dRdN=NsozAwSt2kgOtQKtJd6=OFXuoEg@mail.gmail.com>"
+      ],
+      "revision_count": 0,
+      "youtube_video_id": "8_ox6m9vf1c",
+      "youtube_url": "https://www.youtube.com/shorts/8_ox6m9vf1c",
+      "published_at_utc": "2026-12-29T10:05:17.737492+00:00",
+      "effective_live_at_utc": "2026-12-29T13:00:00Z"
+    },
+    {
+      "job_id": "job-2026-12-29-opt3-8272ce",
+      "format": "short",
+      "date": "2026-12-29",
+      "batch_id": "batch-2026-12-29-8cce11",
+      "option_number": 3,
+      "created_at_utc": "2026-12-29T10:07:08.889023+00:00",
+      "updated_at_utc": "2026-12-29T10:07:08.889023+00:00",
+      "status": "PUBLISHED",
+      "drive_file_id": "1FVCXVvQmkLBSdgVeYDG7aWcqXCGuNwBo",
+      "drive_web_link": "https://drive.google.com/file/d/1FVCXVvQmkLBSdgVeYDG7aWcqXCGuNwBo/view?usp=drivesdk",
+      "cover_drive_file_id": "1wWIVmZTVQ2vZvDGfjlYr4pYmk91NVRzT",
+      "cover_drive_web_link": "https://drive.google.com/file/d/1wWIVmZTVQ2vZvDGfjlYr4pYmk91NVRzT/view?usp=drivesdk",
+      "title": "The Time an Army Lost a War to Birds! #Shorts",
+      "description": "In 1932, Australia deployed heavy machine guns against 20,000 giant emus. Here is how the birds completely outsmarted the military.\n\nHave you heard of the Great Emu War? Comment below!\n\n#Shorts #HistoryFacts #WeirdHistory #Australia",
+      "tags": [
+        "weird history",
+        "emu war",
+        "history facts",
+        "bizarre history",
+        "australia history",
+        "shorts",
+        "crazy facts"
+      ],
+      "topic_category": "weird_history",
+      "hook_style": "hidden_fact",
+      "target_duration_sec": 35,
+      "recommended_publish_at": "2026-12-29T15:00:00Z",
+      "publish_slot_pkt": "20:00",
+      "email_subject": "[Daily Pitch 2026-12-29] Pick Your Shorts (6 Options)",
+      "email_message_id": "<179848785145.3253.12149679520767896611@daily-shorts-factory.local>",
+      "latest_bot_message_id": "<179848785145.3253.12149679520767896611@daily-shorts-factory.local>",
+      "processed_reply_message_ids": [
+        "<CAHPa9yvc1ERrNhMd80dRdN=NsozAwSt2kgOtQKtJd6=OFXuoEg@mail.gmail.com>"
+      ],
+      "revision_count": 0,
+      "youtube_video_id": "DkoLBeZ75HE",
+      "youtube_url": "https://www.youtube.com/shorts/DkoLBeZ75HE",
+      "published_at_utc": "2026-12-29T10:07:08.889023+00:00",
+      "effective_live_at_utc": "2026-12-29T15:00:00Z"
+    },
+    {
+      "job_id": "job-2026-12-29-opt5-d61d2f",
+      "format": "short",
+      "date": "2026-12-29",
+      "batch_id": "batch-2026-12-29-8cce11",
+      "option_number": 5,
+      "created_at_utc": "2026-12-29T10:08:55.639039+00:00",
+      "updated_at_utc": "2026-12-29T10:08:55.639039+00:00",
+      "status": "PUBLISHED",
+      "drive_file_id": "134-_-Mk8Q98JbUMwYNowzukU08UW556f",
+      "drive_web_link": "https://drive.google.com/file/d/134-_-Mk8Q98JbUMwYNowzukU08UW556f/view?usp=drivesdk",
+      "cover_drive_file_id": "1wh7yOdbSztRvK5I0f1yD3ZZUi-Tg86V2",
+      "cover_drive_web_link": "https://drive.google.com/file/d/1wh7yOdbSztRvK5I0f1yD3ZZUi-Tg86V2/view?usp=drivesdk",
+      "title": "The Craziest Border Town in the World! #Shorts",
+      "description": "In Baarle, the border between Belgium and the Netherlands cuts straight through living rooms and cafes! Here is how it happened. Follow for one real story every day!\n\n#Shorts #Geopolitics #Maps #Geography",
+      "tags": [
+        "baarle border",
+        "weird borders",
+        "belgium netherlands border",
+        "geography shorts",
+        "geopolitics",
+        "shorts",
+        "maps"
+      ],
+      "topic_category": "geopolitics_world",
+      "hook_style": "counterintuitive_stat",
+      "target_duration_sec": 31,
+      "recommended_publish_at": "2026-12-30T07:00:00Z",
+      "publish_slot_pkt": "12:00",
+      "email_subject": "[Daily Pitch 2026-12-29] Pick Your Shorts (6 Options)",
+      "email_message_id": "<179848785145.3253.12149679520767896611@daily-shorts-factory.local>",
+      "latest_bot_message_id": "<179848785145.3253.12149679520767896611@daily-shorts-factory.local>",
+      "processed_reply_message_ids": [
+        "<CAHPa9yvc1ERrNhMd80dRdN=NsozAwSt2kgOtQKtJd6=OFXuoEg@mail.gmail.com>"
+      ],
+      "revision_count": 0,
+      "youtube_video_id": "sfIlUpk7yig",
+      "youtube_url": "https://www.youtube.com/shorts/sfIlUpk7yig",
+      "published_at_utc": "2026-12-29T10:08:55.639039+00:00",
+      "effective_live_at_utc": "2026-12-30T07:00:00Z"
+    },
+    {
+      "job_id": "job-2026-12-29-opt3-966797",
+      "format": "short",
+      "date": "2026-12-29",
+      "batch_id": "batch-2026-12-29-c102a0",
+      "option_number": 3,
+      "created_at_utc": "2026-12-29T10:10:49.095608+00:00",
+      "updated_at_utc": "2026-12-29T10:10:49.095608+00:00",
+      "status": "PUBLISHED",
+      "drive_file_id": "1X_1qAp5aFrYmK3vRangVt2Ku9XTwUos8",
+      "drive_web_link": "https://drive.google.com/file/d/1X_1qAp5aFrYmK3vRangVt2Ku9XTwUos8/view?usp=drivesdk",
+      "cover_drive_file_id": "1JbBG5vTyUE-zVBF1QcSryeXxfTaZj-d2",
+      "cover_drive_web_link": "https://drive.google.com/file/d/1JbBG5vTyUE-zVBF1QcSryeXxfTaZj-d2/view?usp=drivesdk",
+      "title": "The Time an Army Lost a War to Birds! #Shorts",
+      "description": "In 1932, Australia deployed heavy machine guns against 20,000 giant emus. Here is how the birds completely outsmarted the military.\n\nHave you heard of the Great Emu War? Comment below!\n\n#Shorts #HistoryFacts #WeirdHistory #Australia",
+      "tags": [
+        "weird history",
+        "emu war",
+        "history facts",
+        "bizarre history",
+        "australia history",
+        "shorts",
+        "crazy facts"
+      ],
+      "topic_category": "weird_history",
+      "hook_style": "hidden_fact",
+      "target_duration_sec": 35,
+      "recommended_publish_at": "2026-12-29T13:00:00Z",
+      "publish_slot_pkt": "18:00",
+      "email_subject": "[Daily Pitch 2026-12-29] 6 Shorts + 6 Long Videos — Pick Yours",
+      "email_message_id": "<179853090781.3262.12881721925329661883@daily-shorts-factory.local>",
+      "latest_bot_message_id": "<179853090781.3262.12881721925329661883@daily-shorts-factory.local>",
+      "processed_reply_message_ids": [
+        "<CAHPa9yvyUs34Vopw7JhwreM6aM_aV9SUVpZ=tK71+kOy5uOZRA@mail.gmail.com>"
+      ],
+      "revision_count": 0,
+      "youtube_video_id": "Df0Nt543YLA",
+      "youtube_url": "https://www.youtube.com/shorts/Df0Nt543YLA",
+      "published_at_utc": "2026-12-29T10:10:49.095608+00:00",
+      "effective_live_at_utc": "2026-12-29T13:00:00Z"
+    },
+    {
+      "job_id": "job-2026-12-29-opt4-f22854",
+      "format": "short",
+      "date": "2026-12-29",
+      "batch_id": "batch-2026-12-29-c102a0",
+      "option_number": 4,
+      "created_at_utc": "2026-12-29T10:12:27.115657+00:00",
+      "updated_at_utc": "2026-12-29T10:12:27.115657+00:00",
+      "status": "PUBLISHED",
+      "drive_file_id": "11vOBslKhP-ZfP4ZtrqXGi4qntW31BHLH",
+      "drive_web_link": "https://drive.google.com/file/d/11vOBslKhP-ZfP4ZtrqXGi4qntW31BHLH/view?usp=drivesdk",
+      "cover_drive_file_id": "1TgTI2m7SV-M0UIAXB27lGf26mfjBXpi5",
+      "cover_drive_web_link": "https://drive.google.com/file/d/1TgTI2m7SV-M0UIAXB27lGf26mfjBXpi5/view?usp=drivesdk",
+      "title": "What Does Space Actually Smell Like? #Shorts",
+      "description": "Astronauts report a very weird smell every time they return from a spacewalk. It is not what you expect! Have you ever wondered this? Subscribe for one real story every day!\n\n#Shorts #SpaceFacts #Science #NASA",
+      "tags": [
+        "space smell",
+        "nasa astronauts",
+        "space facts",
+        "spacewalk",
+        "science shorts",
+        "shorts",
+        "dhruv rathee style"
+      ],
+      "topic_category": "tech_space",
+      "hook_style": "shocking_question",
+      "target_duration_sec": 29,
+      "recommended_publish_at": "2026-12-29T15:00:00Z",
+      "publish_slot_pkt": "20:00",
+      "email_subject": "[Daily Pitch 2026-12-29] 6 Shorts + 6 Long Videos — Pick Yours",
+      "email_message_id": "<179853090781.3262.12881721925329661883@daily-shorts-factory.local>",
+      "latest_bot_message_id": "<179853090781.3262.12881721925329661883@daily-shorts-factory.local>",
+      "processed_reply_message_ids": [
+        "<CAHPa9yvyUs34Vopw7JhwreM6aM_aV9SUVpZ=tK71+kOy5uOZRA@mail.gmail.com>"
+      ],
+      "revision_count": 0,
+      "youtube_video_id": "0jG8iUrgcFg",
+      "youtube_url": "https://www.youtube.com/shorts/0jG8iUrgcFg",
+      "published_at_utc": "2026-12-29T10:12:27.115657+00:00",
+      "effective_live_at_utc": "2026-12-29T15:00:00Z"
     }
   ],
   "batches": [
@@ -81,27 +286,59 @@
       "batch_id": "batch-2026-12-29-8cce11",
       "date": "2026-12-29",
       "created_at_utc": "2026-12-28T19:57:32.061169+00:00",
-      "updated_at_utc": "2026-12-28T19:57:32.061192+00:00",
+      "updated_at_utc": "2026-12-29T10:08:55.639941+00:00",
       "status": "AWAITING_PICK",
       "batch_file": "batches/2026-12-29.json",
       "email_subject": "[Daily Pitch 2026-12-29] Pick Your Shorts (6 Options)",
       "email_message_id": "<179848785145.3253.12149679520767896611@daily-shorts-factory.local>",
-      "latest_bot_message_id": "<179848785145.3253.12149679520767896611@daily-shorts-factory.local>",
-      "processed_reply_message_ids": [],
-      "handled_options": {}
+      "latest_bot_message_id": "<179853893563.3265.15478424299172635134@daily-shorts-factory.local>",
+      "processed_reply_message_ids": [
+        "<CAHPa9yvc1ERrNhMd80dRdN=NsozAwSt2kgOtQKtJd6=OFXuoEg@mail.gmail.com>"
+      ],
+      "handled_options": {
+        "1": {
+          "action": "PICK",
+          "youtube_url": "https://www.youtube.com/shorts/8_ox6m9vf1c",
+          "job_id": "job-2026-12-29-opt1-f1a06a"
+        },
+        "3": {
+          "action": "PICK",
+          "youtube_url": "https://www.youtube.com/shorts/DkoLBeZ75HE",
+          "job_id": "job-2026-12-29-opt3-8272ce"
+        },
+        "5": {
+          "action": "PICK",
+          "youtube_url": "https://www.youtube.com/shorts/sfIlUpk7yig",
+          "job_id": "job-2026-12-29-opt5-d61d2f"
+        }
+      },
+      "handled_longform_options": {}
     },
     {
       "batch_id": "batch-2026-12-29-c102a0",
       "date": "2026-12-29",
       "created_at_utc": "2026-12-29T07:55:09.045404+00:00",
-      "updated_at_utc": "2026-12-29T07:55:09.045427+00:00",
+      "updated_at_utc": "2026-12-29T10:12:27.116603+00:00",
       "status": "AWAITING_PICK",
       "batch_file": "batches/2026-12-29.json",
       "email_subject": "[Daily Pitch 2026-12-29] 6 Shorts + 6 Long Videos — Pick Yours",
       "email_message_id": "<179853090781.3262.12881721925329661883@daily-shorts-factory.local>",
-      "latest_bot_message_id": "<179853090781.3262.12881721925329661883@daily-shorts-factory.local>",
-      "processed_reply_message_ids": [],
-      "handled_options": {},
+      "latest_bot_message_id": "<179853914711.3265.1743752854316162851@daily-shorts-factory.local>",
+      "processed_reply_message_ids": [
+        "<CAHPa9yvyUs34Vopw7JhwreM6aM_aV9SUVpZ=tK71+kOy5uOZRA@mail.gmail.com>"
+      ],
+      "handled_options": {
+        "3": {
+          "action": "PICK",
+          "youtube_url": "https://www.youtube.com/shorts/Df0Nt543YLA",
+          "job_id": "job-2026-12-29-opt3-966797"
+        },
+        "4": {
+          "action": "PICK",
+          "youtube_url": "https://www.youtube.com/shorts/0jG8iUrgcFg",
+          "job_id": "job-2026-12-29-opt4-f22854"
+        }
+      },
       "handled_longform_options": {}
     }
   ]

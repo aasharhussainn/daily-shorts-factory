@@ -1,0 +1,37 @@
+{
+  "checked_at_utc": "2026-12-29T10:10:38.946333+00:00",
+  "video_file": "daily_short_2026-12-29_opt3.mp4",
+  "file_size_mb": 11.02,
+  "passed": true,
+  "errors": [],
+  "checks": {
+    "resolution": {
+      "value": "1080x1920",
+      "passed": true
+    },
+    "video_codec": {
+      "value": "h264",
+      "passed": true
+    },
+    "audio_codec": {
+      "value": "aac",
+      "passed": true
+    },
+    "duration_sec": {
+      "value": 35.03,
+      "passed": true
+    },
+    "audio_video_sync_delta_sec": {
+      "value": 0.017,
+      "passed": true
+    },
+    "no_black_frames": {
+      "min_luminance": 32.95,
+      "passed": true
+    },
+    "no_frozen_video": {
+      "avg_frame_diff": 39.25,
+      "passed": true
+    }
+  }
+}

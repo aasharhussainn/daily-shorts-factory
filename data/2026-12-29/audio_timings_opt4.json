@@ -1,0 +1,555 @@
+{
+  "master_wav": "/home/runner/work/daily-shorts-factory/daily-shorts-factory/data/2026-12-29/audio/opt4/master_audio.wav",
+  "total_duration": 29.722,
+  "tts_engine": "edge-tts (en-US-BrianNeural)",
+  "scene_timings": [
+    {
+      "scene_id": 1,
+      "start": 0.4,
+      "end": 2.924,
+      "duration": 2.524,
+      "sfx": "deep_whoosh"
+    },
+    {
+      "scene_id": 2,
+      "start": 2.924,
+      "end": 7.512,
+      "duration": 4.588,
+      "sfx": "subtle_glitch"
+    },
+    {
+      "scene_id": 3,
+      "start": 7.512,
+      "end": 13.372,
+      "duration": 5.86,
+      "sfx": "paper_slide"
+    },
+    {
+      "scene_id": 4,
+      "start": 13.372,
+      "end": 19.232,
+      "duration": 5.86,
+      "sfx": "camera_shutter"
+    },
+    {
+      "scene_id": 5,
+      "start": 19.232,
+      "end": 23.892,
+      "duration": 4.66,
+      "sfx": "counter_tick"
+    },
+    {
+      "scene_id": 6,
+      "start": 23.892,
+      "end": 29.272,
+      "duration": 5.38,
+      "sfx": "bell_ring"
+    }
+  ],
+  "words": [
+    {
+      "word": "What",
+      "start": 0.5,
+      "end": 0.677,
+      "scene_id": 1
+    },
+    {
+      "word": "does",
+      "start": 0.689,
+      "end": 0.83,
+      "scene_id": 1
+    },
+    {
+      "word": "outer",
+      "start": 0.842,
+      "end": 1.066,
+      "scene_id": 1
+    },
+    {
+      "word": "space",
+      "start": 1.078,
+      "end": 1.42,
+      "scene_id": 1
+    },
+    {
+      "word": "actually",
+      "start": 1.443,
+      "end": 1.833,
+      "scene_id": 1
+    },
+    {
+      "word": "smell",
+      "start": 1.844,
+      "end": 2.104,
+      "scene_id": 1
+    },
+    {
+      "word": "like",
+      "start": 2.116,
+      "end": 2.363,
+      "scene_id": 1
+    },
+    {
+      "word": "Space",
+      "start": 3.024,
+      "end": 3.496,
+      "scene_id": 2
+    },
+    {
+      "word": "is",
+      "start": 3.508,
+      "end": 3.614,
+      "scene_id": 2
+    },
+    {
+      "word": "a",
+      "start": 3.625,
+      "end": 3.705,
+      "scene_id": 2
+    },
+    {
+      "word": "vacuum",
+      "start": 3.673,
+      "end": 4.109,
+      "scene_id": 2
+    },
+    {
+      "word": "with",
+      "start": 4.121,
+      "end": 4.286,
+      "scene_id": 2
+    },
+    {
+      "word": "no",
+      "start": 4.298,
+      "end": 4.463,
+      "scene_id": 2
+    },
+    {
+      "word": "air",
+      "start": 4.474,
+      "end": 4.734,
+      "scene_id": 2
+    },
+    {
+      "word": "So",
+      "start": 5.073,
+      "end": 5.321,
+      "scene_id": 2
+    },
+    {
+      "word": "you",
+      "start": 5.333,
+      "end": 5.45,
+      "scene_id": 2
+    },
+    {
+      "word": "would",
+      "start": 5.462,
+      "end": 5.557,
+      "scene_id": 2
+    },
+    {
+      "word": "expect",
+      "start": 5.568,
+      "end": 5.946,
+      "scene_id": 2
+    },
+    {
+      "word": "zero",
+      "start": 5.958,
+      "end": 6.276,
+      "scene_id": 2
+    },
+    {
+      "word": "smell",
+      "start": 6.288,
+      "end": 6.594,
+      "scene_id": 2
+    },
+    {
+      "word": "at",
+      "start": 6.606,
+      "end": 6.686,
+      "scene_id": 2
+    },
+    {
+      "word": "all",
+      "start": 6.689,
+      "end": 6.948,
+      "scene_id": 2
+    },
+    {
+      "word": "Wait",
+      "start": 7.612,
+      "end": 7.954,
+      "scene_id": 3
+    },
+    {
+      "word": "it",
+      "start": 7.989,
+      "end": 8.069,
+      "scene_id": 3
+    },
+    {
+      "word": "gets",
+      "start": 8.072,
+      "end": 8.261,
+      "scene_id": 3
+    },
+    {
+      "word": "weirder",
+      "start": 8.272,
+      "end": 8.626,
+      "scene_id": 3
+    },
+    {
+      "word": "Every",
+      "start": 8.965,
+      "end": 9.26,
+      "scene_id": 3
+    },
+    {
+      "word": "time",
+      "start": 9.272,
+      "end": 9.508,
+      "scene_id": 3
+    },
+    {
+      "word": "astronauts",
+      "start": 9.52,
+      "end": 10.038,
+      "scene_id": 3
+    },
+    {
+      "word": "step",
+      "start": 10.05,
+      "end": 10.298,
+      "scene_id": 3
+    },
+    {
+      "word": "back",
+      "start": 10.31,
+      "end": 10.545,
+      "scene_id": 3
+    },
+    {
+      "word": "inside",
+      "start": 10.557,
+      "end": 10.946,
+      "scene_id": 3
+    },
+    {
+      "word": "the",
+      "start": 10.958,
+      "end": 11.038,
+      "scene_id": 3
+    },
+    {
+      "word": "airlock",
+      "start": 11.041,
+      "end": 11.548,
+      "scene_id": 3
+    },
+    {
+      "word": "their",
+      "start": 11.595,
+      "end": 11.76,
+      "scene_id": 3
+    },
+    {
+      "word": "suits",
+      "start": 11.772,
+      "end": 12.067,
+      "scene_id": 3
+    },
+    {
+      "word": "smell",
+      "start": 12.079,
+      "end": 12.291,
+      "scene_id": 3
+    },
+    {
+      "word": "strange",
+      "start": 12.303,
+      "end": 12.798,
+      "scene_id": 3
+    },
+    {
+      "word": "They",
+      "start": 13.472,
+      "end": 13.625,
+      "scene_id": 4
+    },
+    {
+      "word": "describe",
+      "start": 13.637,
+      "end": 14.026,
+      "scene_id": 4
+    },
+    {
+      "word": "it",
+      "start": 14.038,
+      "end": 14.118,
+      "scene_id": 4
+    },
+    {
+      "word": "like",
+      "start": 14.121,
+      "end": 14.286,
+      "scene_id": 4
+    },
+    {
+      "word": "burnt",
+      "start": 14.297,
+      "end": 14.545,
+      "scene_id": 4
+    },
+    {
+      "word": "steak",
+      "start": 14.557,
+      "end": 14.946,
+      "scene_id": 4
+    },
+    {
+      "word": "and",
+      "start": 14.993,
+      "end": 15.099,
+      "scene_id": 4
+    },
+    {
+      "word": "hot",
+      "start": 15.111,
+      "end": 15.382,
+      "scene_id": 4
+    },
+    {
+      "word": "metal",
+      "start": 15.394,
+      "end": 15.689,
+      "scene_id": 4
+    },
+    {
+      "word": "High-energy",
+      "start": 16.028,
+      "end": 16.594,
+      "scene_id": 4
+    },
+    {
+      "word": "particles",
+      "start": 16.606,
+      "end": 17.148,
+      "scene_id": 4
+    },
+    {
+      "word": "in",
+      "start": 17.16,
+      "end": 17.325,
+      "scene_id": 4
+    },
+    {
+      "word": "space",
+      "start": 17.337,
+      "end": 17.703,
+      "scene_id": 4
+    },
+    {
+      "word": "cling",
+      "start": 17.714,
+      "end": 17.962,
+      "scene_id": 4
+    },
+    {
+      "word": "to",
+      "start": 17.974,
+      "end": 18.104,
+      "scene_id": 4
+    },
+    {
+      "word": "the",
+      "start": 18.115,
+      "end": 18.198,
+      "scene_id": 4
+    },
+    {
+      "word": "fabric",
+      "start": 18.21,
+      "end": 18.658,
+      "scene_id": 4
+    },
+    {
+      "word": "When",
+      "start": 19.332,
+      "end": 19.568,
+      "scene_id": 5
+    },
+    {
+      "word": "repressurized",
+      "start": 19.58,
+      "end": 20.393,
+      "scene_id": 5
+    },
+    {
+      "word": "they",
+      "start": 20.417,
+      "end": 20.558,
+      "scene_id": 5
+    },
+    {
+      "word": "react",
+      "start": 20.57,
+      "end": 20.948,
+      "scene_id": 5
+    },
+    {
+      "word": "with",
+      "start": 20.959,
+      "end": 21.077,
+      "scene_id": 5
+    },
+    {
+      "word": "oxygen",
+      "start": 21.089,
+      "end": 21.679,
+      "scene_id": 5
+    },
+    {
+      "word": "creating",
+      "start": 21.702,
+      "end": 22.115,
+      "scene_id": 5
+    },
+    {
+      "word": "this",
+      "start": 22.127,
+      "end": 22.268,
+      "scene_id": 5
+    },
+    {
+      "word": "weird",
+      "start": 22.28,
+      "end": 22.575,
+      "scene_id": 5
+    },
+    {
+      "word": "barbecue",
+      "start": 22.587,
+      "end": 23.011,
+      "scene_id": 5
+    },
+    {
+      "word": "scent",
+      "start": 23.023,
+      "end": 23.33,
+      "scene_id": 5
+    },
+    {
+      "word": "Would",
+      "start": 23.992,
+      "end": 24.157,
+      "scene_id": 6
+    },
+    {
+      "word": "you",
+      "start": 24.169,
+      "end": 24.249,
+      "scene_id": 6
+    },
+    {
+      "word": "want",
+      "start": 24.251,
+      "end": 24.393,
+      "scene_id": 6
+    },
+    {
+      "word": "to",
+      "start": 24.405,
+      "end": 24.485,
+      "scene_id": 6
+    },
+    {
+      "word": "smell",
+      "start": 24.476,
+      "end": 24.77,
+      "scene_id": 6
+    },
+    {
+      "word": "real",
+      "start": 24.782,
+      "end": 24.947,
+      "scene_id": 6
+    },
+    {
+      "word": "space",
+      "start": 24.959,
+      "end": 25.277,
+      "scene_id": 6
+    },
+    {
+      "word": "dust",
+      "start": 25.289,
+      "end": 25.608,
+      "scene_id": 6
+    },
+    {
+      "word": "Comment",
+      "start": 25.947,
+      "end": 26.312,
+      "scene_id": 6
+    },
+    {
+      "word": "below",
+      "start": 26.324,
+      "end": 26.595,
+      "scene_id": 6
+    },
+    {
+      "word": "and",
+      "start": 26.607,
+      "end": 26.725,
+      "scene_id": 6
+    },
+    {
+      "word": "follow",
+      "start": 26.737,
+      "end": 27.138,
+      "scene_id": 6
+    },
+    {
+      "word": "for",
+      "start": 27.15,
+      "end": 27.35,
+      "scene_id": 6
+    },
+    {
+      "word": "one",
+      "start": 27.362,
+      "end": 27.574,
+      "scene_id": 6
+    },
+    {
+      "word": "real",
+      "start": 27.586,
+      "end": 27.775,
+      "scene_id": 6
+    },
+    {
+      "word": "story",
+      "start": 27.786,
+      "end": 28.176,
+      "scene_id": 6
+    },
+    {
+      "word": "every",
+      "start": 28.187,
+      "end": 28.423,
+      "scene_id": 6
+    },
+    {
+      "word": "day",
+      "start": 28.435,
+      "end": 28.694,
+      "scene_id": 6
+    }
+  ]
+}

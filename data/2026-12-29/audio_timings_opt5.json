@@ -1,0 +1,585 @@
+{
+  "master_wav": "/home/runner/work/daily-shorts-factory/daily-shorts-factory/data/2026-12-29/audio/opt5/master_audio.wav",
+  "total_duration": 31.258,
+  "tts_engine": "edge-tts (en-US-BrianNeural)",
+  "scene_timings": [
+    {
+      "scene_id": 1,
+      "start": 0.4,
+      "end": 3.62,
+      "duration": 3.22,
+      "sfx": "whoosh"
+    },
+    {
+      "scene_id": 2,
+      "start": 3.62,
+      "end": 9.264,
+      "duration": 5.644,
+      "sfx": "map_zoom"
+    },
+    {
+      "scene_id": 3,
+      "start": 9.264,
+      "end": 15.076,
+      "duration": 5.812,
+      "sfx": "counter_tick"
+    },
+    {
+      "scene_id": 4,
+      "start": 15.076,
+      "end": 21.08,
+      "duration": 6.004,
+      "sfx": "paper_slide"
+    },
+    {
+      "scene_id": 5,
+      "start": 21.08,
+      "end": 25.452,
+      "duration": 4.372,
+      "sfx": "stamp_impact"
+    },
+    {
+      "scene_id": 6,
+      "start": 25.452,
+      "end": 30.808,
+      "duration": 5.356,
+      "sfx": "bell_ring"
+    }
+  ],
+  "words": [
+    {
+      "word": "In",
+      "start": 0.5,
+      "end": 0.689,
+      "scene_id": 1
+    },
+    {
+      "word": "this",
+      "start": 0.7,
+      "end": 0.842,
+      "scene_id": 1
+    },
+    {
+      "word": "town",
+      "start": 0.854,
+      "end": 1.196,
+      "scene_id": 1
+    },
+    {
+      "word": "crossing",
+      "start": 1.243,
+      "end": 1.644,
+      "scene_id": 1
+    },
+    {
+      "word": "the",
+      "start": 1.656,
+      "end": 1.738,
+      "scene_id": 1
+    },
+    {
+      "word": "street",
+      "start": 1.75,
+      "end": 2.045,
+      "scene_id": 1
+    },
+    {
+      "word": "changes",
+      "start": 2.057,
+      "end": 2.469,
+      "scene_id": 1
+    },
+    {
+      "word": "your",
+      "start": 2.481,
+      "end": 2.599,
+      "scene_id": 1
+    },
+    {
+      "word": "country",
+      "start": 2.611,
+      "end": 3.059,
+      "scene_id": 1
+    },
+    {
+      "word": "Welcome",
+      "start": 3.72,
+      "end": 4.074,
+      "scene_id": 2
+    },
+    {
+      "word": "to",
+      "start": 4.086,
+      "end": 4.166,
+      "scene_id": 2
+    },
+    {
+      "word": "Baarle",
+      "start": 4.168,
+      "end": 4.557,
+      "scene_id": 2
+    },
+    {
+      "word": "Here",
+      "start": 4.896,
+      "end": 5.309,
+      "scene_id": 2
+    },
+    {
+      "word": "the",
+      "start": 5.392,
+      "end": 5.486,
+      "scene_id": 2
+    },
+    {
+      "word": "border",
+      "start": 5.498,
+      "end": 5.804,
+      "scene_id": 2
+    },
+    {
+      "word": "between",
+      "start": 5.816,
+      "end": 6.146,
+      "scene_id": 2
+    },
+    {
+      "word": "Belgium",
+      "start": 6.158,
+      "end": 6.559,
+      "scene_id": 2
+    },
+    {
+      "word": "and",
+      "start": 6.583,
+      "end": 6.665,
+      "scene_id": 2
+    },
+    {
+      "word": "the",
+      "start": 6.677,
+      "end": 6.757,
+      "scene_id": 2
+    },
+    {
+      "word": "Netherlands",
+      "start": 6.76,
+      "end": 7.279,
+      "scene_id": 2
+    },
+    {
+      "word": "runs",
+      "start": 7.302,
+      "end": 7.585,
+      "scene_id": 2
+    },
+    {
+      "word": "right",
+      "start": 7.597,
+      "end": 7.809,
+      "scene_id": 2
+    },
+    {
+      "word": "through",
+      "start": 7.821,
+      "end": 8.01,
+      "scene_id": 2
+    },
+    {
+      "word": "the",
+      "start": 8.021,
+      "end": 8.128,
+      "scene_id": 2
+    },
+    {
+      "word": "sidewalk",
+      "start": 8.139,
+      "end": 8.694,
+      "scene_id": 2
+    },
+    {
+      "word": "Here",
+      "start": 9.364,
+      "end": 9.588,
+      "scene_id": 3
+    },
+    {
+      "word": "is",
+      "start": 9.6,
+      "end": 9.718,
+      "scene_id": 3
+    },
+    {
+      "word": "the",
+      "start": 9.73,
+      "end": 9.812,
+      "scene_id": 3
+    },
+    {
+      "word": "crazy",
+      "start": 9.824,
+      "end": 10.213,
+      "scene_id": 3
+    },
+    {
+      "word": "part",
+      "start": 10.225,
+      "end": 10.52,
+      "scene_id": 3
+    },
+    {
+      "word": "There",
+      "start": 10.859,
+      "end": 11.059,
+      "scene_id": 3
+    },
+    {
+      "word": "are",
+      "start": 11.071,
+      "end": 11.151,
+      "scene_id": 3
+    },
+    {
+      "word": "twenty-two",
+      "start": 11.154,
+      "end": 11.661,
+      "scene_id": 3
+    },
+    {
+      "word": "separate",
+      "start": 11.673,
+      "end": 12.05,
+      "scene_id": 3
+    },
+    {
+      "word": "pieces",
+      "start": 12.062,
+      "end": 12.533,
+      "scene_id": 3
+    },
+    {
+      "word": "of",
+      "start": 12.545,
+      "end": 12.675,
+      "scene_id": 3
+    },
+    {
+      "word": "Belgium",
+      "start": 12.687,
+      "end": 13.029,
+      "scene_id": 3
+    },
+    {
+      "word": "trapped",
+      "start": 13.04,
+      "end": 13.394,
+      "scene_id": 3
+    },
+    {
+      "word": "inside",
+      "start": 13.406,
+      "end": 13.925,
+      "scene_id": 3
+    },
+    {
+      "word": "Dutch",
+      "start": 13.937,
+      "end": 14.161,
+      "scene_id": 3
+    },
+    {
+      "word": "land",
+      "start": 14.173,
+      "end": 14.515,
+      "scene_id": 3
+    },
+    {
+      "word": "White",
+      "start": 15.176,
+      "end": 15.447,
+      "scene_id": 4
+    },
+    {
+      "word": "crosses",
+      "start": 15.459,
+      "end": 15.872,
+      "scene_id": 4
+    },
+    {
+      "word": "mark",
+      "start": 15.884,
+      "end": 16.119,
+      "scene_id": 4
+    },
+    {
+      "word": "the",
+      "start": 16.131,
+      "end": 16.211,
+      "scene_id": 4
+    },
+    {
+      "word": "street",
+      "start": 16.214,
+      "end": 16.544,
+      "scene_id": 4
+    },
+    {
+      "word": "The",
+      "start": 16.883,
+      "end": 17.036,
+      "scene_id": 4
+    },
+    {
+      "word": "border",
+      "start": 17.048,
+      "end": 17.343,
+      "scene_id": 4
+    },
+    {
+      "word": "cuts",
+      "start": 17.355,
+      "end": 17.614,
+      "scene_id": 4
+    },
+    {
+      "word": "right",
+      "start": 17.638,
+      "end": 17.838,
+      "scene_id": 4
+    },
+    {
+      "word": "through",
+      "start": 17.85,
+      "end": 18.003,
+      "scene_id": 4
+    },
+    {
+      "word": "cafes",
+      "start": 18.015,
+      "end": 18.64,
+      "scene_id": 4
+    },
+    {
+      "word": "supermarkets",
+      "start": 18.746,
+      "end": 19.513,
+      "scene_id": 4
+    },
+    {
+      "word": "and",
+      "start": 19.584,
+      "end": 19.713,
+      "scene_id": 4
+    },
+    {
+      "word": "even",
+      "start": 19.725,
+      "end": 19.914,
+      "scene_id": 4
+    },
+    {
+      "word": "living",
+      "start": 19.926,
+      "end": 20.15,
+      "scene_id": 4
+    },
+    {
+      "word": "rooms",
+      "start": 20.161,
+      "end": 20.515,
+      "scene_id": 4
+    },
+    {
+      "word": "If",
+      "start": 21.18,
+      "end": 21.369,
+      "scene_id": 5
+    },
+    {
+      "word": "the",
+      "start": 21.381,
+      "end": 21.461,
+      "scene_id": 5
+    },
+    {
+      "word": "border",
+      "start": 21.463,
+      "end": 21.77,
+      "scene_id": 5
+    },
+    {
+      "word": "splits",
+      "start": 21.781,
+      "end": 22.088,
+      "scene_id": 5
+    },
+    {
+      "word": "your",
+      "start": 22.1,
+      "end": 22.182,
+      "scene_id": 5
+    },
+    {
+      "word": "front",
+      "start": 22.194,
+      "end": 22.454,
+      "scene_id": 5
+    },
+    {
+      "word": "door",
+      "start": 22.465,
+      "end": 22.784,
+      "scene_id": 5
+    },
+    {
+      "word": "you",
+      "start": 22.819,
+      "end": 22.961,
+      "scene_id": 5
+    },
+    {
+      "word": "pay",
+      "start": 22.973,
+      "end": 23.149,
+      "scene_id": 5
+    },
+    {
+      "word": "taxes",
+      "start": 23.161,
+      "end": 23.668,
+      "scene_id": 5
+    },
+    {
+      "word": "to",
+      "start": 23.68,
+      "end": 23.774,
+      "scene_id": 5
+    },
+    {
+      "word": "two",
+      "start": 23.786,
+      "end": 24.034,
+      "scene_id": 5
+    },
+    {
+      "word": "different",
+      "start": 24.046,
+      "end": 24.329,
+      "scene_id": 5
+    },
+    {
+      "word": "governments",
+      "start": 24.34,
+      "end": 24.883,
+      "scene_id": 5
+    },
+    {
+      "word": "Could",
+      "start": 25.552,
+      "end": 25.729,
+      "scene_id": 6
+    },
+    {
+      "word": "you",
+      "start": 25.741,
+      "end": 25.821,
+      "scene_id": 6
+    },
+    {
+      "word": "live",
+      "start": 25.823,
+      "end": 26.0,
+      "scene_id": 6
+    },
+    {
+      "word": "on",
+      "start": 26.012,
+      "end": 26.13,
+      "scene_id": 6
+    },
+    {
+      "word": "two",
+      "start": 26.142,
+      "end": 26.33,
+      "scene_id": 6
+    },
+    {
+      "word": "borders",
+      "start": 26.342,
+      "end": 26.684,
+      "scene_id": 6
+    },
+    {
+      "word": "at",
+      "start": 26.696,
+      "end": 26.778,
+      "scene_id": 6
+    },
+    {
+      "word": "once",
+      "start": 26.79,
+      "end": 27.156,
+      "scene_id": 6
+    },
+    {
+      "word": "Comment",
+      "start": 27.495,
+      "end": 27.861,
+      "scene_id": 6
+    },
+    {
+      "word": "below",
+      "start": 27.872,
+      "end": 28.144,
+      "scene_id": 6
+    },
+    {
+      "word": "and",
+      "start": 28.155,
+      "end": 28.273,
+      "scene_id": 6
+    },
+    {
+      "word": "follow",
+      "start": 28.285,
+      "end": 28.686,
+      "scene_id": 6
+    },
+    {
+      "word": "for",
+      "start": 28.698,
+      "end": 28.898,
+      "scene_id": 6
+    },
+    {
+      "word": "one",
+      "start": 28.91,
+      "end": 29.122,
+      "scene_id": 6
+    },
+    {
+      "word": "real",
+      "start": 29.134,
+      "end": 29.323,
+      "scene_id": 6
+    },
+    {
+      "word": "story",
+      "start": 29.335,
+      "end": 29.724,
+      "scene_id": 6
+    },
+    {
+      "word": "every",
+      "start": 29.736,
+      "end": 29.971,
+      "scene_id": 6
+    },
+    {
+      "word": "day",
+      "start": 29.983,
+      "end": 30.243,
+      "scene_id": 6
+    }
+  ]
+}

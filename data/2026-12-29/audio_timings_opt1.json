@@ -1,0 +1,561 @@
+{
+  "master_wav": "/home/runner/work/daily-shorts-factory/daily-shorts-factory/data/2026-12-29/audio/opt1/master_audio.wav",
+  "total_duration": 32.338,
+  "tts_engine": "edge-tts (en-US-BrianNeural)",
+  "scene_timings": [
+    {
+      "scene_id": 1,
+      "start": 0.4,
+      "end": 5.228,
+      "duration": 4.828,
+      "sfx": "subtle_pop"
+    },
+    {
+      "scene_id": 2,
+      "start": 5.228,
+      "end": 9.192,
+      "duration": 3.964,
+      "sfx": "tape_rewind"
+    },
+    {
+      "scene_id": 3,
+      "start": 9.192,
+      "end": 14.692,
+      "duration": 5.5,
+      "sfx": "marker_sweep"
+    },
+    {
+      "scene_id": 4,
+      "start": 14.692,
+      "end": 19.832,
+      "duration": 5.14,
+      "sfx": "click_snap"
+    },
+    {
+      "scene_id": 5,
+      "start": 19.832,
+      "end": 25.332,
+      "duration": 5.5,
+      "sfx": "counter_rise"
+    },
+    {
+      "scene_id": 6,
+      "start": 25.332,
+      "end": 31.888,
+      "duration": 6.556,
+      "sfx": "chime_bell"
+    }
+  ],
+  "words": [
+    {
+      "word": "Why",
+      "start": 0.5,
+      "end": 0.689,
+      "scene_id": 1
+    },
+    {
+      "word": "do",
+      "start": 0.7,
+      "end": 0.78,
+      "scene_id": 1
+    },
+    {
+      "word": "your",
+      "start": 0.771,
+      "end": 0.854,
+      "scene_id": 1
+    },
+    {
+      "word": "fingers",
+      "start": 0.866,
+      "end": 1.184,
+      "scene_id": 1
+    },
+    {
+      "word": "turn",
+      "start": 1.196,
+      "end": 1.467,
+      "scene_id": 1
+    },
+    {
+      "word": "wrinkly",
+      "start": 1.479,
+      "end": 1.844,
+      "scene_id": 1
+    },
+    {
+      "word": "in",
+      "start": 1.856,
+      "end": 1.939,
+      "scene_id": 1
+    },
+    {
+      "word": "the",
+      "start": 1.95,
+      "end": 2.03,
+      "scene_id": 1
+    },
+    {
+      "word": "bath",
+      "start": 2.033,
+      "end": 2.399,
+      "scene_id": 1
+    },
+    {
+      "word": "Most",
+      "start": 2.738,
+      "end": 3.044,
+      "scene_id": 1
+    },
+    {
+      "word": "people",
+      "start": 3.056,
+      "end": 3.28,
+      "scene_id": 1
+    },
+    {
+      "word": "think",
+      "start": 3.292,
+      "end": 3.469,
+      "scene_id": 1
+    },
+    {
+      "word": "your",
+      "start": 3.481,
+      "end": 3.575,
+      "scene_id": 1
+    },
+    {
+      "word": "skin",
+      "start": 3.587,
+      "end": 3.823,
+      "scene_id": 1
+    },
+    {
+      "word": "absorbs",
+      "start": 3.834,
+      "end": 4.235,
+      "scene_id": 1
+    },
+    {
+      "word": "water",
+      "start": 4.247,
+      "end": 4.648,
+      "scene_id": 1
+    },
+    {
+      "word": "Here",
+      "start": 5.328,
+      "end": 5.517,
+      "scene_id": 2
+    },
+    {
+      "word": "is",
+      "start": 5.528,
+      "end": 5.623,
+      "scene_id": 2
+    },
+    {
+      "word": "the",
+      "start": 5.635,
+      "end": 5.717,
+      "scene_id": 2
+    },
+    {
+      "word": "catch",
+      "start": 5.729,
+      "end": 6.118,
+      "scene_id": 2
+    },
+    {
+      "word": "That",
+      "start": 6.457,
+      "end": 6.67,
+      "scene_id": 2
+    },
+    {
+      "word": "old",
+      "start": 6.681,
+      "end": 6.846,
+      "scene_id": 2
+    },
+    {
+      "word": "sponge",
+      "start": 6.858,
+      "end": 7.247,
+      "scene_id": 2
+    },
+    {
+      "word": "theory",
+      "start": 7.259,
+      "end": 7.601,
+      "scene_id": 2
+    },
+    {
+      "word": "is",
+      "start": 7.613,
+      "end": 7.719,
+      "scene_id": 2
+    },
+    {
+      "word": "completely",
+      "start": 7.731,
+      "end": 8.167,
+      "scene_id": 2
+    },
+    {
+      "word": "false",
+      "start": 8.179,
+      "end": 8.627,
+      "scene_id": 2
+    },
+    {
+      "word": "In",
+      "start": 9.292,
+      "end": 9.457,
+      "scene_id": 3
+    },
+    {
+      "word": "the",
+      "start": 9.469,
+      "end": 9.549,
+      "scene_id": 3
+    },
+    {
+      "word": "1930s",
+      "start": 9.528,
+      "end": 10.495,
+      "scene_id": 3
+    },
+    {
+      "word": "doctors",
+      "start": 10.613,
+      "end": 11.073,
+      "scene_id": 3
+    },
+    {
+      "word": "noticed",
+      "start": 11.084,
+      "end": 11.45,
+      "scene_id": 3
+    },
+    {
+      "word": "patients",
+      "start": 11.462,
+      "end": 11.945,
+      "scene_id": 3
+    },
+    {
+      "word": "with",
+      "start": 11.957,
+      "end": 12.075,
+      "scene_id": 3
+    },
+    {
+      "word": "severed",
+      "start": 12.087,
+      "end": 12.417,
+      "scene_id": 3
+    },
+    {
+      "word": "hand",
+      "start": 12.429,
+      "end": 12.712,
+      "scene_id": 3
+    },
+    {
+      "word": "nerves",
+      "start": 12.724,
+      "end": 13.042,
+      "scene_id": 3
+    },
+    {
+      "word": "never",
+      "start": 13.054,
+      "end": 13.396,
+      "scene_id": 3
+    },
+    {
+      "word": "get",
+      "start": 13.408,
+      "end": 13.62,
+      "scene_id": 3
+    },
+    {
+      "word": "wrinkles",
+      "start": 13.632,
+      "end": 14.115,
+      "scene_id": 3
+    },
+    {
+      "word": "Your",
+      "start": 14.792,
+      "end": 14.981,
+      "scene_id": 4
+    },
+    {
+      "word": "brain",
+      "start": 14.992,
+      "end": 15.264,
+      "scene_id": 4
+    },
+    {
+      "word": "constricts",
+      "start": 15.276,
+      "end": 15.771,
+      "scene_id": 4
+    },
+    {
+      "word": "blood",
+      "start": 15.783,
+      "end": 16.066,
+      "scene_id": 4
+    },
+    {
+      "word": "vessels",
+      "start": 16.077,
+      "end": 16.455,
+      "scene_id": 4
+    },
+    {
+      "word": "beneath",
+      "start": 16.467,
+      "end": 16.844,
+      "scene_id": 4
+    },
+    {
+      "word": "the",
+      "start": 16.856,
+      "end": 16.938,
+      "scene_id": 4
+    },
+    {
+      "word": "skin",
+      "start": 16.95,
+      "end": 17.268,
+      "scene_id": 4
+    },
+    {
+      "word": "to",
+      "start": 17.28,
+      "end": 17.41,
+      "scene_id": 4
+    },
+    {
+      "word": "carve",
+      "start": 17.422,
+      "end": 17.74,
+      "scene_id": 4
+    },
+    {
+      "word": "tiny",
+      "start": 17.752,
+      "end": 18.059,
+      "scene_id": 4
+    },
+    {
+      "word": "water",
+      "start": 18.07,
+      "end": 18.353,
+      "scene_id": 4
+    },
+    {
+      "word": "drainage",
+      "start": 18.365,
+      "end": 18.754,
+      "scene_id": 4
+    },
+    {
+      "word": "channels",
+      "start": 18.766,
+      "end": 19.273,
+      "scene_id": 4
+    },
+    {
+      "word": "In 2013",
+      "start": 19.932,
+      "end": 21.206,
+      "scene_id": 5
+    },
+    {
+      "word": "lab",
+      "start": 21.312,
+      "end": 21.571,
+      "scene_id": 5
+    },
+    {
+      "word": "tests",
+      "start": 21.583,
+      "end": 21.925,
+      "scene_id": 5
+    },
+    {
+      "word": "confirmed",
+      "start": 21.937,
+      "end": 22.397,
+      "scene_id": 5
+    },
+    {
+      "word": "these",
+      "start": 22.408,
+      "end": 22.585,
+      "scene_id": 5
+    },
+    {
+      "word": "folds",
+      "start": 22.597,
+      "end": 22.904,
+      "scene_id": 5
+    },
+    {
+      "word": "increase",
+      "start": 22.916,
+      "end": 23.411,
+      "scene_id": 5
+    },
+    {
+      "word": "wet",
+      "start": 23.423,
+      "end": 23.588,
+      "scene_id": 5
+    },
+    {
+      "word": "grip",
+      "start": 23.599,
+      "end": 23.835,
+      "scene_id": 5
+    },
+    {
+      "word": "by",
+      "start": 23.847,
+      "end": 24.012,
+      "scene_id": 5
+    },
+    {
+      "word": "forty",
+      "start": 24.024,
+      "end": 24.331,
+      "scene_id": 5
+    },
+    {
+      "word": "percent",
+      "start": 24.342,
+      "end": 24.767,
+      "scene_id": 5
+    },
+    {
+      "word": "It",
+      "start": 25.432,
+      "end": 25.597,
+      "scene_id": 6
+    },
+    {
+      "word": "is",
+      "start": 25.609,
+      "end": 25.691,
+      "scene_id": 6
+    },
+    {
+      "word": "an",
+      "start": 25.703,
+      "end": 25.868,
+      "scene_id": 6
+    },
+    {
+      "word": "ancient",
+      "start": 25.904,
+      "end": 26.21,
+      "scene_id": 6
+    },
+    {
+      "word": "survival",
+      "start": 26.222,
+      "end": 26.694,
+      "scene_id": 6
+    },
+    {
+      "word": "superpower",
+      "start": 26.706,
+      "end": 27.366,
+      "scene_id": 6
+    },
+    {
+      "word": "Did",
+      "start": 27.705,
+      "end": 27.894,
+      "scene_id": 6
+    },
+    {
+      "word": "you",
+      "start": 27.906,
+      "end": 27.986,
+      "scene_id": 6
+    },
+    {
+      "word": "know",
+      "start": 27.988,
+      "end": 28.13,
+      "scene_id": 6
+    },
+    {
+      "word": "this",
+      "start": 28.141,
+      "end": 28.448,
+      "scene_id": 6
+    },
+    {
+      "word": "Comment",
+      "start": 28.79,
+      "end": 29.179,
+      "scene_id": 6
+    },
+    {
+      "word": "below",
+      "start": 29.191,
+      "end": 29.486,
+      "scene_id": 6
+    },
+    {
+      "word": "and",
+      "start": 29.498,
+      "end": 29.616,
+      "scene_id": 6
+    },
+    {
+      "word": "follow",
+      "start": 29.627,
+      "end": 30.005,
+      "scene_id": 6
+    },
+    {
+      "word": "for",
+      "start": 30.016,
+      "end": 30.217,
+      "scene_id": 6
+    },
+    {
+      "word": "one",
+      "start": 30.229,
+      "end": 30.453,
+      "scene_id": 6
+    },
+    {
+      "word": "real",
+      "start": 30.465,
+      "end": 30.641,
+      "scene_id": 6
+    },
+    {
+      "word": "story",
+      "start": 30.653,
+      "end": 30.972,
+      "scene_id": 6
+    },
+    {
+      "word": "daily",
+      "start": 30.983,
+      "end": 31.314,
+      "scene_id": 6
+    }
+  ]
+}
