@@ -1,34 +1,48 @@
 {
-  "schema_version": 1,
-  "last_synced_utc": "2026-12-29T07:51:23.478891+00:00",
-  "published_video_count": 2,
+  "schema_version": 2,
+  "last_synced_utc": "2026-12-30T13:01:03.737110+00:00",
+  "published_video_count": 7,
   "mode": "exploration",
   "exploration_threshold_videos": 15,
   "candidate_slots_pkt": [
-    "18:00",
     "20:00",
     "22:00",
+    "18:00",
     "23:30"
   ],
-  "next_exploration_slot_index": 2,
-  "optimal_publish_hour_pkt": "20:00",
+  "next_exploration_slot_index": 3,
+  "optimal_publish_hour_pkt": "22:00",
+  "ranked_peak_slots_pkt": [
+    "22:00",
+    "18:00",
+    "20:00",
+    "23:30"
+  ],
+  "ranked_longform_slots_pkt": [
+    "21:00",
+    "19:00",
+    "22:30",
+    "17:00"
+  ],
+  "active_viewer_window_summary": "Shorts peak: 22:00, 18:00, 20:00 PKT | Long Videos peak: 21:00, 19:00 PKT (PK/South Asia evening prime-time (6 PM – 11:30 PM PKT))",
+  "viewer_country_shares": {},
   "slot_performance": {
-    "18:00": {
-      "videos": 2,
-      "avg_views_1h": 0.0,
-      "avg_views_24h": 215.0,
-      "avg_retention_pct": 0.0
-    },
     "20:00": {
-      "videos": 0,
-      "avg_views_1h": 0.0,
-      "avg_views_24h": 0.0,
+      "videos": 2,
+      "avg_views_1h": 12.5,
+      "avg_views_24h": 27.5,
       "avg_retention_pct": 0.0
     },
     "22:00": {
       "videos": 0,
       "avg_views_1h": 0.0,
       "avg_views_24h": 0.0,
+      "avg_retention_pct": 0.0
+    },
+    "18:00": {
+      "videos": 4,
+      "avg_views_1h": 0.0,
+      "avg_views_24h": 149.5,
       "avg_retention_pct": 0.0
     },
     "23:30": {
@@ -39,17 +53,34 @@
     }
   },
   "top_topics": [
-    "everyday_science",
-    "psychology_mind"
+    "psychology_mind",
+    "tech_space",
+    "everyday_science"
   ],
   "top_hook_styles": [
-    "shocking_question"
+    "shocking_question",
+    "counterintuitive_stat",
+    "hidden_fact"
+  ],
+  "best_subscriber_topics": [
+    "psychology_mind",
+    "everyday_science",
+    "weird_history"
+  ],
+  "best_subscriber_hooks": [
+    "shocking_question",
+    "hidden_fact",
+    "counterintuitive_stat"
   ],
   "top_durations_sec": [
+    30,
     29,
-    30
+    29
   ],
-  "avoid_patterns": [],
+  "avoid_patterns": [
+    "low_performing_topic:geopolitics_world",
+    "low_performing_topic:weird_history"
+  ],
   "top_viewer_countries": [],
-  "strategy_notes": "Exploration Mode (2/15 videos). Rotating evenly across evening PKT slots — today's slot: 20:00 PKT."
+  "strategy_notes": "Exploration Mode (7/15 videos) — PK/South Asia evening prime-time (6 PM – 11:30 PM PKT). Testing peak evening PKT slots; primary today: 22:00 PKT."
 }

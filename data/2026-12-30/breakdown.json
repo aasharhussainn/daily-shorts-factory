@@ -1,0 +1,88 @@
+{
+  "breakdowns": [
+    {
+      "rank": 1,
+      "title": "What's Really Inside a Blood Blister? 🩸",
+      "sub_niche": "everyday_science",
+      "hook_style": "shocking_question",
+      "01_hook": {
+        "timeframe": "0-3s",
+        "excerpt": "What's Really Inside a Blood Blister? 🩸.",
+        "why_it_works": "Directly addresses a common physical phenomenon that everyone has experienced, sparking immediate curiosity about its hidden biological contents."
+      },
+      "02_setup_mystery": {
+        "timeframe": "3-8s",
+        "excerpt": "A blood blister is a bruise trapped in a bubble.",
+        "why_it_works": "Provides a simple, evocative metaphor ('bruise trapped in a bubble') that creates a strong mental image and establishes a clear gap in understanding how it forms."
+      },
+      "03_twist_explanation": {
+        "timeframe": "8-25s",
+        "excerpt": "When skin gets pinched or crushed, the top layer stays in one piece, but tiny blood vessels underneath burst. Blood and clear fluid leak into the gap and lift the skin into a dome.",
+        "why_it_works": "Breaks down the mechanical process step-by-step using clear, accessible language, explaining the transition from a pinched vessel to a protective fluid-filled dome."
+      },
+      "04_cta": {
+        "timeframe": "25-40s",
+        "excerpt": "That dome is your body's own sterile bandage. Leave it alone and it usually heals in 1–2 weeks... Popping it opens the door to infection. ⚠️ See a doctor",
+        "why_it_works": "Delivers high-value practical advice with a safety warning, encouraging viewers to share their own experiences or heed the medical warning in the comments."
+      }
+    },
+    {
+      "rank": 2,
+      "title": "What Happens in Avengers: Secret Wars? (Comic Theory) 🔥",
+      "sub_niche": "everyday_science",
+      "hook_style": "shocking_question",
+      "01_hook": {
+        "timeframe": "0-3s",
+        "excerpt": "What Happens in Avengers: Secret Wars?",
+        "why_it_works": "Leverages massive pop-culture anticipation surrounding a blockbuster film franchise to instantly command the viewer's attention."
+      },
+      "02_setup_mystery": {
+        "timeframe": "3-8s",
+        "excerpt": "(Comic Theory) 🔥 #marvel #shorts",
+        "why_it_works": "Frames the upcoming discussion as an insider 'theory' rather than known fact, prompting fans to wonder how the comic storylines will adapt to the screen."
+      },
+      "03_twist_explanation": {
+        "timeframe": "8-25s",
+        "excerpt": "What Happens in Avengers: Secret Wars? (Comic Theory) #avengerssecretwars #secretwars #doomsday...",
+        "why_it_works": "Lists highly searchable and debated narrative touchpoints and character crossovers, keeping the audience engaged with franchise speculation."
+      },
+      "04_cta": {
+        "timeframe": "25-40s",
+        "excerpt": "...#steverogers #robertdowneyjr #trending #ironman Credit - Marvel Studio and Disney",
+        "why_it_works": "Taps into fan-favorite actor returns and character alignments to drive intense comment section debate and speculation."
+      }
+    },
+    {
+      "rank": 3,
+      "title": "A murder mystery solved by flies 😱 #history #mystery #truecrime",
+      "sub_niche": "hidden_history",
+      "hook_style": "hidden_fact",
+      "01_hook": {
+        "timeframe": "0-3s",
+        "excerpt": "A murder mystery solved by flies 😱",
+        "why_it_works": "Combines two unlikely elements—a classic murder mystery and common insects—creating an instant cognitive dissonance that demands resolution."
+      },
+      "02_setup_mystery": {
+        "timeframe": "3-8s",
+        "excerpt": "#history #mystery #truecrime. In 1247, a Chinese judge solved a murder without a single witness.",
+        "why_it_works": "Raises the stakes by introducing an impossible constraint: solving a crime entirely without eyewitness testimony."
+      },
+      "03_twist_explanation": {
+        "timeframe": "8-25s",
+        "excerpt": "He made every farmer in the village lay his sickle in the dirt... and waited for the flies.",
+        "why_it_works": "Reveals the brilliant, counterintuitive forensic method of using microscopic trace evidence (invisible blood residue attracting flies) long before modern forensics existed."
+      },
+      "04_cta": {
+        "timeframe": "25-40s",
+        "excerpt": "Based on 'The Washing Away of Wrongs', the forensic handbook written by Song Ci in 1247. #shorts #history #forensics",
+        "why_it_works": "Provides historical authority by citing the actual ancient text, prompting true crime enthusiasts to engage and explore historical forensics."
+      }
+    }
+  ],
+  "winning_patterns": [
+    "Using bizarre or counterintuitive pairings in the hook (e.g., murder and flies) to instantly trigger curiosity gaps.",
+    "Breaking complex physical or historical processes down into simple, highly visual mechanical steps in the middle phase.",
+    "Anchoring educational takeaways with high-value practical advice, safety warnings, or credible historical citations."
+  ],
+  "generated_at_utc": "2026-12-30T13:03:25.752277+00:00"
+}

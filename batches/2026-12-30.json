@@ -1,0 +1,825 @@
+{
+  "schema_version": 4,
+  "batch_id": "batch-2026-12-30-79d1c4",
+  "date": "2026-12-30",
+  "generated_at_utc": "2026-12-30T13:10:16.211718+00:00",
+  "mode": "exploration",
+  "optimal_publish_hour_pkt": "22:00",
+  "ranked_peak_slots_pkt": [
+    "22:00",
+    "18:00",
+    "20:00",
+    "23:30"
+  ],
+  "ranked_longform_slots_pkt": [
+    "21:00",
+    "19:00",
+    "22:30",
+    "17:00"
+  ],
+  "option_count": 6,
+  "options": [
+    {
+      "option_number": 1,
+      "topic_category": "everyday_science",
+      "sub_niche_label": "Everyday Science",
+      "hook_style": "shocking_question",
+      "target_duration_sec": 32,
+      "cover_hook": "WHY MIRRORS FLIP SIDES",
+      "cover_highlight_word": "FLIP",
+      "one_line_hook": "Why do mirrors flip left to right, but never upside down?",
+      "youtube_title": "Why Mirrors Only Flip Left and Right! #Shorts",
+      "alt_titles": [
+        "The Real Secret Behind Mirror Reflections! #Shorts",
+        "Why Mirrors Never Flip Upside Down! #Shorts"
+      ],
+      "engagement_comment": "Did you know this before? Comment Team Left or Team Up!",
+      "youtube_description": "Ever wonder why mirrors reverse your left and right hand, but your head stays at the top? Here is the actual physics behind mirror reflections!\n\n#Shorts #Science #Physics #Facts #MindBlowing",
+      "youtube_hashtags": [
+        "#Shorts",
+        "#Science",
+        "#Physics",
+        "#Facts"
+      ],
+      "youtube_tags": [
+        "mirror reflection physics",
+        "why do mirrors flip left right",
+        "science facts",
+        "everyday science",
+        "shorts"
+      ],
+      "why_chosen_summary": "Exploits a universal everyday observation with a counterintuitive physical truth that hooks viewers instantly.",
+      "parts": {
+        "01_hook": "Why do mirrors flip left to right, but never upside down?",
+        "02_setup_mystery": "It feels like magic. You look into a glass, raise your right hand, and your reflection raises its left.",
+        "03_twist_explanation": "Mirrors actually do not flip left and right at all. They push light backward along one single axis. Your brain expects a 180-degree physical spin, which is why your reflection seems reversed horizontally.",
+        "04_cta": "Drop a comment if your mind is blown, and hit subscribe for more daily facts!"
+      },
+      "scenes": [
+        {
+          "scene_id": 1,
+          "part": "01_hook",
+          "chapter_label": "01 · THE HOOK",
+          "narration": "Why do mirrors flip left to right, but never upside down?",
+          "visual_query": "person looking in bathroom mirror",
+          "template": "broll_headline",
+          "sfx": "whoosh",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "badge": "EVERYDAY SCIENCE",
+            "headline": "WHY DO MIRRORS FLIP SIDES?",
+            "highlight_word": "FLIP"
+          }
+        },
+        {
+          "scene_id": 2,
+          "part": "02_setup_mystery",
+          "chapter_label": "02 · THE MYSTERY",
+          "narration": "It feels like magic. You look into a glass, raise your right hand, and your reflection raises its left.",
+          "visual_query": "hand touching glass mirror reflection",
+          "template": "comparison_split",
+          "sfx": "glitch",
+          "accent_color": "#3B82F6",
+          "template_data": {
+            "top_label": "YOUR ACTION",
+            "top_text": "Raise Right Hand",
+            "bottom_label": "REFLECTION",
+            "bottom_text": "Raises Left Hand"
+          }
+        },
+        {
+          "scene_id": 3,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE TRUTH",
+          "narration": "Mirrors actually do not flip left and right at all. They push light backward along one single axis.",
+          "visual_query": "light ray reflection physics diagram",
+          "template": "news_clipping",
+          "sfx": "paper_flip",
+          "accent_color": "#10B981",
+          "template_data": {
+            "source": "OPTICS JOURNAL · PHYSICS",
+            "headline": "The Physics of Reflection",
+            "quote": "Mirrors reverse depth coordinates, not horizontal ones.",
+            "highlight_phrase": "reverse depth coordinates"
+          }
+        },
+        {
+          "scene_id": 4,
+          "part": "03_twist_explanation",
+          "chapter_label": "04 · THE REVEAL",
+          "narration": "Your brain expects a 180-degree physical spin, which is why your reflection seems reversed horizontally.",
+          "visual_query": "human brain anatomy hologram animation",
+          "template": "stat_counter",
+          "sfx": "beep",
+          "accent_color": "#EF4444",
+          "template_data": {
+            "stat_value": 180,
+            "stat_prefix": "",
+            "stat_suffix": "°",
+            "stat_label": "axis rotation expected by brain",
+            "bar_pct": 100,
+            "sub_note": "Perception vs Reality"
+          }
+        },
+        {
+          "scene_id": 5,
+          "part": "04_cta",
+          "chapter_label": "05 · LOOP CTA",
+          "narration": "Drop a comment if your mind is blown, and hit subscribe for more daily facts!",
+          "visual_query": "question mark neon sign dark room",
+          "template": "fact_callout",
+          "sfx": "ding",
+          "accent_color": "#8B5CF6",
+          "template_data": {
+            "tag": "COMMENT DEBATE",
+            "statement": "Did you know this fact before today?",
+            "circled_word": "BEFORE"
+          }
+        }
+      ]
+    },
+    {
+      "option_number": 2,
+      "topic_category": "psychology_mind",
+      "sub_niche_label": "Psychology / Mind",
+      "hook_style": "counterintuitive_stat",
+      "target_duration_sec": 30,
+      "cover_hook": "YOUR BRAIN TRICKS YOU",
+      "cover_highlight_word": "TRICKS",
+      "one_line_hook": "Your brain completely invents memories that never actually happened.",
+      "youtube_title": "The Scary Truth About Fake Memories! #Shorts",
+      "alt_titles": [
+        "Why Your Brain Invents Fake Memories! #Shorts",
+        "The Memory Trick Your Brain Plays Daily! #Shorts"
+      ],
+      "engagement_comment": "Have you ever remembered something that turned out false? Yes or No?",
+      "youtube_description": "Confabulation is a fascinating psychological phenomenon where your brain fills in memory gaps with completely fabricated details. You believe them 100%.\n\n#Shorts #Psychology #Brain #MindFacts",
+      "youtube_hashtags": [
+        "#Shorts",
+        "#Psychology",
+        "#Brain",
+        "#Facts"
+      ],
+      "youtube_tags": [
+        "psychology tricks",
+        "fake memories confabulation",
+        "brain facts",
+        "human behavior",
+        "shorts"
+      ],
+      "why_chosen_summary": "Taps into human curiosity about cognitive flaws and personal vulnerability.",
+      "parts": {
+        "01_hook": "Your brain completely invents memories that never actually happened.",
+        "02_setup_mystery": "It is called confabulation. You are not lying. Your mind genuinely believes the fake story is true.",
+        "03_twist_explanation": "When memory gaps appear, brain cells stitch together old bits of data, imagination, and outside clues to patch the hole seamlessly.",
+        "04_cta": "Have you ever remembered something totally wrong? Drop a yes or no in the comments!"
+      },
+      "scenes": [
+        {
+          "scene_id": 1,
+          "part": "01_hook",
+          "chapter_label": "01 · THE HOOK",
+          "narration": "Your brain completely invents memories that never actually happened.",
+          "visual_query": "person holding head in confusion dark background",
+          "template": "broll_headline",
+          "sfx": "whoosh",
+          "accent_color": "#EF4444",
+          "template_data": {
+            "badge": "PSYCHOLOGY TRICK",
+            "headline": "YOUR BRAIN INVENTS MEMORIES",
+            "highlight_word": "INVENTS"
+          }
+        },
+        {
+          "scene_id": 2,
+          "part": "02_setup_mystery",
+          "chapter_label": "02 · THE MYSTERY",
+          "narration": "It is called confabulation. You are not lying. Your mind genuinely believes the fake story is true.",
+          "visual_query": "psychology test notebook vintage desk",
+          "template": "news_clipping",
+          "sfx": "paper_flip",
+          "accent_color": "#3B82F6",
+          "template_data": {
+            "source": "COGNITIVE SCIENCE · 2025",
+            "headline": "The Mechanics of Confabulation",
+            "quote": "Patients fabricate false details without intent to deceive.",
+            "highlight_phrase": "fabricate false details"
+          }
+        },
+        {
+          "scene_id": 3,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "When memory gaps appear, brain cells stitch together old bits of data, imagination, and outside clues to patch the hole seamlessly.",
+          "visual_query": "neurons firing in human brain 3d animation",
+          "template": "stat_counter",
+          "sfx": "beep",
+          "accent_color": "#10B981",
+          "template_data": {
+            "stat_value": 85,
+            "stat_prefix": "",
+            "stat_suffix": "%",
+            "stat_label": "of reconstructed memories contain false details",
+            "bar_pct": 85,
+            "sub_note": "Source: Memory Research Lab"
+          }
+        },
+        {
+          "scene_id": 4,
+          "part": "04_cta",
+          "chapter_label": "04 · LOOP CTA",
+          "narration": "Have you ever remembered something totally wrong? Drop a yes or no in the comments!",
+          "visual_query": "typing comment smartphone screen glow",
+          "template": "fact_callout",
+          "sfx": "ding",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "tag": "QUICK DEBATE",
+            "statement": "Can memory ever be trusted completely?",
+            "circled_word": "TRUSTED"
+          }
+        }
+      ]
+    },
+    {
+      "option_number": 3,
+      "topic_category": "weird_history",
+      "sub_niche_label": "Weird History",
+      "hook_style": "hidden_fact",
+      "target_duration_sec": 31,
+      "cover_hook": "THE DANCING PLAGUE",
+      "cover_highlight_word": "DANCING",
+      "one_line_hook": "In 1518, hundreds of people danced nonstop in the streets until they literally dropped dead.",
+      "youtube_title": "The Bizarre 1518 Dancing Plague! #Shorts",
+      "alt_titles": [
+        "When People Danced Themselves to Death! #Shorts",
+        "The Deadliest Dance Party in History! #Shorts"
+      ],
+      "engagement_comment": "Could stress cause something like this today? Yes or No?",
+      "youtube_description": "In July 1518, a bizarre dancing mania broke out in Strasbourg, France. Hundreds danced for weeks without rest due to extreme mass hysteria.\n\n#Shorts #History #StrangeHistory #Facts",
+      "youtube_hashtags": [
+        "#Shorts",
+        "#History",
+        "#WeirdHistory",
+        "#Facts"
+      ],
+      "youtube_tags": [
+        "dancing plague 1518",
+        "weird history facts",
+        "mass hysteria history",
+        "strange events",
+        "shorts"
+      ],
+      "why_chosen_summary": "Features a bizarre, gripping historical anomaly that sounds completely fictional but is 100% true.",
+      "parts": {
+        "01_hook": "In 1518, hundreds of people danced nonstop in the streets until they literally dropped dead.",
+        "02_setup_mystery": "It started with one woman named Frau Troffea in Strasbourg, France. Within days, thirty four others joined her frantic steps.",
+        "03_twist_explanation": "By August, over four hundred citizens were caught in the frenzy. Exhaustion, heart attacks, and strokes killed dozens in the summer heat.",
+        "04_cta": "Was this mass hysteria or something stranger? Leave your theory in the comments below!"
+      },
+      "scenes": [
+        {
+          "scene_id": 1,
+          "part": "01_hook",
+          "chapter_label": "01 · THE HOOK",
+          "narration": "In 1518, hundreds of people danced nonstop in the streets until they literally dropped dead.",
+          "visual_query": "medieval town square painting dark vintage",
+          "template": "broll_headline",
+          "sfx": "whoosh",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "badge": "WEIRD HISTORY",
+            "headline": "THE 1518 DANCING PLAGUE",
+            "highlight_word": "DANCING"
+          }
+        },
+        {
+          "scene_id": 2,
+          "part": "02_setup_mystery",
+          "chapter_label": "02 · THE MYSTERY",
+          "narration": "It started with one woman named Frau Troffea in Strasbourg, France. Within days, thirty four others joined her frantic steps.",
+          "visual_query": "old european manuscript page illustration",
+          "template": "timeline_map",
+          "sfx": "paper_flip",
+          "accent_color": "#3B82F6",
+          "template_data": {
+            "location_tag": "STRASBOURG · JULY 1518",
+            "milestones": [
+              {
+                "year": "JULY 15",
+                "text": "First woman begins dancing"
+              },
+              {
+                "year": "JULY 20",
+                "text": "34 people join frenzy"
+              },
+              {
+                "year": "AUGUST",
+                "text": "Over 400 infected"
+              }
+            ]
+          }
+        },
+        {
+          "scene_id": 3,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "By August, over four hundred citizens were caught in the frenzy. Exhaustion, heart attacks, and strokes killed dozens in the summer heat.",
+          "visual_query": "vintage medical history etching crowd",
+          "template": "stat_counter",
+          "sfx": "beep",
+          "accent_color": "#EF4444",
+          "template_data": {
+            "stat_value": 400,
+            "stat_prefix": "",
+            "stat_suffix": "+",
+            "stat_label": "people trapped in the dancing mania",
+            "bar_pct": 95,
+            "sub_note": "Historical Archives"
+          }
+        },
+        {
+          "scene_id": 4,
+          "part": "04_cta",
+          "chapter_label": "04 · LOOP CTA",
+          "narration": "Was this mass hysteria or something stranger? Leave your theory in the comments below!",
+          "visual_query": "old parchment scroll quill ink dark",
+          "template": "fact_callout",
+          "sfx": "ding",
+          "accent_color": "#8B5CF6",
+          "template_data": {
+            "tag": "COMMENT DEBATE",
+            "statement": "Mass hysteria or physical poisoning?",
+            "circled_word": "HYSTERIA"
+          }
+        }
+      ]
+    },
+    {
+      "option_number": 4,
+      "topic_category": "tech_space",
+      "sub_niche_label": "Tech / Space",
+      "hook_style": "shocking_question",
+      "target_duration_sec": 32,
+      "cover_hook": "DEAD SATELLITES IN ORBIT",
+      "cover_highlight_word": "DEAD",
+      "one_line_hook": "What happens when space junk falls back to Earth?",
+      "youtube_title": "Where Do Dead Satellites Go to Die? #Shorts",
+      "alt_titles": [
+        "The Graveyard 22,000 Miles Above Earth! #Shorts",
+        "How Space Agencies Kill Dead Satellites #Shorts"
+      ],
+      "engagement_comment": "Should we send up a giant space magnet to clean it all up? Yes or No?",
+      "youtube_description": "Ever wonder what happens when a satellite reaches the end of its life? We explore the high-orbit graveyard where old tech goes to rest.\n\nDrop your thoughts in the comments below!\n\n#Shorts #Space #Tech #Science #Facts",
+      "youtube_hashtags": [
+        "#Shorts",
+        "#Space",
+        "#Tech",
+        "#Science"
+      ],
+      "youtube_tags": [
+        "space junk",
+        "satellites",
+        "graveyard orbit",
+        "space tech",
+        "shorts",
+        "astronomy facts"
+      ],
+      "why_chosen_summary": "Reveals the hidden destination of retired space hardware, tapping into widespread curiosity about space debris.",
+      "parts": {
+        "01_hook": "What happens to old satellites when they finally die up there?",
+        "02_setup_mystery": "Thousands of massive machines orbit our planet every single day. But they do not just crash back down.",
+        "03_twist_explanation": "Instead, engineers fire their thrusters one last time. They push them twenty-two thousand miles higher into a remote zone called the graveyard orbit. They stay parked there forever, orbiting silently in the dark.",
+        "04_cta": "Will this garbage ever trap us on Earth? Comment your guess below!"
+      },
+      "scenes": [
+        {
+          "scene_id": 1,
+          "part": "01_hook",
+          "chapter_label": "01 · THE HOOK",
+          "narration": "What happens to old satellites when they finally die up there?",
+          "visual_query": "Earth orbit satellite space",
+          "template": "broll_headline",
+          "sfx": "whoosh",
+          "accent_color": "#3B82F6",
+          "template_data": {
+            "badge": "SPACE MYSTERY",
+            "headline": "WHERE DO SATELLITES GO TO DIE?",
+            "highlight_word": "DIE"
+          }
+        },
+        {
+          "scene_id": 2,
+          "part": "02_setup_mystery",
+          "chapter_label": "02 · THE MYSTERY",
+          "narration": "Thousands of massive machines orbit our planet every single day. But they do not just crash back down.",
+          "visual_query": "planet earth view from space",
+          "template": "news_clipping",
+          "sfx": "paper_flip",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "source": "ORBITAL MECHANICS · 2024",
+            "headline": "Thousands of Active Payloads in Low Earth Orbit",
+            "quote": "Most defunct hardware requires deliberate disposal maneuvers to prevent orbital collisions.",
+            "highlight_phrase": "defunct hardware requires deliberate disposal"
+          }
+        },
+        {
+          "scene_id": 3,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "Instead, engineers fire their thrusters one last time. They push them twenty-two thousand miles higher into a remote zone called the graveyard orbit.",
+          "visual_query": "deep space satellite view",
+          "template": "stat_counter",
+          "sfx": "digital_beep",
+          "accent_color": "#10B981",
+          "template_data": {
+            "stat_value": 22000,
+            "stat_prefix": "+",
+            "stat_suffix": " miles",
+            "stat_label": "Higher into graveyard orbit",
+            "bar_pct": 95,
+            "sub_note": "Source: NASA Orbital Debris Office"
+          }
+        },
+        {
+          "scene_id": 4,
+          "part": "03_twist_explanation",
+          "chapter_label": "04 · THE DETAILS",
+          "narration": "They stay parked there forever, orbiting silently in the dark.",
+          "visual_query": "stargazing night sky stars",
+          "template": "fact_callout",
+          "sfx": "glitch",
+          "accent_color": "#EF4444",
+          "template_data": {
+            "tag": "ORBITAL GRAVEYARD",
+            "statement": "Defunct spacecraft are parked far above active communication networks.",
+            "circled_word": "PARKED"
+          }
+        },
+        {
+          "scene_id": 5,
+          "part": "04_cta",
+          "chapter_label": "05 · THE LOOP",
+          "narration": "Will this garbage ever trap us on Earth? Comment your guess below!",
+          "visual_query": "rocket launch smoke fire",
+          "template": "broll_headline",
+          "sfx": "pop",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "badge": "JOIN THE DEBATE",
+            "headline": "WILL SPACE DEBRIS TRAP US HERE?",
+            "highlight_word": "TRAP"
+          }
+        }
+      ]
+    },
+    {
+      "option_number": 5,
+      "topic_category": "geopolitics_world",
+      "sub_niche_label": "Geopolitics / World",
+      "hook_style": "counterintuitive_stat",
+      "target_duration_sec": 30,
+      "cover_hook": "THE UPSIDE DOWN BORDER",
+      "cover_highlight_word": "UPSIDE",
+      "one_line_hook": "Why does this single country have a border inside another country?",
+      "youtube_title": "The World's Craziest Enclave Border! #Shorts",
+      "alt_titles": [
+        "Borders Inside Borders Make No Sense! #Shorts",
+        "The Island Nation Inside Another Nation #Shorts"
+      ],
+      "engagement_comment": "Could you live in a house split between two different countries? Yes or No?",
+      "youtube_description": "Some international borders defy all logic. Look inside the world's most complex enclave system where neighbors live under different flags.\n\nDrop your thoughts in the comments!\n\n#Shorts #Geopolitics #Maps #World #Borders",
+      "youtube_hashtags": [
+        "#Shorts",
+        "#Geopolitics",
+        "#Maps",
+        "#World"
+      ],
+      "youtube_tags": [
+        "enclave borders",
+        "geography facts",
+        "world maps",
+        "international borders",
+        "shorts",
+        "geopolitics"
+      ],
+      "why_chosen_summary": "Highlights bizarre real-world political geography using visually striking map boundaries.",
+      "parts": {
+        "01_hook": "Imagine crossing an international border just to walk into your backyard.",
+        "02_setup_mystery": "On the border between India and Bangladesh, this was normal for decades. Villages were completely swallowed inside foreign territory.",
+        "03_twist_explanation": "Farmers owned fields in one country while their front doors sat in another. In two thousand fifteen, both governments finally swapped over one hundred tiny pockets of land to fix the mess.",
+        "04_cta": "Would you want to change your country overnight? Drop a comment!"
+      },
+      "scenes": [
+        {
+          "scene_id": 1,
+          "part": "01_hook",
+          "chapter_label": "01 · THE HOOK",
+          "narration": "Imagine crossing an international border just to walk into your backyard.",
+          "visual_query": "world political map borders",
+          "template": "broll_headline",
+          "sfx": "whoosh",
+          "accent_color": "#EF4444",
+          "template_data": {
+            "badge": "GEOGRAPHY MYSTERY",
+            "headline": "A BORDER INSIDE YOUR BACKYARD",
+            "highlight_word": "BACKYARD"
+          }
+        },
+        {
+          "scene_id": 2,
+          "part": "02_setup_mystery",
+          "chapter_label": "02 · THE MYSTERY",
+          "narration": "On the border between India and Bangladesh, this was normal for decades. Villages were completely swallowed inside foreign territory.",
+          "visual_query": "south asia aerial landscape",
+          "template": "news_clipping",
+          "sfx": "paper_flip",
+          "accent_color": "#3B82F6",
+          "template_data": {
+            "source": "BORDER ARCHIVES · 2015",
+            "headline": "Complex Enclaves of South Asia",
+            "quote": "Countless communities existed for generations completely cut off from their home mainland.",
+            "highlight_phrase": "completely cut off from their home mainland"
+          }
+        },
+        {
+          "scene_id": 3,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "Farmers owned fields in one country while their front doors sat in another.",
+          "visual_query": "rural farmland aerial view",
+          "template": "comparison_split",
+          "sfx": "digital_beep",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "top_label": "THE FIELD",
+            "top_text": "Located in Country A",
+            "bottom_label": "THE HOUSE",
+            "bottom_text": "Located in Country B"
+          }
+        },
+        {
+          "scene_id": 4,
+          "part": "03_twist_explanation",
+          "chapter_label": "04 · THE SOLUTION",
+          "narration": "In two thousand fifteen, both governments finally swapped over one hundred tiny pockets of land to fix the mess.",
+          "visual_query": "diplomatic handshake meeting room",
+          "template": "timeline_map",
+          "sfx": "pop",
+          "accent_color": "#10B981",
+          "template_data": {
+            "location_tag": "INDIA & BANGLADESH",
+            "milestones": [
+              {
+                "year": "1947",
+                "text": "Partition lines drawn"
+              },
+              {
+                "year": "2015",
+                "text": "Historic land swap"
+              },
+              {
+                "year": "TODAY",
+                "text": "Borders simplified"
+              }
+            ]
+          }
+        },
+        {
+          "scene_id": 5,
+          "part": "04_cta",
+          "chapter_label": "05 · THE LOOP",
+          "narration": "Would you want to change your country overnight? Drop a comment!",
+          "visual_query": "globe spinning continents",
+          "template": "broll_headline",
+          "sfx": "whoosh",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "badge": "WHAT WOULD YOU DO",
+            "headline": "CHANGE COUNTRIES OVERNIGHT?",
+            "highlight_word": "OVERNIGHT"
+          }
+        }
+      ]
+    },
+    {
+      "option_number": 6,
+      "topic_category": "human_body",
+      "sub_niche_label": "Human Body",
+      "hook_style": "hidden_fact",
+      "target_duration_sec": 31,
+      "cover_hook": "YOUR BONES ARE WET",
+      "cover_highlight_word": "BONES",
+      "one_line_hook": "Why do your bones actually make a bizarre sound?",
+      "youtube_title": "Why Your Bones Are Louder Than You Think! #Shorts",
+      "alt_titles": [
+        "The Hidden Noise Inside Your Bones! #Shorts",
+        "What Causes Your Joints to Pop? #Shorts"
+      ],
+      "engagement_comment": "Do you crack your knuckles every day? Yes or No?",
+      "youtube_description": "That cracking sound in your fingers isn't what you think. We break down the true biology behind joint pops.\n\nDrop your thoughts in the comments below!\n\n#Shorts #Biology #Science #Body #Facts",
+      "youtube_hashtags": [
+        "#Shorts",
+        "#Biology",
+        "#Science",
+        "#Body"
+      ],
+      "youtube_tags": [
+        "knuckle cracking",
+        "joint pop science",
+        "human body facts",
+        "biology explained",
+        "shorts",
+        "health facts"
+      ],
+      "why_chosen_summary": "Explains a universal everyday physical habit using clear, engaging biological facts.",
+      "parts": {
+        "01_hook": "That loud pop when you crack your knuckles is not what you think.",
+        "02_setup_mystery": "People always assumed bones were grinding together or air bubbles were breaking. But modern MRI scans proved a wilder truth.",
+        "03_twist_explanation": "Your joints are filled with a slippery lubricating fluid. When you pull your fingers apart, pressure drops instantly, creating a tiny gas cavity that collapses with a loud snap.",
+        "04_cta": "Does cracking your knuckles give you arthritis? Leave your guess below!"
+      },
+      "scenes": [
+        {
+          "scene_id": 1,
+          "part": "01_hook",
+          "chapter_label": "01 · THE HOOK",
+          "narration": "That loud pop when you crack your knuckles is not what you think.",
+          "visual_query": "human hands cracking knuckles",
+          "template": "broll_headline",
+          "sfx": "pop",
+          "accent_color": "#EF4444",
+          "template_data": {
+            "badge": "BODY MYSTERY",
+            "headline": "THE TRUTH ABOUT KNUCKLE POPPING",
+            "highlight_word": "TRUTH"
+          }
+        },
+        {
+          "scene_id": 2,
+          "part": "02_setup_mystery",
+          "chapter_label": "02 · THE MYSTERY",
+          "narration": "People always assumed bones were grinding together or air bubbles were breaking. But modern MRI scans proved a wilder truth.",
+          "visual_query": "medical mri scan machine",
+          "template": "news_clipping",
+          "sfx": "paper_flip",
+          "accent_color": "#3B82F6",
+          "template_data": {
+            "source": "RADIOLOGY JOURNAL · 2015",
+            "headline": "Real-Time Cine-MRI of Joint Cavitation",
+            "quote": "The acoustic sound is generated by the rapid formation of a gas bubble inside synovial fluid.",
+            "highlight_phrase": "rapid formation of a gas bubble"
+          }
+        },
+        {
+          "scene_id": 3,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "Your joints are filled with a slippery lubricating fluid. When you pull your fingers apart, pressure drops instantly, creating a tiny gas cavity that collapses with a loud snap.",
+          "visual_query": "human joint anatomy diagram",
+          "template": "stat_counter",
+          "sfx": "digital_beep",
+          "accent_color": "#10B981",
+          "template_data": {
+            "stat_value": 100,
+            "stat_prefix": "",
+            "stat_suffix": "%",
+            "stat_label": "Synovial fluid pressure drop",
+            "bar_pct": 100,
+            "sub_note": "Source: Biophysical Journal"
+          }
+        },
+        {
+          "scene_id": 4,
+          "part": "03_twist_explanation",
+          "chapter_label": "04 · THE DETAIL",
+          "narration": "It is literally physics at work right inside your hands.",
+          "visual_query": "close up fingers moving",
+          "template": "fact_callout",
+          "sfx": "glitch",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "tag": "BIOLOGICAL PHYSICS",
+            "statement": "Pressure changes create an audible acoustic shockwave.",
+            "circled_word": "SHOCKWAVE"
+          }
+        },
+        {
+          "scene_id": 5,
+          "part": "04_cta",
+          "chapter_label": "05 · THE LOOP",
+          "narration": "Does cracking your knuckles give you arthritis? Leave your guess below!",
+          "visual_query": "human hand medical model",
+          "template": "broll_headline",
+          "sfx": "whoosh",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "badge": "TEST YOUR KNOWLEDGE",
+            "headline": "DOES IT CAUSE ARTHRITIS?",
+            "highlight_word": "ARTHRITIS"
+          }
+        }
+      ]
+    }
+  ],
+  "longform_option_count": 6,
+  "longform_options": [
+    {
+      "option_number": 1,
+      "topic_category": "geopolitics_world",
+      "sub_niche_label": "Geopolitics / World",
+      "title": "The Fake Country Inside Europe That Makes Billions",
+      "topic": "An investigation into micro-states, tax havens, and legal anomalies like Liechtenstein and Monaco, exploring how tiny landmasses leverage international sovereignty to siphon corporate wealth and reshape global finance.",
+      "thumbnail_hook": "THE FAKE COUNTRY",
+      "one_line_hook": "Discover how a microscopic patch of land bypassed global tax laws to become one of the wealthiest places on Earth.",
+      "chapter_preview": [
+        "Ch 1: The Anomaly on the Map",
+        "Ch 2: Writing Laws for Billionaires",
+        "Ch 3: The Secret Vaults of Europe",
+        "Ch 4: How Superpowers Tried to Crush It",
+        "Ch 5: The Fragile Future of Tax Havens"
+      ]
+    },
+    {
+      "option_number": 2,
+      "topic_category": "weird_history",
+      "sub_niche_label": "Untold History",
+      "title": "The Time America Accidentally Nuked Itself",
+      "topic": "The harrowing untold history of the 1961 Goldsboro B-52 crash, where two active thermonuclear weapons plummeted onto North Carolina soil and came within a single low-voltage switch of detonating.",
+      "thumbnail_hook": "NEARLY NUKED AMERICA",
+      "one_line_hook": "How a structural failure over North Carolina nearly wiped an American city off the map during the Cold War.",
+      "chapter_preview": [
+        "Ch 1: The Broken Arrow",
+        "Ch 2: Falling from the Sky",
+        "Ch 3: The Single Switch",
+        "Ch 4: The Cover-Up in Washington",
+        "Ch 5: What Lies Beneath the Farm"
+      ]
+    },
+    {
+      "option_number": 3,
+      "topic_category": "everyday_science",
+      "sub_niche_label": "Deep Science",
+      "title": "Why Modern Concrete is Slowly Eating the World",
+      "topic": "An in-depth look at humanity's most consumed material, exploring why the sand crisis and chemical degradation are making modern infrastructure age at an alarming rate, and the race to find a biological replacement.",
+      "thumbnail_hook": "CONCRETE IS ROTTING",
+      "one_line_hook": "We built modern civilization out of a material that has a hidden expiration date—and we are running out of sand to make more.",
+      "chapter_preview": [
+        "Ch 1: The Recipe That Built Rome",
+        "Ch 2: The Global Sand Heist",
+        "Ch 3: The Invisible Decay",
+        "Ch 4: Why Bridges Collapse Early",
+        "Ch 5: The Living Concrete Solution"
+      ]
+    },
+    {
+      "option_number": 4,
+      "topic_category": "psychology_mind",
+      "sub_niche_label": "Human Psychology",
+      "title": "The Man Who Convicted Himself Using False Memories",
+      "topic": "Exploring Elizabeth Loftus's groundbreaking psychological research on memory malleability, detailing how interrogation techniques can reliably implant vivid, entirely fictional crimes into innocent minds.",
+      "thumbnail_hook": "YOUR MIND LIES",
+      "one_line_hook": "Psychologists proved you can completely fabricate a detailed memory of a crime that never actually happened to you.",
+      "chapter_preview": [
+        "Ch 1: The Unreliable Witness",
+        "Ch 2: Planting the First Seed",
+        "Ch 3: The Lost in the Mall Experiment",
+        "Ch 4: When Courts Get It Wrong",
+        "Ch 5: Protecting the Human Brain"
+      ]
+    },
+    {
+      "option_number": 5,
+      "topic_category": "mysteries_explained",
+      "sub_niche_label": "Real Mysteries",
+      "title": "The Ghost Ship That Sailed Itself Across the Atlantic",
+      "topic": "The forensic investigation of the Carroll A. Deering, a five-masted schooner found abandoned on the Diamond Shoals in 1921 with a cooked meal on the stove and the entire crew vanished without a trace.",
+      "thumbnail_hook": "THE GHOST CREW",
+      "one_line_hook": "A ghost ship was found drifting off the coast with its sails set, hot food on the table, and not a single soul on board.",
+      "chapter_preview": [
+        "Ch 1: The Sightings on the Shoals",
+        "Ch 2: Stepping Aboard the Phantom",
+        "Ch 3: The Missing Logbooks",
+        "Ch 4: Pirates, Mutiny, or Rum Runners?",
+        "Ch 5: The Cold Case Solved"
+      ]
+    },
+    {
+      "option_number": 6,
+      "topic_category": "tech_space",
+      "sub_niche_label": "Space & Tech",
+      "title": "The Hidden Underwater Cables That Run the Entire Internet",
+      "topic": "A documentary tracking the fragile fiber-optic subsea cables resting on the ocean floor that carry 99% of global intercontinental data, and how a single ship anchor can plunge entire continents into digital darkness.",
+      "thumbnail_hook": "FRAGILE INTERNET",
+      "one_line_hook": "The entire global economy runs on fragile glass threads resting at the bottom of the pitch-black ocean.",
+      "chapter_preview": [
+        "Ch 1: The Transatlantic Lifeline",
+        "Ch 2: Laying Glass Across Trenches",
+        "Ch 3: The Shark Bite Vulnerability",
+        "Ch 4: Cold War Espionage on the Seabed",
+        "Ch 5: The Satellites Threatening the Cables"
+      ]
+    }
+  ]
+}
