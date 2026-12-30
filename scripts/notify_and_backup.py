@@ -120,6 +120,10 @@ def notify_and_backup(
     plan_override: dict[str, Any] | None = None,
     option_num: int | None = None,
     batch_id: str | None = None,
+    reply_thread_subject: str | None = None,
+    reply_in_reply_to: str | None = None,
+    reply_references: str | None = None,
+    idea_id: str | None = None,
 ) -> dict[str, Any]:
     date_val = date_str or today_pkt_str()
     day_dir = get_day_dir(date_val)
@@ -139,11 +143,16 @@ def notify_and_backup(
     is_revision = existing_job is not None
     clean_title = str(plan.get("youtube_title") or "Daily Educational Short").replace("#Shorts", "").strip()
     opt_subject_tag = f" #{option_num}" if option_num is not None else ""
-    subject = (
-        f"Re: {existing_job['email_subject']}"
-        if is_revision and existing_job.get("email_subject")
-        else f"[Daily Reel {date_val}{opt_subject_tag}] Ready to Publish — {clean_title}"
-    )
+    if is_revision and existing_job.get("email_subject"):
+        raw_subj = existing_job["email_subject"]
+        subject = raw_subj if raw_subj.lower().startswith("re:") else f"Re: {raw_subj}"
+        stored_email_subject = existing_job["email_subject"]
+    elif reply_thread_subject:
+        subject = reply_thread_subject if reply_thread_subject.lower().startswith("re:") else f"Re: {reply_thread_subject}"
+        stored_email_subject = reply_thread_subject
+    else:
+        subject = f"[Daily Reel {date_val}{opt_subject_tag}] Ready to Publish — {clean_title}"
+        stored_email_subject = subject
 
     if mock:
         drive_info = {
@@ -178,8 +187,10 @@ def notify_and_backup(
             "recommended_publish_at": iso_utc,
             "publish_slot_pkt": slot_pkt,
             "drive_file_id": drive_info["drive_file_id"],
+            "drive_web_link": drive_info["drive_web_link"],
             "cover_drive_file_id": cover_info["drive_file_id"],
             "cover_drive_web_link": cover_info["drive_web_link"],
+            "email_subject": stored_email_subject,
             "email_message_id": msg_id,
             "mock": True,
         }
@@ -208,12 +219,18 @@ def notify_and_backup(
         is_revision,
         option_num=option_num,
     )
+    in_reply_to = (
+        existing_job.get("latest_bot_message_id") or existing_job.get("email_message_id")
+        if is_revision
+        else reply_in_reply_to
+    )
+    references = existing_job.get("email_message_id") if is_revision else (reply_references or reply_in_reply_to)
     msg_id = send_email(
         subject=subject,
         body_text=email_body,
         attachments=attachments,
-        in_reply_to=existing_job.get("email_message_id") if is_revision else None,
-        references=existing_job.get("email_message_id") if is_revision else None,
+        in_reply_to=in_reply_to,
+        references=references,
     )
 
     jobs_state = load_jobs()
@@ -233,9 +250,11 @@ def notify_and_backup(
                         "tags": plan.get("youtube_tags", []),
                         "topic_category": plan.get("topic_category", "everyday_science"),
                         "hook_style": plan.get("hook_style", "shocking_question"),
+                        "engagement_comment": plan.get("engagement_comment", ""),
+                        "alt_titles": plan.get("alt_titles", []),
                         "target_duration_sec": int(
                             qa_report.get("checks", {}).get("duration_sec", {}).get("value")
-                            or plan.get("target_duration_sec", 38)
+                            or plan.get("target_duration_sec", 34)
                         ),
                         "recommended_publish_at": iso_utc,
                         "publish_slot_pkt": slot_pkt,
@@ -252,8 +271,10 @@ def notify_and_backup(
     else:
         job_record = {
             "job_id": f"job-{date_val}{opt_tag}-{uuid.uuid4().hex[:6]}",
+            "format": "short",
             "date": date_val,
             "batch_id": batch_id,
+            "idea_id": idea_id,
             "option_number": option_num,
             "created_at_utc": now_utc().isoformat(),
             "updated_at_utc": now_utc().isoformat(),
@@ -267,16 +288,18 @@ def notify_and_backup(
             "tags": plan.get("youtube_tags", []),
             "topic_category": plan.get("topic_category", "everyday_science"),
             "hook_style": plan.get("hook_style", "shocking_question"),
+            "engagement_comment": plan.get("engagement_comment", ""),
+            "alt_titles": plan.get("alt_titles", []),
             "target_duration_sec": int(
                 qa_report.get("checks", {}).get("duration_sec", {}).get("value")
-                or plan.get("target_duration_sec", 38)
+                or plan.get("target_duration_sec", 34)
             ),
             "recommended_publish_at": iso_utc,
             "publish_slot_pkt": slot_pkt,
-            "email_subject": subject,
-            "email_message_id": msg_id,
+            "email_subject": stored_email_subject,
+            "email_message_id": reply_references or msg_id,
             "latest_bot_message_id": msg_id,
-            "processed_reply_message_ids": [],
+            "processed_reply_message_ids": [reply_in_reply_to] if reply_in_reply_to else [],
             "revision_count": 0,
             "youtube_video_id": None,
             "youtube_url": None,

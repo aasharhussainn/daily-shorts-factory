@@ -32,10 +32,12 @@ GOOGLE_SCOPES = [
     "https://www.googleapis.com/auth/yt-analytics.readonly",
 ]
 
-# Candidate evening PKT publish slots for Exploration & 80/20 Optimization
-CANDIDATE_PKT_SLOTS = ["18:00", "20:00", "22:00", "23:30"]
-# Spaced daily PKT slots when publishing multiple picked Shorts in one day
-BATCH_SPACED_PKT_SLOTS = ["12:00", "18:00", "22:00", "20:00", "23:30", "15:00"]
+# Candidate evening PKT publish slots for Shorts (Exploration & Peak Active-Viewer Optimization)
+CANDIDATE_PKT_SLOTS = ["20:00", "22:00", "18:00", "23:30"]
+# Spaced daily PKT slots when publishing multiple picked Shorts in one day (peak evening first!)
+BATCH_SPACED_PKT_SLOTS = ["20:00", "22:00", "18:00", "23:30", "15:00", "12:00"]
+# Prime evening PKT slots for 14-17 min long-form documentaries (when viewers sit down to watch longer videos)
+LONGFORM_PEAK_PKT_SLOTS = ["21:00", "19:00", "22:30", "17:00"]
 
 
 def now_utc() -> datetime:
@@ -74,32 +76,86 @@ def compute_next_publish_at_utc(slot_pkt: str, min_lead_minutes: int = 20) -> tu
     return iso_utc, human_pkt
 
 
+def pick_next_peak_slot_utc(
+    ranked_slots_pkt: list[str] | None = None,
+    already_scheduled_isos: list[str] | None = None,
+    min_lead_minutes: int = 20,
+    min_gap_minutes: int = 75,
+) -> tuple[str, str, str]:
+    """Pick the highest-ranked active-viewer PKT slot that won't collide with already-scheduled videos.
+
+    Checks today (and tomorrow if today's slots have passed) in priority order of `ranked_slots_pkt`,
+    returning (slot_pkt, iso_utc, human_pkt).
+    """
+    slots = [s for s in (ranked_slots_pkt or CANDIDATE_PKT_SLOTS) if ":" in str(s)]
+    if not slots:
+        slots = list(CANDIDATE_PKT_SLOTS)
+
+    booked_dts: list[datetime] = []
+    for ts in already_scheduled_isos or []:
+        if not ts:
+            continue
+        try:
+            booked_dts.append(datetime.fromisoformat(str(ts).replace("Z", "+00:00")))
+        except Exception:
+            pass
+
+    current_pkt = now_pkt()
+    earliest_pkt = current_pkt + timedelta(minutes=min_lead_minutes)
+
+    def _is_free(cand_utc: datetime) -> bool:
+        for bdt in booked_dts:
+            if abs((cand_utc - bdt).total_seconds()) < min_gap_minutes * 60:
+                return False
+        return True
+
+    # Try day_offset 0 (today) first across ranked peak slots, then day_offset 1 (tomorrow), then 2
+    for day_offset in (0, 1, 2):
+        base_day = current_pkt + timedelta(days=day_offset)
+        for slot in slots:
+            try:
+                hour, minute = [int(x) for x in slot.strip().split(":")]
+            except Exception:
+                continue
+            cand_pkt = base_day.replace(hour=hour, minute=minute, second=0, microsecond=0)
+            if cand_pkt <= earliest_pkt:
+                continue
+            cand_utc = cand_pkt.astimezone(timezone.utc)
+            if _is_free(cand_utc):
+                return (
+                    slot,
+                    cand_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    cand_pkt.strftime("%Y-%m-%d %I:%M %p PKT"),
+                )
+
+    # Fallback: next occurrence of top-ranked slot
+    iso_utc, human_pkt = compute_next_publish_at_utc(slots[0], min_lead_minutes=min_lead_minutes)
+    return slots[0], iso_utc, human_pkt
+
+
 def compute_spaced_publish_slots_utc(
     count: int,
-    primary_slot_pkt: str = "18:00",
+    primary_slot_pkt: str = "20:00",
     min_lead_minutes: int = 15,
+    ranked_slots_pkt: list[str] | None = None,
+    already_scheduled_isos: list[str] | None = None,
 ) -> list[tuple[str, str, str]]:
-    """Return list of (slot_pkt, iso_utc, human_pkt) spaced across PKT slots.
+    """Return list of (slot_pkt, iso_utc, human_pkt) prioritized by peak active-viewer hours without collisions."""
+    ordered_slots: list[str] = []
+    for s in [primary_slot_pkt, *(ranked_slots_pkt or []), *BATCH_SPACED_PKT_SLOTS]:
+        if s and s not in ordered_slots:
+            ordered_slots.append(s)
 
-    For 1 video: uses primary_slot_pkt.
-    For 2+ videos: spaces across 12:00, 18:00, 22:00 PKT (and remaining evening slots if >3),
-    sorted chronologically so YouTube releases them evenly across the day.
-    """
-    if count <= 1:
-        iso_utc, human_pkt = compute_next_publish_at_utc(primary_slot_pkt, min_lead_minutes)
-        return [(primary_slot_pkt, iso_utc, human_pkt)]
-
-    if count == 2:
-        chosen_slots = [primary_slot_pkt, "22:00" if primary_slot_pkt != "22:00" else "18:00"]
-    else:
-        chosen_slots = list(BATCH_SPACED_PKT_SLOTS[:count])
-        if primary_slot_pkt not in chosen_slots and chosen_slots:
-            chosen_slots[-1] = primary_slot_pkt
-
+    booked = list(already_scheduled_isos or [])
     results: list[tuple[str, str, str]] = []
-    for s in chosen_slots[:count]:
-        iso_utc, human_pkt = compute_next_publish_at_utc(s, min_lead_minutes)
-        results.append((s, iso_utc, human_pkt))
+    for _ in range(max(1, count)):
+        slot, iso_utc, human_pkt = pick_next_peak_slot_utc(
+            ranked_slots_pkt=ordered_slots,
+            already_scheduled_isos=booked,
+            min_lead_minutes=min_lead_minutes,
+        )
+        results.append((slot, iso_utc, human_pkt))
+        booked.append(iso_utc)
 
     results.sort(key=lambda item: item[1])
     return results
@@ -108,3 +164,4 @@ def compute_spaced_publish_slots_utc(
 def env_str(name: str, default: str = "") -> str:
     val = os.getenv(name)
     return val.strip() if val is not None and val.strip() != "" else default
+

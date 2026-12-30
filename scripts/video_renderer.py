@@ -721,9 +721,11 @@ def _draw_subscribe_cta_pill(
 
 
 # ---------------------------------------------------------------------------
-# Auto-Generated Topic Cover Frame (Frame 0 / First 0.4s + cover.jpg export)
+# Auto-Generated Topic Cover Frame (0.0-0.45s solid + 0.45-1.85s baked-in title overlay + cover.jpg)
 # ---------------------------------------------------------------------------
-COVER_DURATION_SEC = 0.40
+COVER_DURATION_SEC = 0.45
+COVER_OVERLAY_HOLD_SEC = 1.85     # Keeps baked-in topic title visible for first 1.5-2.0s as thumbnail fallback
+COVER_OVERLAY_FADE_START = 1.55   # Smooth fade-out between 1.55s and 1.85s
 COVER_GOLD_RGB = (245, 158, 11)   # Warm gold/amber (#F59E0B)
 COVER_YELLOW_RGB = (255, 214, 10) # Bright yellow (#FFD60A)
 
@@ -845,22 +847,16 @@ def _select_strongest_cover_bg(
     return base
 
 
-def build_topic_cover_frame(
-    plan: dict[str, Any],
-    scene_media: dict[int, dict[str, Any]],
-    prepared_bg: dict[int, dict[str, Any]],
-) -> Image.Image:
-    """Build a sharp 1080x1920 Topic Cover Frame strictly inside Shorts & Reels center safe zone.
+def _build_cover_typography_overlay(plan: dict[str, Any]) -> Image.Image:
+    """Render transparent RGBA Topic Cover Typography strictly inside Shorts & Reels safe zone.
 
     Safe zone boundaries enforced:
       - Top 15% avoided:    y >= 288  (uses y >= 340)
       - Bottom 30% avoided: y <= 1344 (uses y <= 1260)
       - Right 15% avoided:  x <= 918  (uses x in [76 .. 904], width = 828px)
     """
-    bg = _select_strongest_cover_bg(scene_media, prepared_bg)
-    canvas = bg.convert("RGBA")
-    canvas.alpha_composite(_build_cover_vignette())
-    draw = ImageDraw.Draw(canvas)
+    overlay = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
 
     safe_left = 76
     safe_right = 904  # Strictly clears right 15% (x=918) for YT Shorts & IG Reels buttons!
@@ -977,6 +973,32 @@ def build_topic_cover_frame(
         fill=(COVER_YELLOW_RGB[0], COVER_YELLOW_RGB[1], COVER_YELLOW_RGB[2], 255),
     )
 
+    return overlay
+
+
+def _fade_rgba_overlay(overlay: Image.Image, opacity: float) -> Image.Image:
+    """Scale alpha channel of an RGBA overlay cleanly for smooth fade-out transitions."""
+    if opacity >= 0.995:
+        return overlay
+    out = overlay.copy()
+    a = out.getchannel("A")
+    a = a.point(lambda px: int(px * max(0.0, min(1.0, opacity))))
+    out.putalpha(a)
+    return out
+
+
+def build_topic_cover_frame(
+    plan: dict[str, Any],
+    scene_media: dict[int, dict[str, Any]],
+    prepared_bg: dict[int, dict[str, Any]],
+    typography_overlay: Image.Image | None = None,
+) -> Image.Image:
+    """Build a sharp 1080x1920 Topic Cover Frame strictly inside Shorts & Reels center safe zone."""
+    bg = _select_strongest_cover_bg(scene_media, prepared_bg)
+    canvas = bg.convert("RGBA")
+    canvas.alpha_composite(_build_cover_vignette())
+    typo = typography_overlay if typography_overlay is not None else _build_cover_typography_overlay(plan)
+    canvas.alpha_composite(typo)
     return canvas.convert("RGB")
 
 
@@ -992,7 +1014,9 @@ def render_video(
 ) -> tuple[Path, Path]:
     """Render full 1080×1920 @ 30fps editorial video + export cover.jpg.
 
-    Frame 0 through 0.40s is the immediately bright, zero-fade-from-black Topic Cover Frame.
+    Frame 0 through 0.45s is the immediately bright, zero-fade-from-black Topic Cover Frame,
+    and the baked-in topic title overlay remains visible through 1.85s over live moving visuals
+    as a rock-solid YouTube Shorts / Reels thumbnail fallback.
     Returns (output_mp4, cover_jpg).
     """
     output_mp4.parent.mkdir(parents=True, exist_ok=True)
@@ -1018,13 +1042,14 @@ def render_video(
                 continue
         prepared_bg[sid] = {"type": "image", "image": _prepare_ken_burns_image(mpath)}
 
-    # Build & export exact Topic Cover Frame (frame 0 -> 0.40s) + cover.jpg
-    cover_img = build_topic_cover_frame(plan, scene_media, prepared_bg)
-    cover_img.save(cover_jpg, format="JPEG", quality=94, optimize=True)
+    # Build & export exact Topic Cover Frame (frame 0 -> 0.45s) + persistent title overlay (0.45s -> 1.85s) + cover.jpg
+    cover_typo_overlay = _build_cover_typography_overlay(plan)
+    cover_img = build_topic_cover_frame(plan, scene_media, prepared_bg, typography_overlay=cover_typo_overlay)
+    cover_img.save(cover_jpg, format="JPEG", quality=92, optimize=True)
     # Also save a standard `cover.jpg` copy in the same render folder for convenience
     canonical_cover = output_mp4.parent / "cover.jpg"
     if canonical_cover != cover_jpg:
-        cover_img.save(canonical_cover, format="JPEG", quality=94, optimize=True)
+        cover_img.save(canonical_cover, format="JPEG", quality=92, optimize=True)
     cover_bytes = cover_img.tobytes()
     print(f"[render] Exported Topic Cover Frame -> {cover_jpg}")
 
@@ -1070,11 +1095,11 @@ def render_video(
     proc = subprocess.Popen(ffmpeg_cmd, stdin=subprocess.PIPE)
     assert proc.stdin is not None
 
-    cover_frames = int(round(COVER_DURATION_SEC * FPS))  # 12 frames = 0.40s
+    cover_frames = int(round(COVER_DURATION_SEC * FPS))  # 14 frames = 0.45s
 
     try:
         for frame_idx in range(total_frames):
-            # First 0.40s (frames 0..11): Immediately bright Topic Cover Frame (ZERO fade-from-black!)
+            # First 0.45s (frames 0..13): Immediately bright Topic Cover Frame (ZERO fade-from-black!)
             if frame_idx < cover_frames:
                 proc.stdin.write(cover_bytes)
                 continue
@@ -1106,21 +1131,34 @@ def render_video(
             # 2. Editorial dark scrim / vignette
             canvas.alpha_composite(vignette)
 
-            # 3. Interactive Scene Template
-            tmpl = str(scene.get("template") or "broll_headline")
-            td = scene.get("template_data") or {}
-            if tmpl == "news_clipping":
-                _draw_news_clipping(canvas, td, accent, local_t)
-            elif tmpl == "stat_counter":
-                _draw_stat_counter(canvas, td, accent, local_t)
-            elif tmpl == "comparison_split":
-                _draw_comparison_split(canvas, td, accent, local_t)
-            elif tmpl == "timeline_map":
-                _draw_timeline_map(canvas, td, accent, local_t)
-            elif tmpl == "fact_callout":
-                _draw_fact_callout(canvas, td, accent, local_t)
+            # 3. Baked-in Topic Cover Title Overlay (0.45s -> 1.85s) OR Interactive Scene Template
+            # Keeping the topic title cleanly visible for the first 1.85s guarantees an attractive
+            # Shorts cover even if YouTube auto-samples a frame between 0.5s and 1.8s.
+            if t < COVER_OVERLAY_HOLD_SEC:
+                if t <= COVER_OVERLAY_FADE_START:
+                    canvas.alpha_composite(cover_typo_overlay)
+                else:
+                    fade_alpha = max(
+                        0.0,
+                        1.0 - (t - COVER_OVERLAY_FADE_START) / (COVER_OVERLAY_HOLD_SEC - COVER_OVERLAY_FADE_START),
+                    )
+                    canvas.alpha_composite(_fade_rgba_overlay(cover_typo_overlay, fade_alpha))
             else:
-                _draw_broll_headline(canvas, td, accent, local_t)
+                tmpl_local_t = max(0.0, t - COVER_OVERLAY_HOLD_SEC) if sid == 1 else local_t
+                tmpl = str(scene.get("template") or "broll_headline")
+                td = scene.get("template_data") or {}
+                if tmpl == "news_clipping":
+                    _draw_news_clipping(canvas, td, accent, tmpl_local_t)
+                elif tmpl == "stat_counter":
+                    _draw_stat_counter(canvas, td, accent, tmpl_local_t)
+                elif tmpl == "comparison_split":
+                    _draw_comparison_split(canvas, td, accent, tmpl_local_t)
+                elif tmpl == "timeline_map":
+                    _draw_timeline_map(canvas, td, accent, tmpl_local_t)
+                elif tmpl == "fact_callout":
+                    _draw_fact_callout(canvas, td, accent, tmpl_local_t)
+                else:
+                    _draw_broll_headline(canvas, td, accent, tmpl_local_t)
 
             # 4. Safe-zone Word-by-Word Karaoke Captions
             _draw_karaoke_captions(canvas, caption_chunks, t, accent)

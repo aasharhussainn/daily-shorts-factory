@@ -736,85 +736,96 @@ def _mock_six_longform_options() -> list[dict[str, Any]]:
     ]
 
 
-def format_pitch_email(date_str: str, batch: dict[str, Any], memory: dict[str, Any]) -> str:
-    """Render ONE clean mobile-readable email with 6 Shorts + 6 Long-Form 14-17 Min Documentary options."""
-    options = batch.get("options", [])
-    short_blocks: list[str] = []
-    for opt in options:
-        num = opt["option_number"]
-        parts = opt.get("parts") or {}
-        full_script = " ".join(
-            str(parts.get(k) or "").strip()
-            for k in ("01_hook", "02_setup_mystery", "03_twist_explanation", "04_cta")
-            if str(parts.get(k) or "").strip()
-        )
-        if not full_script:
-            full_script = " ".join(str(s.get("narration") or "").strip() for s in opt.get("scenes", []))
-        hashtags_str = " ".join(opt.get("youtube_hashtags") or [])
-        short_blocks.append(
-            f"------------------------------------------------------------\n"
-            f"SHORT #{num} — {opt.get('sub_niche_label', opt.get('topic_category'))}\n"
-            f"------------------------------------------------------------\n"
-            f"Title:       {opt.get('youtube_title', '')}\n"
-            f"Cover Hook:  {opt.get('cover_hook', '')} (gold: {opt.get('cover_highlight_word', '')})\n"
-            f"1-Line Hook: {opt.get('one_line_hook', '')}\n"
-            f"Hashtags:    {hashtags_str}\n\n"
-            f"Full 30-Second Script:\n"
-            f"{full_script}\n"
-        )
+def format_short_idea_email(
+    date_str: str,
+    opt: dict[str, Any],
+    memory: dict[str, Any],
+) -> tuple[str, str]:
+    """Build a clean, standalone Gmail thread for ONE Short/Reel idea."""
+    num = int(opt["option_number"])
+    title = str(opt.get("youtube_title") or f"Daily Short #{num} #Shorts").strip()
+    clean_subj_title = title.replace("#Shorts", "").replace("#shorts", "").strip()[:75]
+    subject = f"[Short #{num} · {date_str}] {clean_subj_title}"
 
-    long_options = batch.get("longform_options", [])
-    long_blocks: list[str] = []
-    for lopt in long_options:
-        num = lopt["option_number"]
-        ch_prev = " -> ".join(lopt.get("chapter_preview") or [])
-        long_blocks.append(
-            f"------------------------------------------------------------\n"
-            f"LONG VIDEO L{num} (14–17 Min 16:9) — {lopt.get('sub_niche_label', lopt.get('topic_category'))}\n"
-            f"------------------------------------------------------------\n"
-            f"Title:          {lopt.get('title', '')}\n"
-            f"Thumbnail Hook: {lopt.get('thumbnail_hook', '')}\n"
-            f"1-Line Hook:    {lopt.get('one_line_hook', '')}\n"
-            f"Chapters:       {ch_prev}\n"
-        )
+    parts = opt.get("parts") or {}
+    full_script = " ".join(
+        str(parts.get(k) or "").strip()
+        for k in ("01_hook", "02_setup_mystery", "03_twist_explanation", "04_cta")
+        if str(parts.get(k) or "").strip()
+    )
+    if not full_script:
+        full_script = " ".join(str(s.get("narration") or "").strip() for s in opt.get("scenes", []))
+    hashtags_str = " ".join(opt.get("youtube_hashtags") or [])
+    alt_titles = opt.get("alt_titles") or []
+    alt_block = f"A/B Alt Titles: {' | '.join(alt_titles)}\n" if alt_titles else ""
+    peak_slots = memory.get("ranked_peak_slots_pkt") or [memory.get("optimal_publish_hour_pkt", "20:00"), "22:00", "18:00"]
+    peak_str = ", ".join(peak_slots[:3])
 
-    return f"""Good morning! Here are today's 6 SHORTS + 6 LONG-FORM (14–17 Min) YouTube Documentary pitches for {date_str}.
-All visuals pull free real Wikipedia & Wikimedia Commons documentary photos with zero paid tools!
+    body = f"""SHORT / REEL IDEA #{num} ({opt.get('sub_niche_label', opt.get('topic_category'))})
 
-============================================================
-HOW TO REPLY (YOU CAN COMBINE SHORTS + LONG VIDEOS ON SEPARATE LINES!)
-============================================================
-SHORTS (9:16 + auto Topic Cover Frame & cover.jpg):
-  - PICK 1, 3, 5      -> Render & auto-schedule spaced across PKT slots (12 PM, 6 PM, 10 PM PKT)
-  - PICK NOW 2, 4     -> Render & publish immediately
-  - PREVIEW 1, 2      -> Render & email MP4s + cover.jpg thumbnails before uploading
+Title:       {title}
+{alt_block}Cover Hook:  {opt.get('cover_hook', '')} (gold accent: {opt.get('cover_highlight_word', '')})
+1-Line Hook: {opt.get('one_line_hook', '')}
+Hashtags:    {hashtags_str}
 
-LONG-FORM 14–17 MIN DOCUMENTARIES (16:9 1080p + Wikipedia photos + music/SFX + 1280x720 thumbnail.jpg):
-  - LONG 1, 4         -> Produce BOTH full 14–17 min videos & auto-schedule at 5:00 PM & 9:00 PM PKT
-  - LONG NOW 2        -> Produce & publish immediately on YouTube
-  - LONG PREVIEW 1    -> Produce & email Drive video link + thumbnail.jpg before uploading
-  - LONG CUSTOM: <any topic>         -> Produce a full 14–17 min video on YOUR exact topic (scheduled)
-  - LONG CUSTOM NOW: <any topic>     -> Produce YOUR custom topic & publish immediately
-  - LONG CUSTOM PREVIEW: <any topic> -> Produce YOUR custom topic & send Drive preview first
+------------------------------------------------------------
+FULL 30-SECOND SCRIPT
+------------------------------------------------------------
+{full_script}
 
-(Pro tip for free YouTube daily quota: up to 2 Long Videos + 3 Shorts per day fits 100% free!)
+------------------------------------------------------------
+HOW TO REPLY RIGHT HERE IN THIS CHAT
+------------------------------------------------------------
+  • YES              -> Render, attach custom cover thumbnail & auto-schedule at your peak active-viewer hour ({peak_str} PKT)
+  • NOW              -> Render & publish IMMEDIATELY on YouTube
+  • PREVIEW          -> Render & send MP4 + cover.jpg right here for review first
+  • EDIT: <changes>  -> Rewrite this Short with your feedback & send preview
+  • SKIP             -> Dismiss this idea
 
-Analytics Mode: {memory.get('mode', 'exploration')} | Top Topics: {', '.join(memory.get('top_topics', []))} | Primary PKT Slot: {memory.get('optimal_publish_hour_pkt', '18:00')} PKT
-
-============================================================
-SECTION A — 6 YOUTUBE SHORTS OPTIONS (Reply: PICK / PICK NOW / PREVIEW)
-============================================================
-{"".join(short_blocks)}
-============================================================
-SECTION B — 6 LONG-FORM 14–17 MIN DOCUMENTARIES (Reply: LONG / LONG NOW / LONG PREVIEW / LONG CUSTOM:)
-============================================================
-{"".join(long_blocks)}
-============================================================
-EXAMPLE COMBINED REPLY
-============================================================
-PICK 1, 3, 5
-LONG 2, 4
+(Daily limit: max 3 Shorts + 2 Long Videos OR 4 Shorts + 1 Long Video per day — Long Videos always get priority!)
 """
+    return subject, body
+
+
+def format_long_idea_email(
+    date_str: str,
+    lopt: dict[str, Any],
+    memory: dict[str, Any],
+) -> tuple[str, str]:
+    """Build a clean, standalone Gmail thread for ONE 14-17 Min 16:9 Documentary idea."""
+    num = int(lopt["option_number"])
+    title = str(lopt.get("title") or f"Documentary #{num}").strip()
+    subject = f"[Long #{num} · {date_str}] {title[:75]}"
+
+    chapters = lopt.get("chapter_preview") or []
+    ch_lines = "\n".join(f"  {i + 1}. {c}" for i, c in enumerate(chapters))
+    peak_long = memory.get("ranked_longform_slots_pkt") or ["21:00", "19:00"]
+    peak_str = " / ".join(peak_long[:2])
+
+    body = f"""LONG-FORM 14–17 MIN DOCUMENTARY IDEA #{num} ({lopt.get('sub_niche_label', lopt.get('topic_category'))})
+Format: 16:9 1080p HD · Real Free Wikipedia Photos · Music & SFX · 1280x720 Custom Thumbnail
+
+Title:          {title}
+Thumbnail Hook: {lopt.get('thumbnail_hook', '')}
+1-Line Hook:    {lopt.get('one_line_hook', '')}
+
+------------------------------------------------------------
+7-CHAPTER STORYLINE PREVIEW
+------------------------------------------------------------
+{ch_lines}
+
+------------------------------------------------------------
+HOW TO REPLY RIGHT HERE IN THIS CHAT
+------------------------------------------------------------
+  • YES                   -> Produce full 14–17 min documentary & auto-schedule at your peak active-viewer hour ({peak_str} PKT)
+  • NOW                   -> Produce & publish IMMEDIATELY on YouTube
+  • PREVIEW               -> Produce & send Google Drive streaming link + thumbnail.jpg here first
+  • CUSTOM: <your topic>  -> Replace this topic with ANY custom documentary idea you want!
+  • SKIP                  -> Dismiss this idea
+
+(Daily limit: max 2 Long Videos + 3 Shorts OR 1 Long Video + 4 Shorts per day — Long Videos always run FIRST!)
+"""
+    return subject, body
 
 
 def generate_daily_batch(
@@ -822,9 +833,9 @@ def generate_daily_batch(
     mock: bool = False,
     memory_override: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Generate 6 Shorts + 6 Long-Form 14-17 min pitches, save batches/YYYY-MM-DD.json, and send ONE email."""
+    """Generate 6 Shorts + 6 Long-Form 14-17 min pitches, save batches/YYYY-MM-DD.json, and send 12 separate Gmail threads."""
     from scripts.drive_client import backup_batch_file, backup_state_files
-    from scripts.gmail_client import send_email
+    from scripts.gmail_client import send_emails_batch
 
     date_val = date_str or today_pkt_str()
     day_dir = get_day_dir(date_val)
@@ -899,12 +910,14 @@ def generate_daily_batch(
 
     batch_id = f"batch-{date_val}-{uuid.uuid4().hex[:6]}"
     batch_payload = {
-        "schema_version": 3,
+        "schema_version": 4,
         "batch_id": batch_id,
         "date": date_val,
         "generated_at_utc": now_utc().isoformat(),
         "mode": memory.get("mode", "exploration"),
-        "optimal_publish_hour_pkt": memory.get("optimal_publish_hour_pkt", "18:00"),
+        "optimal_publish_hour_pkt": memory.get("optimal_publish_hour_pkt", "20:00"),
+        "ranked_peak_slots_pkt": memory.get("ranked_peak_slots_pkt", ["20:00", "22:00", "18:00", "23:30"]),
+        "ranked_longform_slots_pkt": memory.get("ranked_longform_slots_pkt", ["21:00", "19:00", "22:30", "17:00"]),
         "option_count": len(options),
         "options": options,
         "longform_option_count": len(longform_options),
@@ -913,46 +926,90 @@ def generate_daily_batch(
     write_json(batch_path, batch_payload)
     print(f"[batch] Saved 6 Shorts + 6 Long-Form batch -> {batch_path}")
 
-    subject = f"[Daily Pitch {date_val}] 6 Shorts + 6 Long Videos — Pick Yours"
-    body = format_pitch_email(date_val, batch_payload, memory)
+    # Build 12 completely separate Gmail threads (6 Shorts + 6 Long Videos) so each idea is its own chat in Gmail!
+    email_specs: list[dict[str, Any]] = []
+    meta_specs: list[dict[str, Any]] = []
+
+    # Send Shorts first so Long Videos sit right at the top of Gmail Inbox (or cleanly interleaved by timestamp)
+    for opt in options:
+        subj, body = format_short_idea_email(date_val, opt, memory)
+        email_specs.append({"subject": subj, "body_text": body})
+        meta_specs.append(
+            {
+                "format": "short",
+                "option_number": int(opt["option_number"]),
+                "title": str(opt.get("youtube_title") or ""),
+                "topic": str(opt.get("youtube_title") or ""),
+                "topic_category": str(opt.get("topic_category") or "everyday_science"),
+                "subject": subj,
+            }
+        )
+
+    for lopt in longform_options:
+        subj, body = format_long_idea_email(date_val, lopt, memory)
+        email_specs.append({"subject": subj, "body_text": body})
+        meta_specs.append(
+            {
+                "format": "longform",
+                "option_number": int(lopt["option_number"]),
+                "title": str(lopt.get("title") or ""),
+                "topic": str(lopt.get("topic") or lopt.get("title") or ""),
+                "topic_category": str(lopt.get("topic_category") or "geopolitics_world"),
+                "subject": subj,
+            }
+        )
 
     if mock:
-        preview_path = day_dir / "mock_pitch_email.txt"
-        preview_path.write_text(f"Subject: {subject}\n\n{body}", encoding="utf-8")
-        print(f"[batch] Mock pitch email written -> {preview_path}")
+        preview_path = day_dir / "mock_idea_emails.txt"
+        chunks = [
+            f"================ THREAD {i + 1}/12 ================\nSubject: {s['subject']}\n\n{s['body_text']}"
+            for i, s in enumerate(email_specs)
+        ]
+        preview_path.write_text("\n\n".join(chunks), encoding="utf-8")
+        print(f"[batch] Mock 12 separate Gmail threads written -> {preview_path}")
         return {
             "batch_id": batch_id,
             "date": date_val,
             "batch_file": str(batch_path.relative_to(batch_path.parents[1])),
             "batch_path": str(batch_path),
-            "email_subject": subject,
-            "email_message_id": f"<mock-pitch-{date_val}@daily-shorts-factory.local>",
+            "idea_thread_count": len(email_specs),
             "options": options,
             "longform_options": longform_options,
             "mock": True,
         }
 
-    # Live: Send ONE summary pitch email & register batch in state/jobs.json
-    msg_id = send_email(subject=subject, body_text=body)
+    # Live: Send all 12 separate Gmail threads over one fast SMTP session & register each in state/jobs.json
+    sent_msg_ids = send_emails_batch(email_specs, delay_between_sec=0.45)
 
     jobs_state = load_jobs()
-    batch_record = {
-        "batch_id": batch_id,
-        "date": date_val,
-        "created_at_utc": now_utc().isoformat(),
-        "updated_at_utc": now_utc().isoformat(),
-        "status": "AWAITING_PICK",
-        "batch_file": f"batches/{date_val}.json",
-        "email_subject": subject,
-        "email_message_id": msg_id,
-        "latest_bot_message_id": msg_id,
-        "processed_reply_message_ids": [],
-        "handled_options": {},
-        "handled_longform_options": {},
-    }
-    batches = jobs_state.get("batches", [])
-    batches.append(batch_record)
-    jobs_state["batches"] = batches
+    idea_threads = jobs_state.get("idea_threads", [])
+    now_iso = now_utc().isoformat()
+    created_threads: list[dict[str, Any]] = []
+
+    for meta, mid in zip(meta_specs, sent_msg_ids):
+        kind_tag = "long" if meta["format"] == "longform" else "short"
+        th_rec = {
+            "idea_id": f"idea-{date_val}-{kind_tag}-{meta['option_number']}-{uuid.uuid4().hex[:6]}",
+            "batch_id": batch_id,
+            "batch_file": f"batches/{date_val}.json",
+            "date": date_val,
+            "format": meta["format"],
+            "option_number": meta["option_number"],
+            "title": meta["title"],
+            "topic": meta["topic"],
+            "topic_category": meta["topic_category"],
+            "status": "AWAITING_ACTION",
+            "email_subject": meta["subject"],
+            "email_message_id": mid,
+            "latest_bot_message_id": mid,
+            "processed_reply_message_ids": [],
+            "created_at_utc": now_iso,
+            "updated_at_utc": now_iso,
+        }
+        idea_threads.append(th_rec)
+        created_threads.append(th_rec)
+
+    jobs_state["idea_threads"] = idea_threads
     save_jobs(jobs_state)
 
     try:
@@ -961,12 +1018,21 @@ def generate_daily_batch(
     except Exception as exc:
         print(f"[batch] Non-fatal Google Drive backup warning: {exc}")
 
-    print(f"[batch] Registered batch {batch_id} as AWAITING_PICK and sent 6 Shorts + 6 Long Videos pitch email.")
-    return batch_record
+    print(
+        f"[batch] Sent {len(created_threads)} separate Gmail idea threads (6 Shorts + 6 Long Videos) "
+        f"for batch {batch_id}!"
+    )
+    return {
+        "batch_id": batch_id,
+        "date": date_val,
+        "batch_file": f"batches/{date_val}.json",
+        "idea_thread_count": len(created_threads),
+        "idea_threads": created_threads,
+    }
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Stage 1: Generate 6 Shorts + 6 Long Videos daily pitch batch.")
+    parser = argparse.ArgumentParser(description="Stage 1: Generate 6 Shorts + 6 Long Videos as separate Gmail idea threads.")
     parser.add_argument("--date", default=None)
     parser.add_argument("--mock", action="store_true")
     args = parser.parse_args()
@@ -975,3 +1041,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

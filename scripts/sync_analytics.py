@@ -13,7 +13,7 @@ from collections import defaultdict
 from datetime import timedelta
 from typing import Any
 
-from scripts.core.config import CANDIDATE_PKT_SLOTS, now_utc
+from scripts.core.config import CANDIDATE_PKT_SLOTS, LONGFORM_PEAK_PKT_SLOTS, now_utc
 from scripts.core.google_auth import (
     build_youtube_analytics_service,
     build_youtube_service,
@@ -26,6 +26,35 @@ from scripts.core.state_store import (
     save_analytics_history,
     save_performance_memory,
 )
+
+WESTERN_COUNTRIES = {"US", "CA", "GB", "UK", "AU", "NZ", "DE", "FR", "NL", "IE"}
+SOUTH_ASIA_GULF_COUNTRIES = {"PK", "IN", "BD", "AE", "SA", "QA", "OM", "KW", "NP", "LK"}
+
+
+def _audience_baseline_slots(country_shares: dict[str, float]) -> tuple[list[str], list[str], str]:
+    """Return (short_slots_pkt, longform_slots_pkt, audience_label) tuned to where viewers actually live."""
+    west_share = sum(v for k, v in country_shares.items() if k in WESTERN_COUNTRIES)
+    south_asia_share = sum(v for k, v in country_shares.items() if k in SOUTH_ASIA_GULF_COUNTRIES)
+
+    if west_share >= 0.42:
+        # Western afternoon/evening (11 AM - 7 PM US EST / 4 PM - 11 PM UK) overlaps 21:00 - 23:30 PKT
+        return (
+            ["22:00", "23:30", "20:00", "18:00"],
+            ["21:30", "23:00", "19:30", "17:30"],
+            f"US/UK/Global audience ({int(west_share * 100)}% Western share -> late-evening PKT peak)",
+        )
+    if south_asia_share >= 0.35 or not country_shares:
+        # Pakistan / India / Gulf prime evening scroll & dinner watch hours
+        return (
+            ["20:00", "22:00", "18:00", "23:30"],
+            ["21:00", "19:00", "22:30", "17:00"],
+            "PK/South Asia evening prime-time (6 PM – 11:30 PM PKT)",
+        )
+    return (
+        ["20:00", "22:00", "23:30", "18:00"],
+        ["21:00", "22:30", "19:00", "17:00"],
+        "Mixed global audience (8 PM – 11:30 PM PKT peak)",
+    )
 
 
 def _score_video(v: dict[str, Any]) -> float:
@@ -46,7 +75,24 @@ def _compute_memory_from_history(
     videos: list[dict[str, Any]] = history.get("videos", [])
     threshold = int(prev_memory.get("exploration_threshold_videos", 15))
     published_count = len(videos)
-    slots = prev_memory.get("candidate_slots_pkt", list(CANDIDATE_PKT_SLOTS))
+
+    # Audience geography shares (from channel-level analytics if available, else per-video counts)
+    country_shares: dict[str, float] = dict(history.get("channel_country_shares") or {})
+    if not country_shares:
+        c_views: dict[str, float] = defaultdict(float)
+        for v in videos:
+            tc = v.get("top_country")
+            if tc:
+                c_views[str(tc).upper()] += max(1.0, float(v.get("views", 1)))
+        total_cv = sum(c_views.values())
+        if total_cv > 0:
+            country_shares = {k: round(val / total_cv, 3) for k, val in sorted(c_views.items(), key=lambda kv: kv[1], reverse=True)[:8]}
+
+    base_short_slots, base_long_slots, audience_label = _audience_baseline_slots(country_shares)
+    slots = list(base_short_slots)
+    for s in prev_memory.get("candidate_slots_pkt", list(CANDIDATE_PKT_SLOTS)):
+        if s not in slots:
+            slots.append(s)
 
     slot_stats: dict[str, dict[str, Any]] = {}
     for slot in slots:
@@ -72,31 +118,41 @@ def _compute_memory_from_history(
                 "avg_retention_pct": 0.0,
             }
 
-    # Mode selection: Exploration (<15 videos) vs 80/20 Optimization (>=15 videos)
-    if published_count < threshold:
-        mode = "exploration"
-        # Pick the candidate slot with the fewest published videos (even rotation)
-        min_count = min(slot_stats[s]["videos"] for s in slots)
-        least_used = [s for s in slots if slot_stats[s]["videos"] == min_count]
-        next_idx = int(prev_memory.get("next_exploration_slot_index", 0)) % len(slots)
-        chosen_slot = least_used[0] if least_used else slots[next_idx]
-        optimal_slot = chosen_slot
-        next_idx = (slots.index(chosen_slot) + 1) % len(slots)
-        strategy_notes = (
-            f"Exploration Mode ({published_count}/{threshold} videos). "
-            f"Rotating evenly across evening PKT slots — today's slot: {optimal_slot} PKT."
-        )
-    else:
-        mode = "optimization_80_20"
+    # Rank slots by observed active-viewer velocity (falling back cleanly to audience prime-time order)
+    has_velocity_data = any(
+        slot_stats[s]["videos"] > 0 and (slot_stats[s]["avg_views_24h"] > 0 or slot_stats[s]["avg_views_1h"] > 0)
+        for s in slots
+    )
+    if has_velocity_data:
         ranked_slots = sorted(
             slots,
             key=lambda s: (
                 slot_stats[s]["avg_views_24h"] * 0.6
                 + slot_stats[s]["avg_views_1h"] * 3.0
-                + slot_stats[s]["avg_retention_pct"] * 15.0
+                + slot_stats[s]["avg_retention_pct"] * 15.0,
+                -base_short_slots.index(s) if s in base_short_slots else -99,
             ),
             reverse=True,
         )
+    else:
+        ranked_slots = list(base_short_slots)
+
+    # Mode selection: Exploration (<15 videos) vs 80/20 Optimization (>=15 videos)
+    if published_count < threshold:
+        mode = "exploration"
+        # Prefer peak active-viewer evening slots while still rotating evenly to gather velocity data
+        min_count = min(slot_stats[s]["videos"] for s in ranked_slots)
+        least_used = [s for s in ranked_slots if slot_stats[s]["videos"] == min_count]
+        next_idx = int(prev_memory.get("next_exploration_slot_index", 0)) % len(ranked_slots)
+        chosen_slot = least_used[0] if least_used else ranked_slots[next_idx]
+        optimal_slot = chosen_slot
+        next_idx = (ranked_slots.index(chosen_slot) + 1) % len(ranked_slots)
+        strategy_notes = (
+            f"Exploration Mode ({published_count}/{threshold} videos) — {audience_label}. "
+            f"Testing peak evening PKT slots; primary today: {optimal_slot} PKT."
+        )
+    else:
+        mode = "optimization_80_20"
         best_slot = ranked_slots[0]
         # 80% best slot, 20% exploration of other candidate slots
         if random.random() < 0.20 and len(ranked_slots) > 1:
@@ -104,12 +160,24 @@ def _compute_memory_from_history(
             slot_choice_reason = f"20% exploration test slot ({optimal_slot} PKT; leader is {best_slot} PKT)"
         else:
             optimal_slot = best_slot
-            slot_choice_reason = f"80% winning peak slot ({best_slot} PKT)"
-        next_idx = slots.index(optimal_slot)
+            slot_choice_reason = f"80% winning active-viewer slot ({best_slot} PKT)"
+        next_idx = ranked_slots.index(optimal_slot)
         strategy_notes = (
-            f"80/20 Optimization Mode ({published_count} videos analyzed). "
+            f"80/20 Optimization Mode ({published_count} videos analyzed) — {audience_label}. "
             f"Using {slot_choice_reason}."
         )
+
+    # Build final ranked peak list putting optimal_slot first while keeping all peak active-viewer slots
+    ranked_peak_shorts = [optimal_slot] + [s for s in ranked_slots if s != optimal_slot]
+    ranked_peak_longform = list(base_long_slots)
+    for ls in LONGFORM_PEAK_PKT_SLOTS:
+        if ls not in ranked_peak_longform:
+            ranked_peak_longform.append(ls)
+
+    active_viewer_window_summary = (
+        f"Shorts peak: {', '.join(ranked_peak_shorts[:3])} PKT | "
+        f"Long Videos peak: {', '.join(ranked_peak_longform[:2])} PKT ({audience_label})"
+    )
 
     # Aggregate topic, hook style, duration, and country insights
     topic_scores: dict[str, list[float]] = defaultdict(list)
@@ -193,12 +261,12 @@ def _compute_memory_from_history(
         avoid_patterns.append(note)
     avoid_patterns = avoid_patterns[:3]
 
-    top_countries = [
+    top_countries = list(country_shares.keys())[:5] or [
         c for c, _ in sorted(country_counts.items(), key=lambda kv: kv[1], reverse=True)[:5]
     ]
 
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "last_synced_utc": now_utc().isoformat(),
         "published_video_count": published_count,
         "mode": mode,
@@ -206,6 +274,10 @@ def _compute_memory_from_history(
         "candidate_slots_pkt": slots,
         "next_exploration_slot_index": next_idx,
         "optimal_publish_hour_pkt": optimal_slot,
+        "ranked_peak_slots_pkt": ranked_peak_shorts,
+        "ranked_longform_slots_pkt": ranked_peak_longform,
+        "active_viewer_window_summary": active_viewer_window_summary,
+        "viewer_country_shares": country_shares,
         "slot_performance": slot_stats,
         "top_topics": top_topics,
         "top_hook_styles": top_hooks,
@@ -425,6 +497,32 @@ def sync_analytics(mock: bool = False) -> dict[str, Any]:
         except Exception:
             pass
 
+    # 4. Fetch channel-level 30-day viewer geography shares to auto-tune active-viewer upload hours
+    try:
+        ch_country_rep = (
+            yt_analytics.reports()
+            .query(
+                ids="channel==MINE",
+                startDate=start_date,
+                endDate=end_date,
+                metrics="views",
+                dimensions="country",
+                sort="-views",
+                maxResults=10,
+            )
+            .execute()
+        )
+        c_rows = ch_country_rep.get("rows", [])
+        total_c_views = sum(float(r[1]) for r in c_rows if len(r) >= 2)
+        if total_c_views > 0:
+            history["channel_country_shares"] = {
+                str(r[0]).upper(): round(float(r[1]) / total_c_views, 3)
+                for r in c_rows
+                if len(r) >= 2
+            }
+    except Exception as exc:
+        print(f"[stage-0] Channel-level country query skipped gracefully: {exc}")
+
     history["last_updated_utc"] = now_utc().isoformat()
     history["videos"] = list(video_index.values())
     save_analytics_history(history)
@@ -433,7 +531,7 @@ def sync_analytics(mock: bool = False) -> dict[str, Any]:
     save_performance_memory(memory)
     print(
         f"[stage-0] Analytics sync complete ({len(history['videos'])} videos). "
-        f"Mode={memory['mode']}, optimal_slot={memory['optimal_publish_hour_pkt']} PKT."
+        f"Mode={memory['mode']}, {memory.get('active_viewer_window_summary', '')}"
     )
     return {"memory": memory, "history": history, "mock": False}
 

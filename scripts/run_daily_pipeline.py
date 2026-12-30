@@ -84,7 +84,8 @@ def run_daily_pipeline(
     else:
         print(
             f"\n[pipeline] Stage 1 Pitch completed! Batch={batch_res.get('batch_id')} | "
-            f"File={batch_res.get('batch_file')} | Waiting for your PICK / PICK NOW / PREVIEW reply in Gmail."
+            f"File={batch_res.get('batch_file')} | Sent {batch_res.get('idea_thread_count', 12)} separate Gmail chats "
+            "(reply YES / NOW / PREVIEW / SKIP in any idea chat)."
         )
 
 
