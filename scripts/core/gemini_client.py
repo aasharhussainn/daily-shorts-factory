@@ -17,6 +17,10 @@ DEFAULT_PRIMARY_MODEL = "gemini-3.8-flash"
 DEFAULT_FALLBACK_MODEL = "gemini-3.5-flash-lite"
 SECONDARY_SAFE_FALLBACKS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"]
 
+# Process-wide circuit breaker: if a model exhausts retries (503/404/timeouts), demote it to the end
+# of the chain for the remainder of the process so subsequent calls don't waste minutes re-hitting it.
+_DEGRADED_MODELS: set[str] = set()
+
 
 class GeminiClient:
     """Zero-dependency-bloat REST client for Google AI Studio Gemini free tier."""
@@ -26,7 +30,7 @@ class GeminiClient:
         api_key: str | None = None,
         primary_model: str | None = None,
         fallback_model: str | None = None,
-        max_retries_per_model: int = 4,
+        max_retries_per_model: int = 3,
     ) -> None:
         self.api_key = api_key or env_str("GEMINI_API_KEY")
         self.primary_model = primary_model or env_str("GEMINI_MODEL", DEFAULT_PRIMARY_MODEL)
@@ -38,12 +42,16 @@ class GeminiClient:
     def _model_chain(self) -> list[str]:
         chain = [self.primary_model, self.fallback_model, *SECONDARY_SAFE_FALLBACKS]
         seen: set[str] = set()
-        ordered: list[str] = []
+        healthy: list[str] = []
+        degraded: list[str] = []
         for m in chain:
             if m and m not in seen:
                 seen.add(m)
-                ordered.append(m)
-        return ordered
+                if m in _DEGRADED_MODELS:
+                    degraded.append(m)
+                else:
+                    healthy.append(m)
+        return healthy + degraded
 
     def generate_text(
         self,
@@ -51,7 +59,7 @@ class GeminiClient:
         system_instruction: str | None = None,
         temperature: float = 0.7,
         json_mode: bool = False,
-        timeout: int = 65,
+        timeout: int = 50,
         skip_models: set[str] | None = None,
         max_output_tokens: int = 12288,
     ) -> str:
@@ -72,7 +80,7 @@ class GeminiClient:
         system_instruction: str | None = None,
         temperature: float = 0.7,
         json_mode: bool = False,
-        timeout: int = 65,
+        timeout: int = 50,
         skip_models: set[str] | None = None,
         max_output_tokens: int = 12288,
     ) -> tuple[str, str]:
@@ -124,14 +132,16 @@ class GeminiClient:
                                 f"[gemini] Model '{model}' hit MAX_TOKENS in JSON mode; "
                                 f"attempting repair or fallback if truncated."
                             )
+                        _DEGRADED_MODELS.discard(model)
                         return text, model
 
                     # Model unavailable / deprecated -> immediately move to fallback model
                     if resp.status_code in (400, 404):
                         print(
                             f"[gemini] Model '{model}' returned HTTP {resp.status_code}; "
-                            f"falling back to next model."
+                            f"demoting and falling back to next model."
                         )
+                        _DEGRADED_MODELS.add(model)
                         last_error = RuntimeError(f"{model} HTTP {resp.status_code}: {resp.text[:300]}")
                         break
 
@@ -139,9 +149,9 @@ class GeminiClient:
                     if resp.status_code in (429, 500, 502, 503, 504):
                         retry_after = resp.headers.get("Retry-After")
                         sleep_s = (
-                            min(30.0, float(retry_after))
+                            min(20.0, float(retry_after))
                             if retry_after and retry_after.isdigit()
-                            else min(25.0, (2.0 ** attempt) + 1.5)
+                            else min(15.0, (2.0 ** attempt) + 1.5)
                         )
                         print(
                             f"[gemini] Model '{model}' HTTP {resp.status_code} "
@@ -149,21 +159,25 @@ class GeminiClient:
                             f"sleeping {sleep_s:.1f}s..."
                         )
                         last_error = RuntimeError(f"{model} HTTP {resp.status_code}: {resp.text[:300]}")
-                        time.sleep(sleep_s)
-                        continue
+                        if attempt < self.max_retries_per_model:
+                            time.sleep(sleep_s)
+                            continue
+                        _DEGRADED_MODELS.add(model)
+                        print(f"[gemini] Demoting overloaded model '{model}' for rest of this run.")
+                        break
 
                     raise RuntimeError(f"{model} HTTP {resp.status_code}: {resp.text[:400]}")
                 except requests.RequestException as exc:
                     timeout_failures += 1
                     last_error = exc
-                    # Fail over quickly after 2 timeouts on the same model instead of burning 5+ minutes
                     if timeout_failures >= 2:
+                        _DEGRADED_MODELS.add(model)
                         print(
                             f"[gemini] Model '{model}' failed {timeout_failures} network/timeout attempts ({exc}); "
-                            f"failing over to next model immediately."
+                            f"demoting and failing over to next model immediately."
                         )
                         break
-                    sleep_s = min(12.0, (2.0 ** attempt) + 1.0)
+                    sleep_s = min(10.0, (2.0 ** attempt) + 1.0)
                     print(
                         f"[gemini] Network error on '{model}' (attempt {attempt}): {exc}; "
                         f"retrying in {sleep_s:.1f}s..."
