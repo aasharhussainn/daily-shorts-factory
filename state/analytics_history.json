@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_updated_utc": "2026-12-31T06:07:53.320126+00:00",
+  "last_updated_utc": "2026-12-31T07:41:02.203106+00:00",
   "videos": [
     {
       "youtube_video_id": "ByP4qJyaBrI",
@@ -10,10 +10,14 @@
       "duration_sec": 30,
       "publish_slot_pkt": "18:00",
       "published_at_utc": "2026-12-28T10:59:51.402446+00:00",
-      "views": 161,
+      "views": 157,
       "likes": 3,
       "comments": 0,
-      "views_24h": 156
+      "views_24h": 156,
+      "average_view_percentage": 70.81,
+      "shares": 0,
+      "subscribers_gained": 0,
+      "top_country": "US"
     },
     {
       "youtube_video_id": "RzhUompasYs",
@@ -23,10 +27,14 @@
       "duration_sec": 29,
       "publish_slot_pkt": "18:00",
       "published_at_utc": "2026-12-28T11:00:08.164105+00:00",
-      "views": 337,
+      "views": 286,
       "likes": 4,
       "comments": 0,
-      "views_24h": 284
+      "views_24h": 284,
+      "average_view_percentage": 55.06,
+      "shares": 0,
+      "subscribers_gained": 1,
+      "top_country": "US"
     },
     {
       "youtube_video_id": "DkoLBeZ75HE",
@@ -49,7 +57,7 @@
       "duration_sec": 29,
       "publish_slot_pkt": "20:00",
       "published_at_utc": "2026-12-29T10:12:27.115657+00:00",
-      "views": 61,
+      "views": 62,
       "likes": 1,
       "comments": 0,
       "views_1h": 25,
@@ -63,7 +71,7 @@
       "duration_sec": 32,
       "publish_slot_pkt": "18:00",
       "published_at_utc": "2026-12-29T10:05:17.737492+00:00",
-      "views": 92,
+      "views": 96,
       "likes": 0,
       "comments": 0,
       "views_24h": 92
@@ -89,10 +97,74 @@
       "duration_sec": 35,
       "publish_slot_pkt": "18:00",
       "published_at_utc": "2026-12-29T10:10:49.095608+00:00",
-      "views": 79,
+      "views": 80,
       "likes": 0,
       "comments": 0,
       "views_24h": 79
+    },
+    {
+      "youtube_video_id": "aw4F-W_xYWw",
+      "title": "How Tiny Rocks Control Global Money",
+      "topic_category": "geopolitics_world",
+      "hook_style": "documentary_hook",
+      "duration_sec": 571,
+      "publish_slot_pkt": "21:00",
+      "published_at_utc": "2026-12-31T00:21:42.906186+00:00",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "youtube_video_id": "hyEe7pkPVJ8",
+      "title": "The Ghost Ship Left Cooking",
+      "topic_category": "mysteries_explained",
+      "hook_style": "documentary_hook",
+      "duration_sec": 604,
+      "publish_slot_pkt": "21:00",
+      "published_at_utc": "2026-12-31T00:34:16.309215+00:00",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "youtube_video_id": "MZYUz7HqmWo",
+      "title": "The Scary Truth About Fake Memories! #Shorts",
+      "topic_category": "psychology_mind",
+      "hook_style": "counterintuitive_stat",
+      "duration_sec": 22,
+      "publish_slot_pkt": "18:00",
+      "published_at_utc": "2026-12-31T00:35:51.207906+00:00",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "youtube_video_id": "nbV2JiuDhQM",
+      "title": "The Bizarre 1518 Dancing Plague! #Shorts",
+      "topic_category": "weird_history",
+      "hook_style": "hidden_fact",
+      "duration_sec": 25,
+      "publish_slot_pkt": "23:30",
+      "published_at_utc": "2026-12-31T00:37:19.760172+00:00",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "youtube_video_id": "B_u6akFXCLQ",
+      "title": "Why Your Bones Are Louder Than You Think! #Shorts",
+      "topic_category": "human_body",
+      "hook_style": "hidden_fact",
+      "duration_sec": 27,
+      "publish_slot_pkt": "22:00",
+      "published_at_utc": "2026-12-31T00:39:03.431043+00:00",
+      "views": 33,
+      "likes": 0,
+      "comments": 0
     }
-  ]
+  ],
+  "channel_country_shares": {
+    "US": 0.796,
+    "IN": 0.204
+  }
 }

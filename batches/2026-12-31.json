@@ -1,0 +1,857 @@
+{
+  "schema_version": 4,
+  "batch_id": "batch-2026-12-31-e3b7cd",
+  "date": "2026-12-31",
+  "generated_at_utc": "2026-12-31T07:42:55.958068+00:00",
+  "mode": "exploration",
+  "optimal_publish_hour_pkt": "22:00",
+  "ranked_peak_slots_pkt": [
+    "22:00",
+    "18:00",
+    "20:00",
+    "23:30"
+  ],
+  "ranked_longform_slots_pkt": [
+    "21:30",
+    "23:00",
+    "19:30",
+    "17:30",
+    "21:00",
+    "19:00",
+    "22:30",
+    "17:00"
+  ],
+  "option_count": 6,
+  "options": [
+    {
+      "option_number": 1,
+      "topic_category": "everyday_science",
+      "sub_niche_label": "Everyday Science",
+      "hook_style": "shocking_question",
+      "target_duration_sec": 30,
+      "cover_hook": "WATER IS ACTUALLY DRY",
+      "cover_highlight_word": "DRY",
+      "one_line_hook": "Why does water make you wet when water itself cannot feel wet?",
+      "youtube_title": "Is Water Actually Wet? The Physics Truth #Shorts",
+      "alt_titles": [
+        "Why Water Isn't Actually Wet #Shorts",
+        "The Science of Why Water Makes You Wet #Shorts"
+      ],
+      "engagement_comment": "Is water wet or does it just make things wet? Drop your thoughts below!",
+      "youtube_description": "We use the word wet every single day, but the actual physics definition will surprise you. Watch till the end to find out why water itself is technically dry!\n\nIs water wet or dry? Let us know in the comments.\n\n#Shorts #Science #Physics #MindBlowing #Facts",
+      "youtube_hashtags": [
+        "#Shorts",
+        "#Science",
+        "#Physics",
+        "#MindBlowing"
+      ],
+      "youtube_tags": [
+        "is water wet",
+        "water physics",
+        "science facts",
+        "everyday science",
+        "shorts",
+        "physics explained"
+      ],
+      "why_chosen_summary": "Tackles a famous semantic debate with actual physics, instantly halting mindless scrolling.",
+      "parts": {
+        "01_hook": "Why does water make you wet when water itself cannot feel wet?",
+        "02_setup_mystery": "Most people assume liquids possess the exact sensation they create on our skin.",
+        "03_twist_explanation": "Physics defines wetness as a liquid physically sticking to a solid surface. Because water molecules bond only to each other, a single water molecule is never actually wet.",
+        "04_cta": "Water makes you wet, but is water wet? Yes or No?"
+      },
+      "scenes": [
+        {
+          "scene_id": 1,
+          "part": "01_hook",
+          "chapter_label": "01 · THE HOOK",
+          "narration": "Why does water make you wet when water itself cannot feel wet?",
+          "visual_query": "water droplet macro glass",
+          "template": "broll_headline",
+          "sfx": "whoosh",
+          "accent_color": "#38BDF8",
+          "template_data": {
+            "badge": "EVERYDAY SCIENCE",
+            "headline": "IS WATER ACTUALLY WET?",
+            "highlight_word": "WET"
+          }
+        },
+        {
+          "scene_id": 2,
+          "part": "02_setup_mystery",
+          "chapter_label": "02 · THE MYSTERY",
+          "narration": "Most people assume liquids possess the exact sensation they create on our skin.",
+          "visual_query": "hand splashing clear water pool",
+          "template": "news_clipping",
+          "sfx": "paper_flip",
+          "accent_color": "#38BDF8",
+          "template_data": {
+            "source": "PHYSICS JOURNAL · 2024",
+            "headline": "The Physics of Touch",
+            "quote": "Liquids create sensory illusions on human nerve endings.",
+            "highlight_phrase": "sensory illusions"
+          }
+        },
+        {
+          "scene_id": 3,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "Physics defines wetness as a liquid physically sticking to a solid surface.",
+          "visual_query": "water molecules atomic diagram science",
+          "template": "comparison_split",
+          "sfx": "pop",
+          "accent_color": "#38BDF8",
+          "template_data": {
+            "top_label": "WHAT WE FEEL",
+            "top_text": "Water feels soaking wet on skin",
+            "bottom_label": "THE PHYSICS TRUTH",
+            "bottom_text": "Liquid molecules only stick to solids"
+          }
+        },
+        {
+          "scene_id": 4,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "Because water molecules bond only to each other, a single water molecule is never actually wet.",
+          "visual_query": "hydrogen bond water molecules close up",
+          "template": "stat_counter",
+          "sfx": "beep",
+          "accent_color": "#38BDF8",
+          "template_data": {
+            "stat_value": 100,
+            "stat_prefix": "",
+            "stat_suffix": "%",
+            "stat_label": "of isolated water molecules are dry",
+            "bar_pct": 100,
+            "sub_note": "Molecular cohesion rule"
+          }
+        },
+        {
+          "scene_id": 5,
+          "part": "04_cta",
+          "chapter_label": "04 · LOOP CTA",
+          "narration": "Water makes you wet, but is water wet? Yes or No?",
+          "visual_query": "dripping water faucet close up",
+          "template": "fact_callout",
+          "sfx": "chime",
+          "accent_color": "#38BDF8",
+          "template_data": {
+            "tag": "COMMENT DEBATE",
+            "statement": "Water makes objects wet, but never itself.",
+            "circled_word": "DRY"
+          }
+        }
+      ]
+    },
+    {
+      "option_number": 2,
+      "topic_category": "psychology_mind",
+      "sub_niche_label": "Psychology / Mind",
+      "hook_style": "counterintuitive_stat",
+      "target_duration_sec": 30,
+      "cover_hook": "YOUR EYES LIE DAILY",
+      "cover_highlight_word": "LIE",
+      "one_line_hook": "Your eyes are actually blind for forty minutes every single day.",
+      "youtube_title": "Why Your Brain Blinds You All Day #Shorts",
+      "alt_titles": [
+        "The 40 Minutes Your Eyes Are Blind #Shorts",
+        "Why You Miss Half Your Life Visually #Shorts"
+      ],
+      "engagement_comment": "Did you know about saccadic masking? Drop your thoughts below!",
+      "youtube_description": "You think your vision is a smooth continuous camera feed, but your brain is actually editing out huge chunks of time every time you blink.\n\nDid this surprise you? Let us know in the comments.\n\n#Shorts #Psychology #BrainTricks #Mind #Facts",
+      "youtube_hashtags": [
+        "#Shorts",
+        "#Psychology",
+        "#BrainTricks",
+        "#Mind"
+      ],
+      "youtube_tags": [
+        "saccadic masking",
+        "brain tricks",
+        "psychology facts",
+        "human mind",
+        "shorts",
+        "cognitive science"
+      ],
+      "why_chosen_summary": "Reveals a bizarre biological blind spot in human perception that affects every viewer instantly.",
+      "parts": {
+        "01_hook": "Your eyes are actually blind for forty minutes every single day.",
+        "02_setup_mystery": "It sounds impossible because your vision feels like a smooth, uninterrupted movie camera.",
+        "03_twist_explanation": "Every time your eyes dart across a room, your brain pauses visual processing entirely to save energy. This trick is called saccadic masking, hiding your temporary blindness.",
+        "04_cta": "Did your brain just fool you? Comment Yes or No!"
+      },
+      "scenes": [
+        {
+          "scene_id": 1,
+          "part": "01_hook",
+          "chapter_label": "01 · THE HOOK",
+          "narration": "Your eyes are actually blind for forty minutes every single day.",
+          "visual_query": "human eye macro pupil close up",
+          "template": "broll_headline",
+          "sfx": "whoosh",
+          "accent_color": "#EC4899",
+          "template_data": {
+            "badge": "PSYCHOLOGY HACK",
+            "headline": "YOUR EYES ARE BLIND DAILY",
+            "highlight_word": "BLIND"
+          }
+        },
+        {
+          "scene_id": 2,
+          "part": "02_setup_mystery",
+          "chapter_label": "02 · THE MYSTERY",
+          "narration": "It sounds impossible because your vision feels like a smooth, uninterrupted movie camera.",
+          "visual_query": "cinema projector film strip vintage",
+          "template": "news_clipping",
+          "sfx": "paper_flip",
+          "accent_color": "#EC4899",
+          "template_data": {
+            "source": "NEUROSCIENCE REVIEW · 2023",
+            "headline": "The Illusion of Smooth Vision",
+            "quote": "The human visual cortex edits reality in real time.",
+            "highlight_phrase": "edits reality"
+          }
+        },
+        {
+          "scene_id": 3,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "Every time your eyes dart across a room, your brain pauses visual processing entirely to save energy.",
+          "visual_query": "person reading book scanning eyes fast",
+          "template": "stat_counter",
+          "sfx": "beep",
+          "accent_color": "#EC4899",
+          "template_data": {
+            "stat_value": 40,
+            "stat_prefix": "",
+            "stat_suffix": " min",
+            "stat_label": "spent blind every single day",
+            "bar_pct": 75,
+            "sub_note": "Saccadic suppression study"
+          }
+        },
+        {
+          "scene_id": 4,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "This trick is called saccadic masking, hiding your temporary blindness.",
+          "visual_query": "brain scan neurological glowing pathways",
+          "template": "timeline_map",
+          "sfx": "click",
+          "accent_color": "#EC4899",
+          "template_data": {
+            "location_tag": "NEUROLOGY · PROCESS",
+            "milestones": [
+              {
+                "year": "01",
+                "text": "Eye shifts position"
+              },
+              {
+                "year": "02",
+                "text": "Brain cuts visual feed"
+              },
+              {
+                "year": "03",
+                "text": "Image is stitched"
+              }
+            ]
+          }
+        },
+        {
+          "scene_id": 5,
+          "part": "04_cta",
+          "chapter_label": "04 · LOOP CTA",
+          "narration": "Did your brain just fool you? Comment Yes or No!",
+          "visual_query": "abstract neon brain grid graphic",
+          "template": "fact_callout",
+          "sfx": "chime",
+          "accent_color": "#EC4899",
+          "template_data": {
+            "tag": "MIND TRICK",
+            "statement": "Your brain edits out hours of darkness.",
+            "circled_word": "BLIND"
+          }
+        }
+      ]
+    },
+    {
+      "option_number": 3,
+      "topic_category": "weird_history",
+      "sub_niche_label": "Weird History",
+      "hook_style": "hidden_fact",
+      "target_duration_sec": 30,
+      "cover_hook": "MEDIEVAL TOOTHPASTE WAS WEIRD",
+      "cover_highlight_word": "WEIRD",
+      "one_line_hook": "Ancient Romans cleaned their teeth using crushed mouse bones and urine.",
+      "youtube_title": "What Romans Used For Toothpaste #Shorts",
+      "alt_titles": [
+        "The Gross History of Toothpaste #Shorts",
+        "Ancient Roman Dental Care Was Wild #Shorts"
+      ],
+      "engagement_comment": "Would you try ancient Roman mouthwash? Yes or No!",
+      "youtube_description": "Modern toothpaste minty and fresh, but ancient history was shockingly bizarre. Romans used potent human and animal waste to whiten their smiles.\n\nWould you use ancient Roman mouthwash? Let us know below!\n\n#Shorts #History #WeirdHistory #Romans #Facts",
+      "youtube_hashtags": [
+        "#Shorts",
+        "#History",
+        "#WeirdHistory",
+        "#Romans"
+      ],
+      "youtube_tags": [
+        "roman toothpaste",
+        "weird history",
+        "ancient history facts",
+        "history shorts",
+        "shorts",
+        "gross history"
+      ],
+      "why_chosen_summary": "Combines gross historical trivia with universal daily hygiene habits for instant engagement.",
+      "parts": {
+        "01_hook": "Ancient Romans cleaned their teeth using crushed mouse bones and urine.",
+        "02_setup_mystery": "Before modern minty toothpaste existed, people resorted to extreme dental care.",
+        "03_twist_explanation": "Portuguese urine was imported across the Roman Empire because ammonia acts as a powerful cleaner and whitener. Citizens literally gargled stale urine every morning.",
+        "04_cta": "Would you try ancient Roman mouthwash? Yes or No!"
+      },
+      "scenes": [
+        {
+          "scene_id": 1,
+          "part": "01_hook",
+          "chapter_label": "01 · THE HOOK",
+          "narration": "Ancient Romans cleaned their teeth using crushed mouse bones and urine.",
+          "visual_query": "roman colosseum ruins ancient sculpture",
+          "template": "broll_headline",
+          "sfx": "whoosh",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "badge": "WEIRD HISTORY",
+            "headline": "ANCIENT ROMAN TOOTHPASTE",
+            "highlight_word": "URINE"
+          }
+        },
+        {
+          "scene_id": 2,
+          "part": "02_setup_mystery",
+          "chapter_label": "02 · THE MYSTERY",
+          "narration": "Before modern minty toothpaste existed, people resorted to extreme dental care.",
+          "visual_query": "antique glass medicine bottle old desk",
+          "template": "news_clipping",
+          "sfx": "paper_flip",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "source": "HISTORICAL ARCHIVE · ROME",
+            "headline": "The Catullus Dental Guide",
+            "quote": "Clean teeth require strong chemical agents from distant lands.",
+            "highlight_phrase": "strong chemical agents"
+          }
+        },
+        {
+          "scene_id": 3,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "Portuguese urine was imported across the Roman Empire because ammonia acts as a powerful cleaner and whitener.",
+          "visual_query": "ancient roman pottery amphora jar",
+          "template": "stat_counter",
+          "sfx": "beep",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "stat_value": 100,
+            "stat_prefix": "",
+            "stat_suffix": "%",
+            "stat_label": "reliance on imported ammonia",
+            "bar_pct": 90,
+            "sub_note": "Historical trade records"
+          }
+        },
+        {
+          "scene_id": 4,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "Citizens literally gargled stale urine every morning to keep teeth gleaming white.",
+          "visual_query": "roman marketplace ruins sunny day",
+          "template": "comparison_split",
+          "sfx": "pop",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "top_label": "MODERN TOOTHPASTE",
+            "top_text": "Minty fluoride paste",
+            "bottom_label": "ANCIENT ROME",
+            "bottom_text": "Imported stale urine"
+          }
+        },
+        {
+          "scene_id": 5,
+          "part": "04_cta",
+          "chapter_label": "04 · LOOP CTA",
+          "narration": "Would you try ancient Roman mouthwash? Yes or No!",
+          "visual_query": "ancient roman coin gold artifact",
+          "template": "fact_callout",
+          "sfx": "chime",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "tag": "HISTORY FACT",
+            "statement": "Urine was imported for dental hygiene.",
+            "circled_word": "URINE"
+          }
+        }
+      ]
+    },
+    {
+      "option_number": 4,
+      "topic_category": "tech_space",
+      "sub_niche_label": "Tech / Space",
+      "hook_style": "hidden_fact",
+      "target_duration_sec": 32,
+      "cover_hook": "SPACESUITS LEAK REAL AIR",
+      "cover_highlight_word": "LEAK",
+      "one_line_hook": "Astronauts actually leak air in outer space.",
+      "youtube_title": "Do Spacesuits Actually Leak Air? #Shorts",
+      "alt_titles": [
+        "Why Spacesuits Always Leak Air #Shorts",
+        "The Shocking Truth About Spacesuits #Shorts"
+      ],
+      "engagement_comment": "Would you ever go on a spacewalk? Yes or No?",
+      "youtube_description": "Ever wonder how astronauts breathe in space? Spacesuits are not entirely airtight and constantly lose air. Find out why!\n\nWould you ever go on a spacewalk? Drop a comment below!\n\n#Shorts #Space #Astronauts #Science #Tech",
+      "youtube_hashtags": [
+        "#Shorts",
+        "#Space",
+        "#Astronauts",
+        "#Science"
+      ],
+      "youtube_tags": [
+        "spacesuits",
+        "astronauts",
+        "space tech",
+        "nasa",
+        "shorts",
+        "science facts"
+      ],
+      "why_chosen_summary": "Reveals a shocking counterintuitive engineering fact about space gear that captures instant curiosity.",
+      "parts": {
+        "01_hook": "Did you know spacesuits actually leak air on purpose?",
+        "02_setup_mystery": "In the vacuum of space, you would expect a totally sealed metal box.",
+        "03_twist_explanation": "Instead, suits use a steady oxygen flow because total seals trap deadly carbon dioxide inside.",
+        "04_cta": "NASA wastes pounds of air daily. Would you spacewalk? Comment yes or no."
+      },
+      "scenes": [
+        {
+          "scene_id": 1,
+          "part": "01_hook",
+          "chapter_label": "01 · THE HOOK",
+          "narration": "Did you know spacesuits actually leak air on purpose?",
+          "visual_query": "astronaut spacesuit spacewalking",
+          "template": "broll_headline",
+          "sfx": "whoosh",
+          "accent_color": "#3B82F6",
+          "template_data": {
+            "badge": "SPACE TECHNOLOGY",
+            "headline": "SPACESUITS LEAK AIR",
+            "highlight_word": "LEAK"
+          }
+        },
+        {
+          "scene_id": 2,
+          "part": "02_setup_mystery",
+          "chapter_label": "02 · THE MYSTERY",
+          "narration": "In the vacuum of space, you would expect a totally sealed metal box.",
+          "visual_query": "nasa space station airlock",
+          "template": "news_clipping",
+          "sfx": "paper_flip",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "source": "NASA ENGINEERING REPORT",
+            "headline": "Pressure Suit Design Limits",
+            "quote": "Suits require constant positive pressure replenishment...",
+            "highlight_phrase": "constant positive pressure"
+          }
+        },
+        {
+          "scene_id": 3,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "Instead, suits use a steady oxygen flow because total seals trap deadly carbon dioxide inside.",
+          "visual_query": "astronaut helmet visor reflection",
+          "template": "comparison_split",
+          "sfx": "ding",
+          "accent_color": "#EF4444",
+          "template_data": {
+            "top_label": "WHAT PEOPLE THINK",
+            "top_text": "Suits are 100% airtight",
+            "bottom_label": "THE REAL TRUTH",
+            "bottom_text": "Suits constantly vent gas"
+          }
+        },
+        {
+          "scene_id": 4,
+          "part": "03_twist_explanation",
+          "chapter_label": "04 · THE PROOF",
+          "narration": "NASA engineers pump pounds of fresh oxygen into the suit every single hour.",
+          "visual_query": "oxygen tanks rocket launch pad",
+          "template": "stat_counter",
+          "sfx": "counter_beep",
+          "accent_color": "#10B981",
+          "template_data": {
+            "stat_value": 100,
+            "stat_prefix": "",
+            "stat_suffix": "%",
+            "stat_label": "continuous oxygen flow needed",
+            "bar_pct": 100,
+            "sub_note": "Source: NASA Spacewalk Specs"
+          }
+        },
+        {
+          "scene_id": 5,
+          "part": "04_cta",
+          "chapter_label": "05 · LOOP CTA",
+          "narration": "NASA wastes air daily. Would you spacewalk? Comment yes or no.",
+          "visual_query": "earth horizon space view",
+          "template": "fact_callout",
+          "sfx": "pop",
+          "accent_color": "#8B5CF6",
+          "template_data": {
+            "tag": "COMMUNITY DEBATE",
+            "statement": "Would you trust a leaking suit in space?",
+            "circled_word": "TRUST"
+          }
+        }
+      ]
+    },
+    {
+      "option_number": 5,
+      "topic_category": "geopolitics_world",
+      "sub_niche_label": "Geopolitics / World",
+      "hook_style": "shocking_question",
+      "target_duration_sec": 32,
+      "cover_hook": "ONE HOUSE TWO COUNTRIES",
+      "cover_highlight_word": "COUNTRIES",
+      "one_line_hook": "This single house sits inside two different countries.",
+      "youtube_title": "The House Sitting in Two Countries! #Shorts",
+      "alt_titles": [
+        "The Border House Divided in Two #Shorts",
+        "Living in Two Nations at Once #Shorts"
+      ],
+      "engagement_comment": "Could you live in a house with two different laws? Yes or No?",
+      "youtube_description": "Have you ever seen a house split right down the middle by an international border? Welcome to Baarle!\n\nCould you live with two different national laws inside your kitchen? Let us know below!\n\n#Shorts #Geopolitics #Borders #Europe #World",
+      "youtube_hashtags": [
+        "#Shorts",
+        "#Geopolitics",
+        "#Borders",
+        "#Europe"
+      ],
+      "youtube_tags": [
+        "baarle",
+        "borders",
+        "geography",
+        "netherlands",
+        "belgium",
+        "shorts"
+      ],
+      "why_chosen_summary": "Explores a bizarre physical border anomaly that makes geopolitics tangible and weird.",
+      "parts": {
+        "01_hook": "This single European house sits inside two different countries at once.",
+        "02_setup_mystery": "You can sleep in Belgium and eat breakfast in the Netherlands.",
+        "03_twist_explanation": "A painted cross on the living room floor decides which government taxes you.",
+        "04_cta": "Which kitchen room would you choose? Comment your answer below!"
+      },
+      "scenes": [
+        {
+          "scene_id": 1,
+          "part": "01_hook",
+          "chapter_label": "01 · THE HOOK",
+          "narration": "This single European house sits inside two different countries at once.",
+          "visual_query": "european border town street",
+          "template": "broll_headline",
+          "sfx": "whoosh",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "badge": "GEOPOLITICS",
+            "headline": "ONE HOUSE TWO COUNTRIES",
+            "highlight_word": "COUNTRIES"
+          }
+        },
+        {
+          "scene_id": 2,
+          "part": "02_setup_mystery",
+          "chapter_label": "02 · THE MYSTERY",
+          "narration": "You can sleep in Belgium and eat breakfast in the Netherlands.",
+          "visual_query": "dutch border marker street line",
+          "template": "news_clipping",
+          "sfx": "paper_flip",
+          "accent_color": "#3B82F6",
+          "template_data": {
+            "source": "EUROPEAN BORDER ARCHIVE",
+            "headline": "The Divided Town of Baarle",
+            "quote": "International treaties divide private property...",
+            "highlight_phrase": "divide private property"
+          }
+        },
+        {
+          "scene_id": 3,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "A painted cross on the living room floor decides which government taxes you.",
+          "visual_query": "house floor border line paint",
+          "template": "comparison_split",
+          "sfx": "ding",
+          "accent_color": "#10B981",
+          "template_data": {
+            "top_label": "LIVING ROOM SIDE A",
+            "top_text": "Belgian postal code & laws",
+            "bottom_label": "LIVING ROOM SIDE B",
+            "bottom_text": "Dutch tax rules apply here"
+          }
+        },
+        {
+          "scene_id": 4,
+          "part": "03_twist_explanation",
+          "chapter_label": "04 · THE STAT",
+          "narration": "There are over thirty separate border enclaves tangled between these two towns.",
+          "visual_query": "complex map boundary lines",
+          "template": "stat_counter",
+          "sfx": "counter_beep",
+          "accent_color": "#EF4444",
+          "template_data": {
+            "stat_value": 30,
+            "stat_prefix": "",
+            "stat_suffix": "+",
+            "stat_label": "confusing border fragments",
+            "bar_pct": 85,
+            "sub_note": "Source: Baarle-Nassau Records"
+          }
+        },
+        {
+          "scene_id": 5,
+          "part": "04_cta",
+          "chapter_label": "05 · LOOP CTA",
+          "narration": "Which kitchen room would you choose? Comment your answer below!",
+          "visual_query": "european town square aerial",
+          "template": "fact_callout",
+          "sfx": "pop",
+          "accent_color": "#8B5CF6",
+          "template_data": {
+            "tag": "QUICK VOTE",
+            "statement": "Which side of the border wins?",
+            "circled_word": "WINS"
+          }
+        }
+      ]
+    },
+    {
+      "option_number": 6,
+      "topic_category": "human_body",
+      "sub_niche_label": "Human Body",
+      "hook_style": "counterintuitive_stat",
+      "target_duration_sec": 32,
+      "cover_hook": "YOUR STOMACH REBUILDS ITSELF",
+      "cover_highlight_word": "REBUILDS",
+      "one_line_hook": "Your stomach acid could dissolve iron metal.",
+      "youtube_title": "Why Doesn't Stomach Acid Digest You? #Shorts",
+      "alt_titles": [
+        "How Your Stomach Survives Its Own Acid #Shorts",
+        "The Secret Reason Your Stomach Doesn't Melt #Shorts"
+      ],
+      "engagement_comment": "Did you know this biology fact? Yes or No?",
+      "youtube_description": "Stomach acid is strong enough to dissolve razor blades. So why doesn't it digest your own stomach? Let's find out!\n\nDid you know this crazy human body fact? Drop a comment below!\n\n#Shorts #Biology #HumanBody #Science #Health",
+      "youtube_hashtags": [
+        "#Shorts",
+        "#Biology",
+        "#HumanBody",
+        "#Science"
+      ],
+      "youtube_tags": [
+        "stomach acid",
+        "biology facts",
+        "human body",
+        "digestion",
+        "shorts",
+        "science"
+      ],
+      "why_chosen_summary": "Explores a visceral survival paradox inside human biology that hooks viewers immediately.",
+      "parts": {
+        "01_hook": "Your stomach acid is strong enough to dissolve a metal razor blade.",
+        "02_setup_mystery": "So why doesn't the acid completely digest your own stomach lining?",
+        "03_twist_explanation": "Your stomach cells completely replace themselves every few days to survive.",
+        "04_cta": "The human body is wild. Did you know this? Comment yes or no."
+      },
+      "scenes": [
+        {
+          "scene_id": 1,
+          "part": "01_hook",
+          "chapter_label": "01 · THE HOOK",
+          "narration": "Your stomach acid is strong enough to dissolve a metal razor blade.",
+          "visual_query": "human stomach anatomy medical 3d",
+          "template": "broll_headline",
+          "sfx": "whoosh",
+          "accent_color": "#EF4444",
+          "template_data": {
+            "badge": "HUMAN BIOLOGY",
+            "headline": "ACID DISSOLVES METAL",
+            "highlight_word": "METAL"
+          }
+        },
+        {
+          "scene_id": 2,
+          "part": "02_setup_mystery",
+          "chapter_label": "02 · THE MYSTERY",
+          "narration": "So why doesn't the acid completely digest your own stomach lining?",
+          "visual_query": "gastric acid cell microscopic view",
+          "template": "news_clipping",
+          "sfx": "paper_flip",
+          "accent_color": "#3B82F6",
+          "template_data": {
+            "source": "GASTROENTEROLOGY JOURNAL",
+            "headline": "Epithelial Cell Turnover Rates",
+            "quote": "Mucosal barriers protect internal organs...",
+            "highlight_phrase": "Mucosal barriers"
+          }
+        },
+        {
+          "scene_id": 3,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "Your stomach cells completely replace themselves every few days to survive.",
+          "visual_query": "cells dividing microscopic animation",
+          "template": "comparison_split",
+          "sfx": "ding",
+          "accent_color": "#10B981",
+          "template_data": {
+            "top_label": "HARSH ACIDITY",
+            "top_text": "pH level near 1.5",
+            "bottom_label": "RAPID REGENERATION",
+            "bottom_text": "New lining every 4 days"
+          }
+        },
+        {
+          "scene_id": 4,
+          "part": "03_twist_explanation",
+          "chapter_label": "04 · THE STAT",
+          "narration": "You literally grow a brand new stomach lining almost every week.",
+          "visual_query": "human silhouette medical scan",
+          "template": "stat_counter",
+          "sfx": "counter_beep",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "stat_value": 4,
+            "stat_prefix": "",
+            "stat_suffix": " Days",
+            "stat_label": "for full stomach cell renewal",
+            "bar_pct": 90,
+            "sub_note": "Source: Medical Physiology Text"
+          }
+        },
+        {
+          "scene_id": 5,
+          "part": "04_cta",
+          "chapter_label": "05 · LOOP CTA",
+          "narration": "The human body is wild. Did you know this? Comment yes or no.",
+          "visual_query": "human brain nervous system glowing",
+          "template": "fact_callout",
+          "sfx": "pop",
+          "accent_color": "#8B5CF6",
+          "template_data": {
+            "tag": "BODY MYSTERY",
+            "statement": "Did your biology teacher teach you this?",
+            "circled_word": "TEACH"
+          }
+        }
+      ]
+    }
+  ],
+  "longform_option_count": 6,
+  "longform_options": [
+    {
+      "option_number": 1,
+      "topic_category": "geopolitics_world",
+      "sub_niche_label": "Geopolitics / World",
+      "title": "The Deadliest Artificial Border That Divides an Entire Continent",
+      "topic": "An examination of the Radcliffe Line and the rushed partition of India and Pakistan in 1947, exploring how a British lawyer who had never visited India drew a line in weeks, sparking one of the largest mass migrations and territorial conflicts in human history.",
+      "thumbnail_hook": "DRAWN IN WEEKS",
+      "one_line_hook": "How a stranger with a pen partitioned an entire civilization in five weeks and created a permanent nuclear standoff.",
+      "chapter_preview": [
+        "Ch 1: The British Exit Strategy",
+        "Ch 2: The Man Who Never Saw India",
+        "Ch 3: The 36-Day Deadline",
+        "Ch 4: The Great Migration Chaos",
+        "Ch 5: The Permanent Scar"
+      ]
+    },
+    {
+      "option_number": 2,
+      "topic_category": "weird_history",
+      "sub_niche_label": "Untold History",
+      "title": "The Lost City Built Entirely on Guano and Greed",
+      "topic": "The story of the Chincha Islands in the 19th century, where mountains of bird poop sparked an international war between Spain, Peru, Chile, and Bolivia, powering the global agricultural fertilizer boom before vanishing into economic ruin.",
+      "thumbnail_hook": "MOUNTAIN OF POOP",
+      "one_line_hook": "How bird droppings fueled a brutal 19th-century naval war and made nations immensely rich overnight.",
+      "chapter_preview": [
+        "Ch 1: The White Gold Rush",
+        "Ch 2: Slaves of the Islands",
+        "Ch 3: The Guano War Begins",
+        "Ch 4: The Collapse of an Empire",
+        "Ch 5: The Empty Rocks Today"
+      ]
+    },
+    {
+      "option_number": 3,
+      "topic_category": "everyday_science",
+      "sub_niche_label": "Deep Science",
+      "title": "The Silent Chemical Weapon Hiding in Your Walls",
+      "topic": "An investigation into asbestos, detailing its miraculous fireproofing properties, the corporate cover-up of its deadly lung-scarring effects, and why this mineral is still present in millions of homes worldwide.",
+      "thumbnail_hook": "HIDDEN KILLER",
+      "one_line_hook": "The miraculous mineral that was marketed as a health cure before revealing its devastating century-long toll.",
+      "chapter_preview": [
+        "Ch 1: The Miracle Mineral",
+        "Ch 2: Building Modern Cities",
+        "Ch 3: The Industrial Cover-Up",
+        "Ch 4: The Asbestos Ban Battle",
+        "Ch 5: The Legacy in Our Walls"
+      ]
+    },
+    {
+      "option_number": 4,
+      "topic_category": "psychology_mind",
+      "sub_niche_label": "Human Psychology",
+      "title": "The Cult Experiment That Proved Anyone Can Be Brainwashed",
+      "topic": "An in-depth look at the Muzafer Sherif Robbers Cave Experiment and Asch conformity studies, exploring how easily peer pressure and manufactured group rivalry can turn ordinary children into tribal enemies.",
+      "thumbnail_hook": "PROGRAMMED TO HATE",
+      "one_line_hook": "How psychologists easily manufactured tribal warfare and hatred among normal children in a controlled summer camp.",
+      "chapter_preview": [
+        "Ch 1: The Summer Camp Setup",
+        "Ch 2: Creating Artificial Rivals",
+        "Ch 3: The War Escalates",
+        "Ch 4: Forced Cooperation",
+        "Ch 5: What It Means for Society"
+      ]
+    },
+    {
+      "option_number": 5,
+      "topic_category": "mysteries_explained",
+      "sub_niche_label": "Real Mysteries",
+      "title": "The Strange Disappearance of Flight 19 in the Bermuda Triangle",
+      "topic": "A forensic deep-dive into the December 1945 disappearance of five US Navy torpedo bombers, separating sensationalized myth from navigational reality and examining compass failures in the Atlantic.",
+      "thumbnail_hook": "VANISHED INTO AIR",
+      "one_line_hook": "The true story behind the legendary Navy flight that vanished without a trace and birthed a global conspiracy.",
+      "chapter_preview": [
+        "Ch 1: Takeoff into the Unknown",
+        "Ch 2: The Confused Commander",
+        "Ch 3: The Last Radio Transmissions",
+        "Ch 4: The Rescue Planes That Also Vanished",
+        "Ch 5: The Scientific Reality"
+      ]
+    },
+    {
+      "option_number": 6,
+      "topic_category": "tech_space",
+      "sub_niche_label": "Space & Tech",
+      "title": "The Nuclear Powered Lighthouses Left Rusted Across Siberia",
+      "topic": "The forgotten history of the Soviet Union's Beta-M radioisotope thermoelectric generators—hundreds of unattended nuclear lighthouses built along the Arctic coast that now sit abandoned, decaying, and vulnerable to scrap metal thieves.",
+      "thumbnail_hook": "ABANDONED NUCLEAR",
+      "one_line_hook": "Hundreds of unattended Soviet nuclear generators are rusting away in the Arctic wilderness, waiting to be found.",
+      "chapter_preview": [
+        "Ch 1: The Arctic Navigation Crisis",
+        "Ch 2: Powering the Frozen North",
+        "Ch 3: The Collapse of the Network",
+        "Ch 4: The Missing Core Danger",
+        "Ch 5: Securing the Radioactive Waste"
+      ]
+    }
+  ]
+}
