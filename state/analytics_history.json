@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_updated_utc": "2026-12-31T07:41:02.203106+00:00",
+  "last_updated_utc": "2026-12-31T20:34:09.965095+00:00",
   "videos": [
     {
       "youtube_video_id": "ByP4qJyaBrI",
@@ -146,9 +146,10 @@
       "duration_sec": 25,
       "publish_slot_pkt": "23:30",
       "published_at_utc": "2026-12-31T00:37:19.760172+00:00",
-      "views": 0,
+      "views": 9,
       "likes": 0,
-      "comments": 0
+      "comments": 0,
+      "views_1h": 9
     },
     {
       "youtube_video_id": "B_u6akFXCLQ",
