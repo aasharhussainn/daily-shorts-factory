@@ -1,0 +1,24 @@
+{
+  "name": "daily-shorts-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion 4 animated motion-graphics video engine for Daily Shorts Factory (Shorts 1080x1920 & Long-Form 1920x1080 @ 30fps)",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "render-timeline": "node render.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.240",
+    "@remotion/cli": "^4.0.240",
+    "@remotion/media-utils": "^4.0.240",
+    "@remotion/renderer": "^4.0.240",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.240"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.12",
+    "typescript": "^5.6.3"
+  }
+}

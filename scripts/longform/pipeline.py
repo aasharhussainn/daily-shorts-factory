@@ -15,16 +15,18 @@ import argparse
 from pathlib import Path
 from typing import Any
 
-from scripts.audio_engine import build_audio_track
+from scripts.audio_engine import build_audio_track, mix_cut_sfx_into_master
 from scripts.core.config import get_day_dir
 from scripts.core.state_store import write_json
-from scripts.longform.renderer_16x9 import (
-    build_youtube_thumbnail_16x9,
-    render_longform_video,
-)
+from scripts.longform.renderer_16x9 import build_youtube_thumbnail_16x9
 from scripts.longform.script_writer import generate_longform_script
-from scripts.media_fetcher import fetch_longform_beat_media
+from scripts.media_fetcher import (
+    extract_hero_frame_from_video,
+    fetch_longform_beat_media,
+    fetch_scene_video_cuts,
+)
 from scripts.qa_check import run_qa
+from scripts.remotion_bridge import render_longform_via_remotion
 
 
 def _fmt_yt_timestamp(sec: float) -> str:
@@ -34,6 +36,23 @@ def _fmt_yt_timestamp(sec: float) -> str:
     if h > 0:
         return f"{h}:{m:02d}:{rem:02d}"
     return f"{m:02d}:{rem:02d}"
+
+
+def _build_beat_queries(beat: dict[str, Any], topic: str) -> list[str]:
+    raw_cuts = beat.get("visual_cuts") or []
+    queries: list[str] = []
+    if isinstance(raw_cuts, list):
+        for item in raw_cuts:
+            if isinstance(item, dict) and item.get("query"):
+                queries.append(str(item["query"]).strip())
+            elif isinstance(item, str) and item.strip():
+                queries.append(item.strip())
+    vq = str(beat.get("visual_query") or "").strip()
+    if vq and vq not in queries:
+        queries.insert(0, vq)
+    if not queries:
+        queries.append(topic)
+    return queries
 
 
 def produce_longform_documentary(
@@ -56,13 +75,15 @@ def produce_longform_documentary(
     # 2. Flatten chapters -> beats (compatible with build_audio_track)
     flat_beats: list[dict[str, Any]] = []
     chapter_first_beat_idx: list[tuple[int, str]] = []
-    for ch in script.get("chapters", []):
-        ch_label = str(ch.get("chapter_label") or f"Chapter {ch.get('chapter_index', 0)}")
+    for ch_pos, ch in enumerate(script.get("chapters", [])):
+        ch_idx = ch.get("chapter_index", ch_pos)
+        ch_label = str(ch.get("chapter_label") or f"Chapter {ch_idx}")
         chapter_first_beat_idx.append((len(flat_beats), ch_label))
         for b in ch.get("beats", []):
             item = dict(b)
             item["scene_id"] = len(flat_beats) + 1
             item["_chapter_label"] = ch_label
+            item["_chapter_index"] = ch_idx
             flat_beats.append(item)
 
     if not flat_beats:
@@ -80,36 +101,80 @@ def produce_longform_documentary(
             ts = "00:00" if idx_in_list == 0 else _fmt_yt_timestamp(float(beat_timings[b_idx]["start"]))
             yt_chapter_lines.append(f"{ts} {ch_label}")
 
-    # 4. Fetch unique real Wikipedia & Wikimedia Commons landscape photos per beat
+    # 4. Fetch fast 2.5-4s moving HD Pixabay B-roll cuts per beat (24h cached) + archival fallbacks
     media_dir = work_dir / "media"
     used_urls: set[str] = set()
-    beat_media: dict[int, dict[str, Any]] = {}
+    beat_cuts: dict[int, list[dict[str, Any]]] = {}
+    mid_cut_timestamps: list[float] = []
     credits_seen: list[str] = []
+    wiki_count = 0
+    vid_count = 0
 
-    print(f"[longform] Fetching real Wikipedia & Wikimedia Commons visuals for {len(flat_beats)} beats...")
+    print(f"[longform] Fetching moving HD Pixabay B-roll cuts for {len(flat_beats)} beats...")
     for idx, beat in enumerate(flat_beats):
-        q = str(beat.get("visual_query") or topic)
-        m = fetch_longform_beat_media(q, idx, media_dir, used_urls=used_urls, mock=mock)
-        beat_media[idx] = m
-        cred = str(m.get("credit") or "").strip()
-        if cred and cred not in credits_seen:
-            credits_seen.append(cred)
+        bt = beat_timings[idx]
+        b_start = float(bt.get("start") or 0.0)
+        b_dur = max(2.5, float(bt.get("duration") or 5.5))
+        queries = _build_beat_queries(beat, topic)
+        cuts = fetch_scene_video_cuts(
+            queries=queries,
+            duration_sec=b_dur,
+            media_dir=media_dir,
+            used_urls=used_urls,
+            target_w=1920,
+            target_h=1080,
+            cut_len_range=(2.5, 4.0),
+            transition_hint=beat.get("transition"),
+            tag_prefix=f"b{idx:03d}",
+            mock=mock,
+        )
+        beat_cuts[idx] = cuts
 
-    wiki_count = sum(1 for m in beat_media.values() if m.get("source") in ("wikipedia", "wikimedia_commons"))
-    vid_count = sum(1 for m in beat_media.values() if m.get("type") == "video")
-    print(f"[longform] Fetched {vid_count} moving video clip(s) + {wiki_count} real Wikipedia/Wikimedia photos across {len(flat_beats)} beats.")
+        t_cur = b_start
+        for ci, c in enumerate(cuts):
+            if ci > 0:
+                mid_cut_timestamps.append(round(t_cur, 3))
+            t_cur += float(c.get("dur_sec") or 0.0)
+            if c.get("type") == "video":
+                vid_count += 1
+            if c.get("source") in ("wikipedia", "wikimedia_commons", "wikimedia_video"):
+                wiki_count += 1
+            cred = str(c.get("credit") or "").strip()
+            if cred and cred not in credits_seen:
+                credits_seen.append(cred)
 
-    # 5. Fetch Hero Wikipedia photo & build high-CTR 1280x720 YouTube thumbnail.jpg
+    print(
+        f"[longform] Prepared {vid_count} moving video cut(s) + {wiki_count} Wikipedia/Wikimedia visual(s) "
+        f"across {len(flat_beats)} beats."
+    )
+
+    # Mix subtle whooshes on mid-beat cut boundaries
+    if mid_cut_timestamps:
+        mix_cut_sfx_into_master(Path(audio_info["master_wav"]), mid_cut_timestamps, gain=0.30)
+
+    # 5. Fetch Hero image (or extract hero frame from first HD video cut) & build 1280x720 thumbnail.jpg
     thumb_query = str(script.get("thumbnail_query") or topic)
     hero_media = fetch_longform_beat_media(
         thumb_query, 999, media_dir, used_urls=set(), mock=mock, allow_video=False
     )
     hero_path = Path(hero_media["path"])
     if hero_media.get("source") == "editorial_studio":
-        # Prefer first real Wikipedia beat photo if thumbnail query missed
+        extracted_any = False
         for idx in range(len(flat_beats)):
-            if beat_media[idx].get("type") == "image" and beat_media[idx].get("source") in ("wikipedia", "wikimedia_commons"):
-                hero_path = Path(beat_media[idx]["path"])
+            for c in beat_cuts.get(idx, []):
+                cp = Path(str(c.get("path") or "")) if c.get("path") else None
+                if c.get("type") == "video" and cp and cp.exists():
+                    out_h = media_dir / "hero_thumb_frame.jpg"
+                    got = extract_hero_frame_from_video(cp, out_h, at_sec=0.8)
+                    if got and got.exists():
+                        hero_path = got
+                        extracted_any = True
+                        break
+                elif c.get("type") == "image" and cp and cp.exists():
+                    hero_path = cp
+                    extracted_any = True
+                    break
+            if extracted_any:
                 break
 
     renders_dir = day_dir / "renders"
@@ -118,16 +183,17 @@ def produce_longform_documentary(
     thumbnail_jpg = renders_dir / f"documentary_{day_dir.name}_{slot_tag}_thumbnail.jpg"
     build_youtube_thumbnail_16x9(script, hero_path, thumbnail_jpg)
 
-    # 6. Render 1920x1080 @ 24fps documentary via parallel FFmpeg workers + ASS subtitles
-    render_longform_video(
+    # 6. Render 1920x1080 @ 30fps chapter-batched documentary via Remotion (single bundle + Chrome)
+    render_longform_via_remotion(
         beats=flat_beats,
         beat_timings=beat_timings,
-        beat_media=beat_media,
+        beat_cuts=beat_cuts,
         words=audio_info.get("words", []),
         master_wav=Path(audio_info["master_wav"]),
         work_dir=work_dir,
         output_mp4=output_mp4,
-        max_workers=3,
+        fps=30,
+        crf=22,
     )
 
     # 7. Run 16:9 Automated QA

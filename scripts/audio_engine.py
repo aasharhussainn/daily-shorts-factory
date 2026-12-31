@@ -425,17 +425,43 @@ def build_audio_track(
     duck_gain = np.convolve(duck_gain, kernel, mode="same")
     bgm_ducked = bgm * duck_gain[:, None]
 
-    # Overlay studio SFX at each scene transition
+    # Overlay studio SFX: subtle hook riser + scene transition whooshes + soft pops on stat/callout cards
     sfx_track = np.zeros((total_samples, 2), dtype=np.float32)
-    for st in scene_timings:
-        kind = str(st.get("sfx") or "none").lower()
-        if kind == "none":
-            continue
-        sfx_wave = _generate_sfx_wave(kind)
-        idx = max(0, int((st["start"] - 0.06) * SAMPLE_RATE))
-        end_idx = min(total_samples, idx + len(sfx_wave))
+
+    def _place_sfx(kind: str, at_sec: float, gain: float = 1.0) -> None:
+        if not kind or kind == "none":
+            return
+        wave_arr = _generate_sfx_wave(kind) * float(gain)
+        idx = max(0, int(at_sec * SAMPLE_RATE))
+        end_idx = min(total_samples, idx + len(wave_arr))
         if end_idx > idx:
-            sfx_track[idx:end_idx] += sfx_wave[: end_idx - idx]
+            sfx_track[idx:end_idx] += wave_arr[: end_idx - idx]
+
+    # Subtle modern riser right on the opening hook (0.05s)
+    if scene_timings:
+        _place_sfx("riser", 0.05, gain=0.75)
+
+    pop_templates = {
+        "stat_counter",
+        "stat_bars",
+        "stat_callout",
+        "comparison_split",
+        "comparison_card",
+        "fact_callout",
+        "svg_callout",
+        "quote_card",
+    }
+
+    for sc, st in zip(scenes, scene_timings):
+        kind = str(st.get("sfx") or "whoosh").lower()
+        t_start = float(st["start"])
+        if kind != "none":
+            # Softened transition whoosh cleanly under narration
+            _place_sfx(kind, t_start - 0.06, gain=0.55 if kind == "whoosh" else 0.72)
+
+        tpl = str(sc.get("template") or sc.get("overlay_type") or "").lower()
+        if tpl in pop_templates and kind != "pop":
+            _place_sfx("pop", t_start + 0.18, gain=0.65)
 
     master = voice_track + bgm_ducked + sfx_track
     # Soft limiter to keep punchy loudness without clipping
@@ -455,3 +481,30 @@ def build_audio_track(
         "scene_timings": scene_timings,
         "words": all_words,
     }
+
+
+def mix_cut_sfx_into_master(
+    master_wav: Path,
+    cut_timestamps: list[float],
+    gain: float = 0.42,
+) -> None:
+    """Overlay subtle whoosh SFX at mid-scene 2-4s B-roll cut boundaries."""
+    if not master_wav.exists() or not cut_timestamps:
+        return
+    arr = _read_audio_as_stereo_float(master_wav, sr=SAMPLE_RATE).copy()
+    total_samples = len(arr)
+    whoosh = _generate_sfx_wave("whoosh") * float(gain)
+
+    for ts in sorted(set(round(float(t), 2) for t in cut_timestamps)):
+        if ts < 0.6:
+            continue
+        idx = int((ts - 0.05) * SAMPLE_RATE)
+        if idx < 0 or idx >= total_samples:
+            continue
+        end_idx = min(total_samples, idx + len(whoosh))
+        arr[idx:end_idx] += whoosh[: end_idx - idx]
+
+    arr = np.tanh(arr * 1.02) * 0.96
+    _write_wav_stereo(master_wav, arr, sr=SAMPLE_RATE)
+    print(f"[audio] Mixed {len(cut_timestamps)} subtle cut-transition whoosh(es) into {master_wav.name}")
+

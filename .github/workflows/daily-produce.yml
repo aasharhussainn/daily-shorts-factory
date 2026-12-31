@@ -43,6 +43,37 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r requirements.txt
 
+      - name: Set up Node.js 22 & npm cache (for Remotion mock_mode render)
+        if: inputs.mock_mode == true
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: remotion/package-lock.json
+
+      - name: Restore Remotion chrome-headless-shell cache
+        if: inputs.mock_mode == true
+        uses: actions/cache@v4
+        with:
+          path: |
+            .remotion
+            remotion/node_modules/.remotion
+          key: remotion-browser-${{ runner.os }}-${{ hashFiles('remotion/package-lock.json') }}
+
+      - name: Install Remotion dependencies & ensure chrome-headless-shell (mock_mode only)
+        if: inputs.mock_mode == true
+        run: |
+          npm --prefix remotion ci --no-audit --no-fund
+          npx --prefix remotion remotion browser ensure
+
+      - name: Restore 24h Pixabay API cache
+        uses: actions/cache@v4
+        with:
+          path: cache/pixabay_api_cache.json
+          key: pixabay-cache-${{ github.run_id }}
+          restore-keys: |
+            pixabay-cache-
+
       - name: Run Stage 1 Daily 6-Option Pitch (Analytics -> Discover -> 6 Scripts -> Pitch Email)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -60,7 +91,6 @@ jobs:
           TTS_RATE: ${{ vars.TTS_RATE || '+6%' }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           PYTHONPATH: "."

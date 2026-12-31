@@ -19,19 +19,24 @@ from scripts.core.gemini_client import GeminiClient
 from scripts.core.state_store import load_jobs, load_performance_memory, read_json, write_json
 
 SCENE_TEMPLATES_DOC = """
-Available documentary visual templates (pick diverse templates across scenes so the reel feels interactive and real—never repetitive!):
-1. "broll_headline": Full-bleed real documentary photo/video with dark editorial gradient, category badge, kinetic headline + yellow marker highlight on key phrase.
+Available Remotion animated motion-graphics templates (vary them across scenes so visuals change every 2–3 seconds!):
+1. "broll_kinetic": Full-bleed moving HD Pixabay B-roll video with vignette, light-leak, animated category pill + SVG icon + bold headline with sweeping yellow highlighter.
    Extra fields: {"badge": "SCIENCE EXPLAINED", "headline": "SHORT PUNCHY TITLE", "highlight_word": "KEY WORD"}
-2. "news_clipping": Realistic textured paper newspaper/report clipping tilted slightly on dark studio desk with animated yellow highlighter sweeping across the key evidence line!
+2. "news_clipping": Tilted archival newspaper clipping with animated sweeping yellow highlighter & slamming "VERIFIED" stamp over moving B-roll.
    Extra fields: {"source": "AVIATION ARCHIVE · 2024", "headline": "Article Headline Here", "quote": "Short real evidence line...", "highlight_phrase": "exact phrase to highlight"}
-3. "stat_counter": High-impact animated number counter (counts up smoothly!) + horizontal comparison bar over darkened real B-roll.
+3. "stat_counter": Animated spring number counter (counts up smoothly!) + 4-bar rising chart over darkened moving B-roll — ALWAYS use whenever the script mentions numbers, percentages, dollars, or dates!
    Extra fields: {"stat_value": 87, "stat_prefix": "", "stat_suffix": "%", "stat_label": "of people miss this detail", "bar_pct": 87, "sub_note": "Source: Industry study"}
-4. "comparison_split": Top-vs-Bottom MYTH vs REALITY (or THEN vs NOW) split-screen with animated divider & stamp badges.
+4. "comparison_split": 3D-tilted MYTH vs REALITY (or THEN vs NOW) cards slamming in with a spring-popping center VS medallion.
    Extra fields: {"top_label": "WHAT PEOPLE THINK", "top_text": "Short myth text", "bottom_label": "THE REAL TRUTH", "bottom_text": "Short real fact"}
-5. "timeline_map": Documentary dossier timeline/location card with animated milestone dots lighting up in sequence.
+5. "timeline_map": Animated dossier timeline with a glowing yellow progress beam shooting across 3 milestone dots.
    Extra fields: {"location_tag": "WORLDWIDE · TIMELINE", "milestones": [{"year": "1954", "text": "Short step 1"}, {"year": "1972", "text": "Short step 2"}, {"year": "TODAY", "text": "Short step 3"}]}
-6. "fact_callout": Crisp documentary reveal card with hand-drawn red circle/underline annotation & bold takeaway.
+6. "fact_callout": 3D-tilted glowing callout card + animated hand-drawn red SVG circle & curved red arrow pointing at the focal detail.
    Extra fields: {"tag": "KEY TAKEAWAY", "statement": "Short clear reveal sentence", "circled_word": "ONE WORD"}
+
+Extra Remotion motion-graphics fields for EVERY scene:
+- "visual_cuts": array of 2 short concrete moving-video search queries for Pixabay Videos API (2–3 visual action nouns each, e.g. ["airplane takeoff clouds", "cockpit instruments night"]).
+- "transition": "whip_pan" | "zoom_cut" | "slide_left" | "flash_cut" | "scale_pop"
+- "icon_hint": "globe" | "brain" | "bolt" | "chart" | "warning" | "clock" | "rocket" | "shield" | "money" | "search" | "arrow_up" | "eye"
 """
 
 
@@ -53,10 +58,10 @@ The creator reviewed the previous draft and replied:
 Previous script plan to revise:
 {json.dumps(previous_plan or {}, indent=2)[:2800]}
 
-Apply the creator's feedback faithfully while keeping all style rules, easy English, and documentary visuals intact!
+Apply the creator's feedback faithfully while keeping all style rules, easy English, and animated motion graphics intact!
 """
 
-    return f"""You are a world-class educational YouTube Shorts writer & documentary motion-graphics director (Dhruv Rathee / Vox / Johnny Harris style).
+    return f"""You are a world-class educational YouTube Shorts writer & Remotion motion-graphics director (Dhruv Rathee / Vox / Johnny Harris style).
 
 === CREATOR STYLE GUIDE ===
 {style_guide}
@@ -75,39 +80,42 @@ Apply the creator's feedback faithfully while keeping all style rules, easy Engl
 {SCENE_TEMPLATES_DOC}
 
 TASK:
-Create ONE completely original, fact-checked, 35–42 second (90–110 spoken words) educational Short in VERY EASY, SIMPLE ENGLISH.
+Create ONE completely original, fact-checked, 30–38 second (80–100 spoken words) educational Short in VERY EASY, SIMPLE ENGLISH.
 - Double down on winning sub-niches/hooks from performance memory (80% proven, 20% fresh angle) and strictly avoid any patterns listed in `avoid_patterns`.
 - NEVER copy any of the 3 viral transcripts—use their structural rhythm to explain a FRESH, fascinating real-world topic!
-- Break the narration into 6 to 8 tight visual scenes (4–6 seconds each).
-- For EVERY scene, provide a concrete real-world `visual_query` (2–4 plain nouns for real stock footage/Wikimedia documentary photography, e.g. "commercial airplane window cabin", "supermarket aisle shopping", "ocean cargo ship aerial") and choose a varied `template` from the 6 templates above so consecutive scenes NEVER repeat the same template!
+- Break the narration into 6 to 7 tight visual scenes (4–6 seconds each).
+- For EVERY scene, provide `visual_query` (primary Pixabay HD video keywords), `visual_cuts` (2 distinct 2–3 word moving-footage queries for fast 2–4s cuts!), `transition`, `icon_hint`, and a varied `template` (use `stat_counter` or `comparison_split` whenever numbers, percentages, or dates are spoken!).
 - For EVERY scene, choose an `sfx` cue: "whoosh" | "pop" | "highlighter" | "tick" | "riser" | "none".
 
 Return ONLY valid JSON with this exact schema:
 {{
   "topic_category": "everyday_science | psychology_mind | hidden_history | geopolitics_world | mysteries_explained | money_economics",
   "hook_style": "shocking_question | myth_buster | hidden_fact | counterintuitive_stat",
-  "target_duration_sec": 38,
+  "target_duration_sec": 34,
   "cover_hook": "3 TO 5 BOLD UPPERCASE WORDS",
   "cover_highlight_word": "ONE_WORD",
-  "youtube_title": "Catchy curiosity title under 68 chars #Shorts",
+  "youtube_title": "Catchy curiosity title under 58 chars #Shorts",
   "youtube_description": "2-3 simple lines explaining the topic + engaging question + #Shorts #Facts #Explained",
   "youtube_tags": ["tag1", "tag2", "tag3", "tag4", "tag5", "tag6", "shorts", "facts"],
   "why_chosen_summary": "1-2 sentences explaining how performance_memory and today's viral patterns shaped this topic & hook.",
   "parts": {{
     "01_hook": "0-3s spoken lines...",
-    "02_setup_mystery": "3-9s spoken lines...",
-    "03_twist_explanation": "9-32s spoken lines...",
-    "04_cta": "32-40s spoken lines..."
+    "02_setup_mystery": "3-8s spoken lines...",
+    "03_twist_explanation": "8-26s spoken lines...",
+    "04_cta": "26-34s spoken lines..."
   }},
   "scenes": [
     {{
       "scene_id": 1,
       "part": "01_hook",
-      "chapter_label": "THE QUESTION",
+      "chapter_label": "01 · THE HOOK",
       "narration": "Exact simple English spoken sentences for this scene.",
-      "visual_query": "2-4 real world photography keywords",
-      "template": "broll_headline",
-      "sfx": "whoosh",
+      "visual_query": "2-3 moving video nouns for Pixabay",
+      "visual_cuts": ["first moving shot query", "second moving shot query"],
+      "transition": "zoom_cut",
+      "icon_hint": "bolt",
+      "template": "broll_kinetic",
+      "sfx": "riser",
       "accent_color": "#FFD60A",
       "template_data": {{
         "badge": "EVERYDAY MYSTERY",

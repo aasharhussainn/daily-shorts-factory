@@ -125,7 +125,7 @@ REQUIREMENTS FOR EVERY OPTION:
 - `engagement_comment`: 1 short, debate-sparking comment to auto-post immediately under the Short to boost early comments!
 - `cover_hook`: A punchy **3 to 5 word** ALL-CAPS thumbnail title hook that complements (does NOT verbatim repeat) the title (NO emojis, NO hashtags).
 - `cover_highlight_word`: EXACTLY ONE impactful word from `cover_hook` to highlight in warm gold/amber on the cover thumbnail.
-- 5 to 6 visual scenes per Short (5–6 seconds each) using varied templates (never repeat the same template back-to-back) and concrete 2–4 word real-world Wikipedia/Wikimedia photography `visual_query` strings.
+- 5 to 6 visual scenes per Short (5–6 seconds each) using varied templates (use `stat_counter` or `comparison_split` whenever numbers, percentages, or dates appear!) and include `visual_cuts` (2 short 2–3 word Pixabay moving-video queries), `transition`, and `icon_hint` for every scene.
 
 Return ONLY valid JSON matching this exact schema:
 {{
@@ -158,9 +158,12 @@ Return ONLY valid JSON matching this exact schema:
           "part": "01_hook",
           "chapter_label": "01 · THE HOOK",
           "narration": "Exact spoken lines for scene 1.",
-          "visual_query": "2-4 plain real photography nouns",
-          "template": "broll_headline",
-          "sfx": "whoosh",
+          "visual_query": "2-3 moving video nouns for Pixabay",
+          "visual_cuts": ["first moving shot query", "second moving shot query"],
+          "transition": "zoom_cut",
+          "icon_hint": "bolt",
+          "template": "broll_kinetic",
+          "sfx": "riser",
           "accent_color": "#F59E0B",
           "template_data": {{
             "badge": "EVERYDAY SCIENCE",

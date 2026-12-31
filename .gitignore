@@ -28,6 +28,15 @@ data/**/renders/
 data/**/clips/
 data/**/frames/
 
+# Remotion runtime & Pixabay 24h API cache
+remotion/node_modules/
+remotion/public/run_*/
+remotion/.bundle-cache/
+.remotion/
+remotion/.remotion/
+cache/
+.cache/
+
 # OS / IDE
 .DS_Store
 Thumbs.db

@@ -133,7 +133,10 @@ Return ONLY valid JSON:
     {{
       "beat_in_chapter": 1,
       "narration": "Vivid, detailed, easy-English narration sentences for this beat...",
-      "visual_query": "concrete Wikipedia article photo query matching this exact beat",
+      "visual_query": "concrete primary Pixabay moving-video query matching this beat",
+      "visual_cuts": ["first 2-3 word moving shot", "second moving shot", "third moving shot"],
+      "transition": "whip_pan | zoom_cut | slide_left | flash_cut | scale_pop",
+      "icon_hint": "globe | brain | bolt | chart | warning | clock | rocket | shield | money | search | arrow_up | eye",
       "overlay_type": "{first_overlay}",
       "sfx": "whoosh | pop | highlighter | tick | riser | none",
       "overlay_data": {{}}
