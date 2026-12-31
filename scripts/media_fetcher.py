@@ -444,7 +444,161 @@ def generate_editorial_backdrop(
     return out_path
 
 
+def _fetch_wikimedia_video(
+    query: str,
+    media_dir: Path,
+    used_urls: set[str] | None = None,
+    max_size_mb: float = 16.0,
+) -> tuple[Path | None, str, bool]:
+    """Fetch a real free Creative Commons / Public Domain video clip (.webm/.mp4/.ogv) from Wikimedia Commons."""
+    used = used_urls if used_urls is not None else set()
+    tokens = [t for t in query.strip().split() if len(t) > 2]
+    attempts = [query]
+    if len(tokens) >= 2:
+        attempts.append(" ".join(tokens[:2]))
+    if tokens:
+        attempts.append(tokens[0])
+
+    seen_q: set[str] = set()
+    for q in attempts[:2]:
+        if q in seen_q:
+            continue
+        seen_q.add(q)
+        try:
+            resp = requests.get(
+                "https://commons.wikimedia.org/w/api.php",
+                headers={"User-Agent": USER_AGENT},
+                params={
+                    "action": "query",
+                    "format": "json",
+                    "generator": "search",
+                    "gsrsearch": f"{q} filetype:video",
+                    "gsrnamespace": 6,
+                    "gsrlimit": 8,
+                    "prop": "imageinfo",
+                    "iiprop": "url|size|mime",
+                },
+                timeout=10,
+            )
+            if resp.status_code != 200:
+                continue
+            pages = (resp.json().get("query") or {}).get("pages") or {}
+            candidates: list[tuple[int, str, str, str]] = []
+            for p in pages.values():
+                title = str(p.get("title") or "")
+                low = title.lower()
+                if any(tok in low for tok in ("pronunciation", "spoken", "sign_language", "lecture", "interview")):
+                    continue
+                infos = p.get("imageinfo") or []
+                if not infos:
+                    continue
+                info = infos[0]
+                mime = str(info.get("mime") or "").lower()
+                size = int(info.get("size") or 0)
+                w = int(info.get("width") or 0)
+                h = int(info.get("height") or 0)
+                url = str(info.get("url") or "")
+                if not url or url in used:
+                    continue
+                if not any(ext in mime or low.endswith(ext) for ext in ("webm", "mp4", "ogg", "ogv")):
+                    continue
+                if w < 420 or h < 240:
+                    continue
+                if size < 150_000 or size > int(max_size_mb * 1024 * 1024):
+                    continue
+                ext = ".mp4" if "mp4" in mime or low.endswith(".mp4") else (".webm" if "webm" in mime or low.endswith(".webm") else ".ogv")
+                clean_name = title.replace("File:", "")[:60]
+                candidates.append((w * h, url, ext, f"Wikimedia Video: {clean_name}"))
+
+            candidates.sort(key=lambda x: x[0], reverse=True)
+            for _, url, ext, credit in candidates[:2]:
+                out = media_dir / f"wikivid_{_slug(q)}_{hashlib.md5(url.encode()).hexdigest()[:6]}{ext}"
+                if _download_file(url, out, timeout=22):
+                    # Verify FFmpeg can decode at least 1 video stream quickly
+                    probe = subprocess.run(
+                        [
+                            "ffprobe",
+                            "-v",
+                            "error",
+                            "-select_streams",
+                            "v:0",
+                            "-show_entries",
+                            "stream=width,height",
+                            "-of",
+                            "csv=p=0",
+                            str(out),
+                        ],
+                        capture_output=True,
+                        text=True,
+                    )
+                    if probe.returncode == 0 and probe.stdout.strip():
+                        used.add(url)
+                        return out, credit, True
+                    out.unlink(missing_ok=True)
+        except requests.RequestException:
+            return None, "", False
+        except Exception as exc:
+            print(f"[media] Wikimedia video lookup skipped for '{q}': {exc}")
+    return None, "", True
+
+
+def _fetch_nasa_video(
+    query: str,
+    media_dir: Path,
+    used_urls: set[str] | None = None,
+) -> tuple[Path | None, str]:
+    """Fetch a 100% free public-domain HD MP4 video clip from NASA Images API (zero API key needed)."""
+    used = used_urls if used_urls is not None else set()
+    try:
+        resp = requests.get(
+            "https://images-api.nasa.gov/search",
+            headers={"User-Agent": USER_AGENT},
+            params={"q": query, "media_type": "video", "page_size": 5},
+            timeout=10,
+        )
+        if resp.status_code != 200:
+            return None, ""
+        items = ((resp.json().get("collection") or {}).get("items")) or []
+        for item in items[:3]:
+            href = item.get("href")
+            data_list = item.get("data") or [{}]
+            title = str(data_list[0].get("title") or query)[:55]
+            if not href:
+                continue
+            a_resp = requests.get(href, headers={"User-Agent": USER_AGENT}, timeout=8)
+            if a_resp.status_code != 200:
+                continue
+            assets = a_resp.json() if isinstance(a_resp.json(), list) else []
+            # Prefer ~medium or ~mobile MP4 (fast download, crisp HD, <15 MB)
+            mp4s = [u for u in assets if isinstance(u, str) and u.lower().endswith(".mp4") and u not in used]
+            ranked = sorted(
+                mp4s,
+                key=lambda u: (0 if "~medium" in u else (1 if "~small" in u else (2 if "~mobile" in u else 3))),
+            )
+            for vurl in ranked[:2]:
+                # Quick HEAD check so we don't download a 200 MB raw NASA reel
+                try:
+                    h_resp = requests.head(vurl, headers={"User-Agent": USER_AGENT}, timeout=6, allow_redirects=True)
+                    cl = int(h_resp.headers.get("Content-Length") or 0)
+                    if cl > 18 * 1024 * 1024:
+                        continue
+                except Exception:
+                    pass
+                out = media_dir / f"nasa_{_slug(query)}_{hashlib.md5(vurl.encode()).hexdigest()[:6]}.mp4"
+                if _download_file(vurl, out, timeout=22):
+                    used.add(vurl)
+                    return out, f"NASA Public Domain: {title}"
+    except Exception:
+        pass
+    return None, ""
+
+
 _WIKIMEDIA_AVAILABLE = True
+_NASA_HINT_WORDS = {
+    "space", "rocket", "satellite", "planet", "earth", "orbit", "moon", "mars", "sun",
+    "astronaut", "nasa", "ocean", "hurricane", "storm", "climate", "atmosphere", "jet",
+    "aircraft", "airplane", "flight", "volcano", "glacier", "ice", "star", "galaxy", "solar",
+}
 
 
 def fetch_scene_media(
@@ -471,7 +625,25 @@ def fetch_scene_media(
             print(f"[media] Scene {scene_id}: fetched real Pixabay {mtype} ({mpath.name})")
             return {"type": mtype, "path": mpath, "source": f"pixabay_{mtype}", "credit": "Pixabay"}
 
-    # 2. Try curated English Wikipedia article photos (100% free, zero API key!)
+    # 2. Try ZERO-API-KEY real public-domain video footage (NASA for science/space/earth + Wikimedia Commons video!)
+    if _WIKIMEDIA_AVAILABLE and not mock:
+        q_words = set(query.lower().split())
+        if q_words & _NASA_HINT_WORDS:
+            nv, ncred = _fetch_nasa_video(query, media_dir)
+            if nv:
+                print(f"[media] Scene {scene_id}: fetched real NASA HD video ({nv.name})")
+                return {"type": "video", "path": nv, "source": "nasa_video", "credit": ncred}
+
+        # Mix real Wikimedia moving video clips on alternating scenes so Shorts have real motion!
+        if scene_id in (1, 3, 5):
+            wv, wcred, net_ok = _fetch_wikimedia_video(query, media_dir)
+            if not net_ok:
+                _WIKIMEDIA_AVAILABLE = False
+            if wv:
+                print(f"[media] Scene {scene_id}: fetched real Wikimedia Commons video ({wv.name})")
+                return {"type": "video", "path": wv, "source": "wikimedia_video", "credit": wcred}
+
+    # 3. Try curated English Wikipedia article photos (100% free, zero API key!)
     if _WIKIMEDIA_AVAILABLE:
         wp, credit, net_ok = _fetch_wikipedia_article_photo(query, media_dir, prefer_landscape=False)
         if not net_ok:
@@ -480,7 +652,7 @@ def fetch_scene_media(
             print(f"[media] Scene {scene_id}: fetched real Wikipedia photo ({wp.name})")
             return {"type": "image", "path": wp, "source": "wikipedia", "credit": credit}
 
-    # 3. Try Wikimedia Commons search (100% free, zero API key!)
+    # 4. Try Wikimedia Commons search (100% free, zero API key!)
     if _WIKIMEDIA_AVAILABLE:
         wiki, credit, net_ok = _fetch_wikimedia_photo(query, media_dir, prefer_landscape=False)
         if not net_ok:
@@ -501,12 +673,37 @@ def fetch_longform_beat_media(
     media_dir: Path,
     used_urls: set[str],
     mock: bool = False,
+    allow_video: bool = True,
 ) -> dict[str, Any]:
-    """Fetch a crisp 16:9-friendly real documentary photo for a long-form beat (Wikipedia -> Wikimedia -> Studio)."""
+    """Fetch real moving video footage (Pexels/Pixabay/NASA/Wikimedia) or curated 16:9 Wikipedia photos."""
     global _WIKIMEDIA_AVAILABLE
     media_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. Curated Wikipedia Article photo (100% free, zero API key, highest topic accuracy!)
+    # 1. Mix real moving video clips into documentary beats (~every 2nd/3rd beat) for dynamic motion!
+    if allow_video and not mock:
+        # Optional free Pexels/Pixabay HD video if configured
+        pvid = _fetch_pexels_video(query, media_dir)
+        if pvid:
+            return {"type": "video", "path": pvid, "source": "pexels_video", "credit": "Pexels"}
+
+        pb = _fetch_pixabay_media(query, media_dir)
+        if pb and pb[0] == "video":
+            return {"type": "video", "path": pb[1], "source": "pixabay_video", "credit": "Pixabay"}
+
+        # Zero-API-key real public-domain video footage (NASA + Wikimedia Commons video)
+        if _WIKIMEDIA_AVAILABLE and (beat_idx % 3 == 1):
+            q_words = set(query.lower().split())
+            if q_words & _NASA_HINT_WORDS:
+                nv, ncred = _fetch_nasa_video(query, media_dir, used_urls=used_urls)
+                if nv:
+                    return {"type": "video", "path": nv, "source": "nasa_video", "credit": ncred}
+            wv, wcred, net_ok = _fetch_wikimedia_video(query, media_dir, used_urls=used_urls, max_size_mb=14.0)
+            if not net_ok:
+                _WIKIMEDIA_AVAILABLE = False
+            if wv:
+                return {"type": "video", "path": wv, "source": "wikimedia_video", "credit": wcred}
+
+    # 2. Curated Wikipedia Article photo (100% free, zero API key, highest topic accuracy!)
     if _WIKIMEDIA_AVAILABLE:
         wp, credit, net_ok = _fetch_wikipedia_article_photo(
             query, media_dir, prefer_landscape=True, used_urls=used_urls
@@ -516,7 +713,7 @@ def fetch_longform_beat_media(
         if wp:
             return {"type": "image", "path": wp, "source": "wikipedia", "credit": credit}
 
-    # 2. Wikimedia Commons high-res landscape documentary photo (100% free, zero API key!)
+    # 3. Wikimedia Commons high-res landscape documentary photo (100% free, zero API key!)
     if _WIKIMEDIA_AVAILABLE:
         wiki, credit, net_ok = _fetch_wikimedia_photo(
             query, media_dir, prefer_landscape=True, used_urls=used_urls
@@ -526,20 +723,26 @@ def fetch_longform_beat_media(
         if wiki:
             return {"type": "image", "path": wiki, "source": "wikimedia_commons", "credit": credit}
 
-    # 3. Optional free Pixabay photo if configured
+    # 4. Optional free Pixabay photo if configured
     if not mock:
         pb = _fetch_pixabay_media(query, media_dir)
         if pb and pb[0] == "image":
             return {"type": "image", "path": pb[1], "source": "pixabay_image", "credit": "Pixabay"}
 
-    # 4. Crisp 16:9 editorial documentary backdrop fallback
+    # 5. Crisp 16:9 editorial documentary backdrop fallback
     fallback = media_dir / f"editorial_16x9_{beat_idx:03d}.jpg"
     generate_editorial_backdrop(query, beat_idx, fallback, width=1920, height=1080)
     return {"type": "image", "path": fallback, "source": "editorial_studio", "credit": ""}
 
 
-def extract_video_frames(video_path: Path, fps: int, num_frames: int) -> list[Image.Image]:
-    """Decode a real stock video clip cleanly via FFmpeg into 1080x1920 cropped frames."""
+def extract_video_frames(
+    video_path: Path,
+    fps: int,
+    num_frames: int,
+    target_w: int = TARGET_W,
+    target_h: int = TARGET_H,
+) -> list[Image.Image]:
+    """Decode a real stock/Wikimedia/NASA video clip cleanly via FFmpeg into cropped RGB frames."""
     frames: list[Image.Image] = []
     cmd = [
         "ffmpeg",
@@ -551,7 +754,7 @@ def extract_video_frames(video_path: Path, fps: int, num_frames: int) -> list[Im
         "-i",
         str(video_path),
         "-vf",
-        f"fps={fps},scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920",
+        f"fps={fps},scale={target_w}:{target_h}:force_original_aspect_ratio=increase,crop={target_w}:{target_h}",
         "-frames:v",
         str(num_frames),
         "-f",
@@ -561,15 +764,16 @@ def extract_video_frames(video_path: Path, fps: int, num_frames: int) -> list[Im
         "pipe:1",
     ]
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
-    frame_bytes = TARGET_W * TARGET_H * 3
+    frame_bytes = target_w * target_h * 3
     try:
         assert proc.stdout is not None
         for _ in range(num_frames):
             raw = proc.stdout.read(frame_bytes)
             if len(raw) < frame_bytes:
                 break
-            frames.append(Image.frombytes("RGB", (TARGET_W, TARGET_H), raw))
+            frames.append(Image.frombytes("RGB", (target_w, target_h), raw))
     finally:
         proc.kill()
         proc.wait()
     return frames
+

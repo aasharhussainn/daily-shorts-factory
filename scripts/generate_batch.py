@@ -783,6 +783,8 @@ HOW TO REPLY RIGHT HERE IN THIS CHAT
   • SKIP             -> Dismiss this idea
 
 (Daily limit: max 3 Shorts + 2 Long Videos OR 4 Shorts + 1 Long Video per day — Long Videos always get priority!)
+Need instant processing right after replying? Tap 'Run workflow' here:
+https://github.com/aasharhussainn/daily-shorts-factory/actions/workflows/approval-and-publish.yml
 """
     return subject, body
 
@@ -803,7 +805,7 @@ def format_long_idea_email(
     peak_str = " / ".join(peak_long[:2])
 
     body = f"""LONG-FORM 14–17 MIN DOCUMENTARY IDEA #{num} ({lopt.get('sub_niche_label', lopt.get('topic_category'))})
-Format: 16:9 1080p HD · Real Free Wikipedia Photos · Music & SFX · 1280x720 Custom Thumbnail
+Format: 16:9 1080p HD · Animated Documentary Graphics & Free Stock/Wikipedia Video · Music & SFX · High-CTR 1280x720 Thumbnail
 
 Title:          {title}
 Thumbnail Hook: {lopt.get('thumbnail_hook', '')}
@@ -817,13 +819,15 @@ Thumbnail Hook: {lopt.get('thumbnail_hook', '')}
 ------------------------------------------------------------
 HOW TO REPLY RIGHT HERE IN THIS CHAT
 ------------------------------------------------------------
-  • YES                   -> Produce full 14–17 min documentary & auto-schedule at your peak active-viewer hour ({peak_str} PKT)
+  • YES                   -> Produce full 14–17 min animated documentary & auto-schedule at your peak active-viewer hour ({peak_str} PKT)
   • NOW                   -> Produce & publish IMMEDIATELY on YouTube
   • PREVIEW               -> Produce & send Google Drive streaming link + thumbnail.jpg here first
   • CUSTOM: <your topic>  -> Replace this topic with ANY custom documentary idea you want!
   • SKIP                  -> Dismiss this idea
 
 (Daily limit: max 2 Long Videos + 3 Shorts OR 1 Long Video + 4 Shorts per day — Long Videos always run FIRST!)
+Need instant processing right after replying? Tap 'Run workflow' here:
+https://github.com/aasharhussainn/daily-shorts-factory/actions/workflows/approval-and-publish.yml
 """
     return subject, body
 

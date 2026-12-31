@@ -22,10 +22,11 @@ tmp/
 *.m4a
 *.vtt
 *.srt
-data/*/media/
-data/*/audio/
-data/*/renders/
-data/*/frames/
+data/**/media/
+data/**/audio/
+data/**/renders/
+data/**/clips/
+data/**/frames/
 
 # OS / IDE
 .DS_Store

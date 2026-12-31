@@ -96,16 +96,19 @@ def produce_longform_documentary(
             credits_seen.append(cred)
 
     wiki_count = sum(1 for m in beat_media.values() if m.get("source") in ("wikipedia", "wikimedia_commons"))
-    print(f"[longform] Fetched real Wikipedia/Wikimedia photos for {wiki_count}/{len(flat_beats)} beats.")
+    vid_count = sum(1 for m in beat_media.values() if m.get("type") == "video")
+    print(f"[longform] Fetched {vid_count} moving video clip(s) + {wiki_count} real Wikipedia/Wikimedia photos across {len(flat_beats)} beats.")
 
     # 5. Fetch Hero Wikipedia photo & build high-CTR 1280x720 YouTube thumbnail.jpg
     thumb_query = str(script.get("thumbnail_query") or topic)
-    hero_media = fetch_longform_beat_media(thumb_query, 999, media_dir, used_urls=set(), mock=mock)
+    hero_media = fetch_longform_beat_media(
+        thumb_query, 999, media_dir, used_urls=set(), mock=mock, allow_video=False
+    )
     hero_path = Path(hero_media["path"])
     if hero_media.get("source") == "editorial_studio":
         # Prefer first real Wikipedia beat photo if thumbnail query missed
         for idx in range(len(flat_beats)):
-            if beat_media[idx].get("source") in ("wikipedia", "wikimedia_commons"):
+            if beat_media[idx].get("type") == "image" and beat_media[idx].get("source") in ("wikipedia", "wikimedia_commons"):
                 hero_path = Path(beat_media[idx]["path"])
                 break
 

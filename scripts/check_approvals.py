@@ -78,13 +78,30 @@ def _normalize_title(title: str | None) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+def _youtube_quota_date_str(dt: datetime | None = None) -> str:
+    """Return YYYY-MM-DD in YouTube Data API v3's real quota timezone (Pacific Time, resets ~1:00 PM PKT)."""
+    from zoneinfo import ZoneInfo
+
+    try:
+        pt_tz = ZoneInfo("America/Los_Angeles")
+    except Exception:
+        pt_tz = timezone(timedelta(hours=-8))
+    ref = dt or datetime.now(timezone.utc)
+    if ref.tzinfo is None:
+        ref = ref.replace(tzinfo=timezone.utc)
+    return ref.astimezone(pt_tz).strftime("%Y-%m-%d")
+
+
 def _count_uploads_today_by_format(jobs: list[dict[str, Any]]) -> dict[str, int]:
-    """Count today's UTC published uploads split by longform vs short."""
-    today_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    """Count today's YouTube API quota-day (Pacific Time) published uploads split by longform vs short."""
+    today_pt = _youtube_quota_date_str()
     long_cnt = 0
     short_cnt = 0
     for j in jobs:
-        if j.get("status") == "PUBLISHED" and str(j.get("published_at_utc") or "").startswith(today_utc):
+        if j.get("status") != "PUBLISHED":
+            continue
+        pub_dt = _parse_iso(j.get("published_at_utc"))
+        if pub_dt and _youtube_quota_date_str(pub_dt) == today_pt:
             if j.get("format") == "longform":
                 long_cnt += 1
             else:
@@ -93,7 +110,7 @@ def _count_uploads_today_by_format(jobs: list[dict[str, Any]]) -> dict[str, int]
 
 
 def _check_daily_upload_quota(jobs: list[dict[str, Any]], fmt: str) -> tuple[bool, str]:
-    """Enforce exact daily policy: max (3 Reels + 2 Long Videos) OR (4 Reels + 1 Long Video) per UTC day."""
+    """Enforce exact daily policy: max (3 Reels + 2 Long Videos) OR (4 Reels + 1 Long Video) per YT quota day."""
     counts = _count_uploads_today_by_format(jobs)
     total = counts["total"]
     long_cnt = counts["long"]
@@ -103,8 +120,8 @@ def _check_daily_upload_quota(jobs: list[dict[str, Any]], fmt: str) -> tuple[boo
         return (
             False,
             f"Daily YouTube upload cap reached ({total}/{MAX_FREE_YT_UPLOADS_PER_UTC_DAY}: "
-            f"{long_cnt} Long + {short_cnt} Reels today). Allowed max is 3 Reels + 2 Long OR 4 Reels + 1 Long. "
-            "Reply again after 5:00 AM PKT (midnight UTC) or reply PREVIEW to save to Google Drive!",
+            f"{long_cnt} Long + {short_cnt} Reels in today's YouTube quota window). Allowed max is 3 Reels + 2 Long OR 4 Reels + 1 Long. "
+            "Quota resets daily at 1:00 PM PKT (midnight Pacific Time) — reply again then, or reply PREVIEW to save to Google Drive!",
         )
 
     if fmt == "longform":
@@ -112,7 +129,7 @@ def _check_daily_upload_quota(jobs: list[dict[str, Any]], fmt: str) -> tuple[boo
             return (
                 False,
                 f"Daily Long Video limit reached ({long_cnt}/{MAX_DAILY_LONG_UPLOADS} Long Videos uploaded today). "
-                "Reply again tomorrow after 5:00 AM PKT, or reply PREVIEW to render to Google Drive now.",
+                "Quota resets daily at 1:00 PM PKT — reply again then, or reply PREVIEW to render to Google Drive now.",
             )
         return True, ""
 
@@ -123,7 +140,7 @@ def _check_daily_upload_quota(jobs: list[dict[str, Any]], fmt: str) -> tuple[boo
             False,
             f"Daily Reels limit reached ({short_cnt}/{short_cap_today} Reels, {long_cnt}/2 Long Videos today). "
             "Your daily rule is max 3 Reels + 2 Long OR 4 Reels + 1 Long (at least 1 Long slot is always reserved). "
-            "Reply tomorrow after 5:00 AM PKT!",
+            "Quota resets daily at 1:00 PM PKT!",
         )
     return True, ""
 
