@@ -1,0 +1,410 @@
+{
+  "master_wav": "/home/runner/work/daily-shorts-factory/daily-shorts-factory/data/2026-12-31/audio/opt2/master_audio.wav",
+  "total_duration": 22.38,
+  "tts_engine": "edge-tts (en-US-BrianNeural)",
+  "scene_timings": [
+    {
+      "scene_id": 1,
+      "start": 0.4,
+      "end": 4.052,
+      "duration": 3.652,
+      "sfx": "whoosh"
+    },
+    {
+      "scene_id": 2,
+      "start": 4.052,
+      "end": 8.952,
+      "duration": 4.9,
+      "sfx": "paper_flip"
+    },
+    {
+      "scene_id": 3,
+      "start": 8.952,
+      "end": 14.956,
+      "duration": 6.004,
+      "sfx": "beep"
+    },
+    {
+      "scene_id": 4,
+      "start": 14.956,
+      "end": 19.088,
+      "duration": 4.132,
+      "sfx": "click"
+    },
+    {
+      "scene_id": 5,
+      "start": 19.088,
+      "end": 22.26,
+      "duration": 3.172,
+      "sfx": "chime"
+    }
+  ],
+  "words": [
+    {
+      "word": "Your",
+      "start": 0.5,
+      "end": 0.689,
+      "scene_id": 1
+    },
+    {
+      "word": "eyes",
+      "start": 0.7,
+      "end": 0.913,
+      "scene_id": 1
+    },
+    {
+      "word": "are",
+      "start": 0.925,
+      "end": 1.031,
+      "scene_id": 1
+    },
+    {
+      "word": "actually",
+      "start": 1.042,
+      "end": 1.432,
+      "scene_id": 1
+    },
+    {
+      "word": "blind",
+      "start": 1.443,
+      "end": 1.833,
+      "scene_id": 1
+    },
+    {
+      "word": "for",
+      "start": 1.844,
+      "end": 1.974,
+      "scene_id": 1
+    },
+    {
+      "word": "forty",
+      "start": 1.986,
+      "end": 2.269,
+      "scene_id": 1
+    },
+    {
+      "word": "minutes",
+      "start": 2.281,
+      "end": 2.623,
+      "scene_id": 1
+    },
+    {
+      "word": "every",
+      "start": 2.717,
+      "end": 2.917,
+      "scene_id": 1
+    },
+    {
+      "word": "single",
+      "start": 2.929,
+      "end": 3.236,
+      "scene_id": 1
+    },
+    {
+      "word": "day",
+      "start": 3.248,
+      "end": 3.483,
+      "scene_id": 1
+    },
+    {
+      "word": "It",
+      "start": 4.152,
+      "end": 4.305,
+      "scene_id": 2
+    },
+    {
+      "word": "sounds",
+      "start": 4.317,
+      "end": 4.577,
+      "scene_id": 2
+    },
+    {
+      "word": "impossible",
+      "start": 4.588,
+      "end": 5.202,
+      "scene_id": 2
+    },
+    {
+      "word": "because",
+      "start": 5.213,
+      "end": 5.496,
+      "scene_id": 2
+    },
+    {
+      "word": "your",
+      "start": 5.508,
+      "end": 5.614,
+      "scene_id": 2
+    },
+    {
+      "word": "vision",
+      "start": 5.626,
+      "end": 5.944,
+      "scene_id": 2
+    },
+    {
+      "word": "feels",
+      "start": 5.956,
+      "end": 6.251,
+      "scene_id": 2
+    },
+    {
+      "word": "like",
+      "start": 6.263,
+      "end": 6.393,
+      "scene_id": 2
+    },
+    {
+      "word": "a",
+      "start": 6.404,
+      "end": 6.484,
+      "scene_id": 2
+    },
+    {
+      "word": "smooth",
+      "start": 6.452,
+      "end": 6.888,
+      "scene_id": 2
+    },
+    {
+      "word": "uninterrupted",
+      "start": 7.006,
+      "end": 7.666,
+      "scene_id": 2
+    },
+    {
+      "word": "movie",
+      "start": 7.678,
+      "end": 7.926,
+      "scene_id": 2
+    },
+    {
+      "word": "camera",
+      "start": 7.937,
+      "end": 8.386,
+      "scene_id": 2
+    },
+    {
+      "word": "Every",
+      "start": 9.052,
+      "end": 9.347,
+      "scene_id": 3
+    },
+    {
+      "word": "time",
+      "start": 9.359,
+      "end": 9.594,
+      "scene_id": 3
+    },
+    {
+      "word": "your",
+      "start": 9.606,
+      "end": 9.783,
+      "scene_id": 3
+    },
+    {
+      "word": "eyes",
+      "start": 9.795,
+      "end": 10.019,
+      "scene_id": 3
+    },
+    {
+      "word": "dart",
+      "start": 10.031,
+      "end": 10.243,
+      "scene_id": 3
+    },
+    {
+      "word": "across",
+      "start": 10.255,
+      "end": 10.609,
+      "scene_id": 3
+    },
+    {
+      "word": "a",
+      "start": 10.62,
+      "end": 10.7,
+      "scene_id": 3
+    },
+    {
+      "word": "room",
+      "start": 10.679,
+      "end": 11.01,
+      "scene_id": 3
+    },
+    {
+      "word": "your",
+      "start": 11.057,
+      "end": 11.163,
+      "scene_id": 3
+    },
+    {
+      "word": "brain",
+      "start": 11.175,
+      "end": 11.469,
+      "scene_id": 3
+    },
+    {
+      "word": "pauses",
+      "start": 11.481,
+      "end": 11.953,
+      "scene_id": 3
+    },
+    {
+      "word": "visual",
+      "start": 11.965,
+      "end": 12.354,
+      "scene_id": 3
+    },
+    {
+      "word": "processing",
+      "start": 12.366,
+      "end": 12.932,
+      "scene_id": 3
+    },
+    {
+      "word": "entirely",
+      "start": 12.944,
+      "end": 13.533,
+      "scene_id": 3
+    },
+    {
+      "word": "to",
+      "start": 13.545,
+      "end": 13.639,
+      "scene_id": 3
+    },
+    {
+      "word": "save",
+      "start": 13.651,
+      "end": 13.981,
+      "scene_id": 3
+    },
+    {
+      "word": "energy",
+      "start": 14.028,
+      "end": 14.394,
+      "scene_id": 3
+    },
+    {
+      "word": "This",
+      "start": 15.056,
+      "end": 15.28,
+      "scene_id": 4
+    },
+    {
+      "word": "trick",
+      "start": 15.292,
+      "end": 15.516,
+      "scene_id": 4
+    },
+    {
+      "word": "is",
+      "start": 15.528,
+      "end": 15.622,
+      "scene_id": 4
+    },
+    {
+      "word": "called",
+      "start": 15.634,
+      "end": 15.881,
+      "scene_id": 4
+    },
+    {
+      "word": "saccadic",
+      "start": 15.893,
+      "end": 16.436,
+      "scene_id": 4
+    },
+    {
+      "word": "masking",
+      "start": 16.448,
+      "end": 16.896,
+      "scene_id": 4
+    },
+    {
+      "word": "hiding",
+      "start": 16.955,
+      "end": 17.214,
+      "scene_id": 4
+    },
+    {
+      "word": "your",
+      "start": 17.226,
+      "end": 17.344,
+      "scene_id": 4
+    },
+    {
+      "word": "temporary",
+      "start": 17.356,
+      "end": 17.886,
+      "scene_id": 4
+    },
+    {
+      "word": "blindness",
+      "start": 17.898,
+      "end": 18.511,
+      "scene_id": 4
+    },
+    {
+      "word": "Did",
+      "start": 19.188,
+      "end": 19.389,
+      "scene_id": 5
+    },
+    {
+      "word": "your",
+      "start": 19.4,
+      "end": 19.495,
+      "scene_id": 5
+    },
+    {
+      "word": "brain",
+      "start": 19.506,
+      "end": 19.766,
+      "scene_id": 5
+    },
+    {
+      "word": "just",
+      "start": 19.778,
+      "end": 19.966,
+      "scene_id": 5
+    },
+    {
+      "word": "fool",
+      "start": 19.978,
+      "end": 20.179,
+      "scene_id": 5
+    },
+    {
+      "word": "you",
+      "start": 20.19,
+      "end": 20.391,
+      "scene_id": 5
+    },
+    {
+      "word": "Comment",
+      "start": 20.73,
+      "end": 21.096,
+      "scene_id": 5
+    },
+    {
+      "word": "Yes",
+      "start": 21.107,
+      "end": 21.331,
+      "scene_id": 5
+    },
+    {
+      "word": "or",
+      "start": 21.343,
+      "end": 21.449,
+      "scene_id": 5
+    },
+    {
+      "word": "No",
+      "start": 21.461,
+      "end": 21.697,
+      "scene_id": 5
+    }
+  ]
+}

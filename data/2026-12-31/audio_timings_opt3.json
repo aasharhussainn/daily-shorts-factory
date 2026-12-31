@@ -1,0 +1,404 @@
+{
+  "master_wav": "/home/runner/work/daily-shorts-factory/daily-shorts-factory/data/2026-12-31/audio/opt3/master_audio.wav",
+  "total_duration": 23.964,
+  "tts_engine": "edge-tts (en-US-BrianNeural)",
+  "scene_timings": [
+    {
+      "scene_id": 1,
+      "start": 0.4,
+      "end": 4.436,
+      "duration": 4.036,
+      "sfx": "whoosh"
+    },
+    {
+      "scene_id": 2,
+      "start": 4.436,
+      "end": 9.144,
+      "duration": 4.708,
+      "sfx": "paper_flip"
+    },
+    {
+      "scene_id": 3,
+      "start": 9.144,
+      "end": 15.676,
+      "duration": 6.532,
+      "sfx": "beep"
+    },
+    {
+      "scene_id": 4,
+      "start": 15.676,
+      "end": 20.36,
+      "duration": 4.684,
+      "sfx": "pop"
+    },
+    {
+      "scene_id": 5,
+      "start": 20.36,
+      "end": 23.844,
+      "duration": 3.484,
+      "sfx": "chime"
+    }
+  ],
+  "words": [
+    {
+      "word": "Ancient",
+      "start": 0.5,
+      "end": 0.877,
+      "scene_id": 1
+    },
+    {
+      "word": "Romans",
+      "start": 0.889,
+      "end": 1.29,
+      "scene_id": 1
+    },
+    {
+      "word": "cleaned",
+      "start": 1.302,
+      "end": 1.573,
+      "scene_id": 1
+    },
+    {
+      "word": "their",
+      "start": 1.585,
+      "end": 1.715,
+      "scene_id": 1
+    },
+    {
+      "word": "teeth",
+      "start": 1.726,
+      "end": 2.009,
+      "scene_id": 1
+    },
+    {
+      "word": "using",
+      "start": 2.021,
+      "end": 2.316,
+      "scene_id": 1
+    },
+    {
+      "word": "crushed",
+      "start": 2.328,
+      "end": 2.717,
+      "scene_id": 1
+    },
+    {
+      "word": "mouse",
+      "start": 2.729,
+      "end": 2.988,
+      "scene_id": 1
+    },
+    {
+      "word": "bones",
+      "start": 3.0,
+      "end": 3.389,
+      "scene_id": 1
+    },
+    {
+      "word": "and",
+      "start": 3.401,
+      "end": 3.507,
+      "scene_id": 1
+    },
+    {
+      "word": "urine",
+      "start": 3.519,
+      "end": 3.873,
+      "scene_id": 1
+    },
+    {
+      "word": "Before",
+      "start": 4.536,
+      "end": 4.949,
+      "scene_id": 2
+    },
+    {
+      "word": "modern",
+      "start": 4.961,
+      "end": 5.303,
+      "scene_id": 2
+    },
+    {
+      "word": "minty",
+      "start": 5.314,
+      "end": 5.562,
+      "scene_id": 2
+    },
+    {
+      "word": "toothpaste",
+      "start": 5.574,
+      "end": 6.081,
+      "scene_id": 2
+    },
+    {
+      "word": "existed",
+      "start": 6.093,
+      "end": 6.588,
+      "scene_id": 2
+    },
+    {
+      "word": "people",
+      "start": 6.635,
+      "end": 6.918,
+      "scene_id": 2
+    },
+    {
+      "word": "resorted",
+      "start": 6.93,
+      "end": 7.343,
+      "scene_id": 2
+    },
+    {
+      "word": "to",
+      "start": 7.354,
+      "end": 7.449,
+      "scene_id": 2
+    },
+    {
+      "word": "extreme",
+      "start": 7.461,
+      "end": 7.92,
+      "scene_id": 2
+    },
+    {
+      "word": "dental",
+      "start": 7.932,
+      "end": 8.251,
+      "scene_id": 2
+    },
+    {
+      "word": "care",
+      "start": 8.262,
+      "end": 8.569,
+      "scene_id": 2
+    },
+    {
+      "word": "Portuguese",
+      "start": 9.244,
+      "end": 9.81,
+      "scene_id": 3
+    },
+    {
+      "word": "urine",
+      "start": 9.822,
+      "end": 10.164,
+      "scene_id": 3
+    },
+    {
+      "word": "was",
+      "start": 10.176,
+      "end": 10.352,
+      "scene_id": 3
+    },
+    {
+      "word": "imported",
+      "start": 10.364,
+      "end": 10.824,
+      "scene_id": 3
+    },
+    {
+      "word": "across",
+      "start": 10.836,
+      "end": 11.237,
+      "scene_id": 3
+    },
+    {
+      "word": "the",
+      "start": 11.249,
+      "end": 11.331,
+      "scene_id": 3
+    },
+    {
+      "word": "Roman",
+      "start": 11.343,
+      "end": 11.732,
+      "scene_id": 3
+    },
+    {
+      "word": "Empire",
+      "start": 11.744,
+      "end": 12.275,
+      "scene_id": 3
+    },
+    {
+      "word": "because",
+      "start": 12.286,
+      "end": 12.534,
+      "scene_id": 3
+    },
+    {
+      "word": "ammonia",
+      "start": 12.546,
+      "end": 12.982,
+      "scene_id": 3
+    },
+    {
+      "word": "acts",
+      "start": 12.994,
+      "end": 13.301,
+      "scene_id": 3
+    },
+    {
+      "word": "as",
+      "start": 13.324,
+      "end": 13.442,
+      "scene_id": 3
+    },
+    {
+      "word": "a",
+      "start": 13.454,
+      "end": 13.534,
+      "scene_id": 3
+    },
+    {
+      "word": "powerful",
+      "start": 13.513,
+      "end": 14.044,
+      "scene_id": 3
+    },
+    {
+      "word": "cleaner",
+      "start": 14.055,
+      "end": 14.527,
+      "scene_id": 3
+    },
+    {
+      "word": "and",
+      "start": 14.551,
+      "end": 14.68,
+      "scene_id": 3
+    },
+    {
+      "word": "whitener",
+      "start": 14.692,
+      "end": 15.117,
+      "scene_id": 3
+    },
+    {
+      "word": "Citizens",
+      "start": 15.776,
+      "end": 16.366,
+      "scene_id": 4
+    },
+    {
+      "word": "literally",
+      "start": 16.377,
+      "end": 16.778,
+      "scene_id": 4
+    },
+    {
+      "word": "gargled",
+      "start": 16.79,
+      "end": 17.215,
+      "scene_id": 4
+    },
+    {
+      "word": "stale",
+      "start": 17.226,
+      "end": 17.533,
+      "scene_id": 4
+    },
+    {
+      "word": "urine",
+      "start": 17.545,
+      "end": 17.946,
+      "scene_id": 4
+    },
+    {
+      "word": "every",
+      "start": 17.969,
+      "end": 18.182,
+      "scene_id": 4
+    },
+    {
+      "word": "morning",
+      "start": 18.193,
+      "end": 18.547,
+      "scene_id": 4
+    },
+    {
+      "word": "to",
+      "start": 18.559,
+      "end": 18.665,
+      "scene_id": 4
+    },
+    {
+      "word": "keep",
+      "start": 18.677,
+      "end": 18.889,
+      "scene_id": 4
+    },
+    {
+      "word": "teeth",
+      "start": 18.901,
+      "end": 19.113,
+      "scene_id": 4
+    },
+    {
+      "word": "gleaming",
+      "start": 19.125,
+      "end": 19.479,
+      "scene_id": 4
+    },
+    {
+      "word": "white",
+      "start": 19.491,
+      "end": 19.797,
+      "scene_id": 4
+    },
+    {
+      "word": "Would",
+      "start": 20.46,
+      "end": 20.625,
+      "scene_id": 5
+    },
+    {
+      "word": "you",
+      "start": 20.637,
+      "end": 20.717,
+      "scene_id": 5
+    },
+    {
+      "word": "try",
+      "start": 20.719,
+      "end": 20.955,
+      "scene_id": 5
+    },
+    {
+      "word": "ancient",
+      "start": 20.967,
+      "end": 21.309,
+      "scene_id": 5
+    },
+    {
+      "word": "Roman",
+      "start": 21.321,
+      "end": 21.58,
+      "scene_id": 5
+    },
+    {
+      "word": "mouthwash",
+      "start": 21.592,
+      "end": 22.158,
+      "scene_id": 5
+    },
+    {
+      "word": "Yes",
+      "start": 22.497,
+      "end": 22.886,
+      "scene_id": 5
+    },
+    {
+      "word": "or",
+      "start": 22.898,
+      "end": 23.004,
+      "scene_id": 5
+    },
+    {
+      "word": "No",
+      "start": 23.016,
+      "end": 23.264,
+      "scene_id": 5
+    }
+  ]
+}

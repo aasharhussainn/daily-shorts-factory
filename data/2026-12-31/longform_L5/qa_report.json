@@ -1,0 +1,37 @@
+{
+  "checked_at_utc": "2026-12-31T13:19:51.828425+00:00",
+  "video_file": "documentary_2026-12-31_L5.mp4",
+  "file_size_mb": 131.35,
+  "passed": true,
+  "errors": [],
+  "checks": {
+    "resolution": {
+      "value": "1920x1080",
+      "passed": true
+    },
+    "video_codec": {
+      "value": "h264",
+      "passed": true
+    },
+    "audio_codec": {
+      "value": "aac",
+      "passed": true
+    },
+    "duration_sec": {
+      "value": 609.5,
+      "passed": true
+    },
+    "audio_video_sync_delta_sec": {
+      "value": 0.023,
+      "passed": true
+    },
+    "no_black_frames": {
+      "min_luminance": 27.55,
+      "passed": true
+    },
+    "no_frozen_video": {
+      "avg_frame_diff": 58.77,
+      "passed": true
+    }
+  }
+}

@@ -1,0 +1,428 @@
+{
+  "master_wav": "/home/runner/work/daily-shorts-factory/daily-shorts-factory/data/2026-12-31/audio/opt1/master_audio.wav",
+  "total_duration": 22.14,
+  "tts_engine": "edge-tts (en-US-BrianNeural)",
+  "scene_timings": [
+    {
+      "scene_id": 1,
+      "start": 0.4,
+      "end": 3.764,
+      "duration": 3.364,
+      "sfx": "whoosh"
+    },
+    {
+      "scene_id": 2,
+      "start": 3.764,
+      "end": 8.52,
+      "duration": 4.756,
+      "sfx": "paper_flip"
+    },
+    {
+      "scene_id": 3,
+      "start": 8.52,
+      "end": 12.916,
+      "duration": 4.396,
+      "sfx": "pop"
+    },
+    {
+      "scene_id": 4,
+      "start": 12.916,
+      "end": 18.488,
+      "duration": 5.572,
+      "sfx": "beep"
+    },
+    {
+      "scene_id": 5,
+      "start": 18.488,
+      "end": 22.02,
+      "duration": 3.532,
+      "sfx": "chime"
+    }
+  ],
+  "words": [
+    {
+      "word": "Why",
+      "start": 0.5,
+      "end": 0.712,
+      "scene_id": 1
+    },
+    {
+      "word": "does",
+      "start": 0.724,
+      "end": 0.854,
+      "scene_id": 1
+    },
+    {
+      "word": "water",
+      "start": 0.866,
+      "end": 1.101,
+      "scene_id": 1
+    },
+    {
+      "word": "make",
+      "start": 1.113,
+      "end": 1.278,
+      "scene_id": 1
+    },
+    {
+      "word": "you",
+      "start": 1.29,
+      "end": 1.384,
+      "scene_id": 1
+    },
+    {
+      "word": "wet",
+      "start": 1.396,
+      "end": 1.561,
+      "scene_id": 1
+    },
+    {
+      "word": "when",
+      "start": 1.573,
+      "end": 1.703,
+      "scene_id": 1
+    },
+    {
+      "word": "water",
+      "start": 1.715,
+      "end": 1.998,
+      "scene_id": 1
+    },
+    {
+      "word": "itself",
+      "start": 2.009,
+      "end": 2.363,
+      "scene_id": 1
+    },
+    {
+      "word": "cannot",
+      "start": 2.375,
+      "end": 2.705,
+      "scene_id": 1
+    },
+    {
+      "word": "feel",
+      "start": 2.717,
+      "end": 2.965,
+      "scene_id": 1
+    },
+    {
+      "word": "wet",
+      "start": 2.976,
+      "end": 3.2,
+      "scene_id": 1
+    },
+    {
+      "word": "Most",
+      "start": 3.864,
+      "end": 4.159,
+      "scene_id": 2
+    },
+    {
+      "word": "people",
+      "start": 4.171,
+      "end": 4.454,
+      "scene_id": 2
+    },
+    {
+      "word": "assume",
+      "start": 4.465,
+      "end": 4.807,
+      "scene_id": 2
+    },
+    {
+      "word": "liquids",
+      "start": 4.819,
+      "end": 5.161,
+      "scene_id": 2
+    },
+    {
+      "word": "possess",
+      "start": 5.173,
+      "end": 5.527,
+      "scene_id": 2
+    },
+    {
+      "word": "the",
+      "start": 5.539,
+      "end": 5.621,
+      "scene_id": 2
+    },
+    {
+      "word": "exact",
+      "start": 5.633,
+      "end": 6.081,
+      "scene_id": 2
+    },
+    {
+      "word": "sensation",
+      "start": 6.093,
+      "end": 6.73,
+      "scene_id": 2
+    },
+    {
+      "word": "they",
+      "start": 6.741,
+      "end": 6.848,
+      "scene_id": 2
+    },
+    {
+      "word": "create",
+      "start": 6.859,
+      "end": 7.296,
+      "scene_id": 2
+    },
+    {
+      "word": "on",
+      "start": 7.307,
+      "end": 7.473,
+      "scene_id": 2
+    },
+    {
+      "word": "our",
+      "start": 7.484,
+      "end": 7.579,
+      "scene_id": 2
+    },
+    {
+      "word": "skin",
+      "start": 7.59,
+      "end": 7.944,
+      "scene_id": 2
+    },
+    {
+      "word": "Physics",
+      "start": 8.62,
+      "end": 9.092,
+      "scene_id": 3
+    },
+    {
+      "word": "defines",
+      "start": 9.104,
+      "end": 9.563,
+      "scene_id": 3
+    },
+    {
+      "word": "wetness",
+      "start": 9.575,
+      "end": 9.964,
+      "scene_id": 3
+    },
+    {
+      "word": "as",
+      "start": 9.988,
+      "end": 10.106,
+      "scene_id": 3
+    },
+    {
+      "word": "a",
+      "start": 10.118,
+      "end": 10.198,
+      "scene_id": 3
+    },
+    {
+      "word": "liquid",
+      "start": 10.188,
+      "end": 10.483,
+      "scene_id": 3
+    },
+    {
+      "word": "physically",
+      "start": 10.495,
+      "end": 10.896,
+      "scene_id": 3
+    },
+    {
+      "word": "sticking",
+      "start": 10.908,
+      "end": 11.285,
+      "scene_id": 3
+    },
+    {
+      "word": "to",
+      "start": 11.297,
+      "end": 11.415,
+      "scene_id": 3
+    },
+    {
+      "word": "a",
+      "start": 11.427,
+      "end": 11.507,
+      "scene_id": 3
+    },
+    {
+      "word": "solid",
+      "start": 11.497,
+      "end": 11.875,
+      "scene_id": 3
+    },
+    {
+      "word": "surface",
+      "start": 11.887,
+      "end": 12.358,
+      "scene_id": 3
+    },
+    {
+      "word": "Because",
+      "start": 13.016,
+      "end": 13.382,
+      "scene_id": 4
+    },
+    {
+      "word": "water",
+      "start": 13.393,
+      "end": 13.665,
+      "scene_id": 4
+    },
+    {
+      "word": "molecules",
+      "start": 13.676,
+      "end": 14.219,
+      "scene_id": 4
+    },
+    {
+      "word": "bond",
+      "start": 14.231,
+      "end": 14.596,
+      "scene_id": 4
+    },
+    {
+      "word": "only",
+      "start": 14.643,
+      "end": 14.903,
+      "scene_id": 4
+    },
+    {
+      "word": "to",
+      "start": 14.915,
+      "end": 15.009,
+      "scene_id": 4
+    },
+    {
+      "word": "each",
+      "start": 15.021,
+      "end": 15.186,
+      "scene_id": 4
+    },
+    {
+      "word": "other",
+      "start": 15.198,
+      "end": 15.504,
+      "scene_id": 4
+    },
+    {
+      "word": "a",
+      "start": 15.599,
+      "end": 15.679,
+      "scene_id": 4
+    },
+    {
+      "word": "single",
+      "start": 15.646,
+      "end": 15.976,
+      "scene_id": 4
+    },
+    {
+      "word": "water",
+      "start": 15.988,
+      "end": 16.235,
+      "scene_id": 4
+    },
+    {
+      "word": "molecule",
+      "start": 16.247,
+      "end": 16.719,
+      "scene_id": 4
+    },
+    {
+      "word": "is",
+      "start": 16.731,
+      "end": 16.908,
+      "scene_id": 4
+    },
+    {
+      "word": "never",
+      "start": 16.919,
+      "end": 17.273,
+      "scene_id": 4
+    },
+    {
+      "word": "actually",
+      "start": 17.285,
+      "end": 17.65,
+      "scene_id": 4
+    },
+    {
+      "word": "wet",
+      "start": 17.662,
+      "end": 17.922,
+      "scene_id": 4
+    },
+    {
+      "word": "Water",
+      "start": 18.588,
+      "end": 18.93,
+      "scene_id": 5
+    },
+    {
+      "word": "makes",
+      "start": 18.942,
+      "end": 19.154,
+      "scene_id": 5
+    },
+    {
+      "word": "you",
+      "start": 19.166,
+      "end": 19.26,
+      "scene_id": 5
+    },
+    {
+      "word": "wet",
+      "start": 19.272,
+      "end": 19.531,
+      "scene_id": 5
+    },
+    {
+      "word": "but",
+      "start": 19.567,
+      "end": 19.697,
+      "scene_id": 5
+    },
+    {
+      "word": "is",
+      "start": 19.708,
+      "end": 19.791,
+      "scene_id": 5
+    },
+    {
+      "word": "water",
+      "start": 19.803,
+      "end": 20.097,
+      "scene_id": 5
+    },
+    {
+      "word": "wet",
+      "start": 20.109,
+      "end": 20.333,
+      "scene_id": 5
+    },
+    {
+      "word": "Yes",
+      "start": 20.672,
+      "end": 21.073,
+      "scene_id": 5
+    },
+    {
+      "word": "or",
+      "start": 21.085,
+      "end": 21.191,
+      "scene_id": 5
+    },
+    {
+      "word": "No",
+      "start": 21.203,
+      "end": 21.451,
+      "scene_id": 5
+    }
+  ]
+}

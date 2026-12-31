@@ -1,0 +1,37 @@
+{
+  "checked_at_utc": "2026-12-31T13:06:08.702745+00:00",
+  "video_file": "documentary_2026-12-31_L2.mp4",
+  "file_size_mb": 186.67,
+  "passed": true,
+  "errors": [],
+  "checks": {
+    "resolution": {
+      "value": "1920x1080",
+      "passed": true
+    },
+    "video_codec": {
+      "value": "h264",
+      "passed": true
+    },
+    "audio_codec": {
+      "value": "aac",
+      "passed": true
+    },
+    "duration_sec": {
+      "value": 821.42,
+      "passed": true
+    },
+    "audio_video_sync_delta_sec": {
+      "value": 0.011,
+      "passed": true
+    },
+    "no_black_frames": {
+      "min_luminance": 40.24,
+      "passed": true
+    },
+    "no_frozen_video": {
+      "avg_frame_diff": 60.76,
+      "passed": true
+    }
+  }
+}
