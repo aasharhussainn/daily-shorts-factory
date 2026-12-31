@@ -1,0 +1,457 @@
+{
+  "master_wav": "/home/runner/work/daily-shorts-factory/daily-shorts-factory/data/2026-12-30/audio/opt3/master_audio.wav",
+  "total_duration": 25.856,
+  "tts_engine": "edge-tts (en-US-BrianNeural)",
+  "scene_timings": [
+    {
+      "scene_id": 1,
+      "start": 0.4,
+      "end": 6.164,
+      "duration": 5.764,
+      "sfx": "whoosh"
+    },
+    {
+      "scene_id": 2,
+      "start": 6.164,
+      "end": 13.632,
+      "duration": 7.468,
+      "sfx": "paper_flip"
+    },
+    {
+      "scene_id": 3,
+      "start": 13.632,
+      "end": 21.1,
+      "duration": 7.468,
+      "sfx": "beep"
+    },
+    {
+      "scene_id": 4,
+      "start": 21.1,
+      "end": 25.736,
+      "duration": 4.636,
+      "sfx": "ding"
+    }
+  ],
+  "words": [
+    {
+      "word": "In 1518",
+      "start": 0.5,
+      "end": 1.726,
+      "scene_id": 1
+    },
+    {
+      "word": "hundreds",
+      "start": 1.844,
+      "end": 2.198,
+      "scene_id": 1
+    },
+    {
+      "word": "of",
+      "start": 2.21,
+      "end": 2.316,
+      "scene_id": 1
+    },
+    {
+      "word": "people",
+      "start": 2.328,
+      "end": 2.67,
+      "scene_id": 1
+    },
+    {
+      "word": "danced",
+      "start": 2.682,
+      "end": 3.0,
+      "scene_id": 1
+    },
+    {
+      "word": "nonstop",
+      "start": 3.012,
+      "end": 3.566,
+      "scene_id": 1
+    },
+    {
+      "word": "in",
+      "start": 3.578,
+      "end": 3.66,
+      "scene_id": 1
+    },
+    {
+      "word": "the",
+      "start": 3.672,
+      "end": 3.755,
+      "scene_id": 1
+    },
+    {
+      "word": "streets",
+      "start": 3.766,
+      "end": 4.167,
+      "scene_id": 1
+    },
+    {
+      "word": "until",
+      "start": 4.191,
+      "end": 4.45,
+      "scene_id": 1
+    },
+    {
+      "word": "they",
+      "start": 4.462,
+      "end": 4.557,
+      "scene_id": 1
+    },
+    {
+      "word": "literally",
+      "start": 4.568,
+      "end": 5.017,
+      "scene_id": 1
+    },
+    {
+      "word": "dropped",
+      "start": 5.028,
+      "end": 5.335,
+      "scene_id": 1
+    },
+    {
+      "word": "dead",
+      "start": 5.347,
+      "end": 5.594,
+      "scene_id": 1
+    },
+    {
+      "word": "It",
+      "start": 6.264,
+      "end": 6.417,
+      "scene_id": 2
+    },
+    {
+      "word": "started",
+      "start": 6.429,
+      "end": 6.736,
+      "scene_id": 2
+    },
+    {
+      "word": "with",
+      "start": 6.748,
+      "end": 6.901,
+      "scene_id": 2
+    },
+    {
+      "word": "one",
+      "start": 6.913,
+      "end": 7.16,
+      "scene_id": 2
+    },
+    {
+      "word": "woman",
+      "start": 7.172,
+      "end": 7.443,
+      "scene_id": 2
+    },
+    {
+      "word": "named",
+      "start": 7.455,
+      "end": 7.691,
+      "scene_id": 2
+    },
+    {
+      "word": "Frau",
+      "start": 7.703,
+      "end": 7.903,
+      "scene_id": 2
+    },
+    {
+      "word": "Troffea",
+      "start": 7.915,
+      "end": 8.434,
+      "scene_id": 2
+    },
+    {
+      "word": "in",
+      "start": 8.446,
+      "end": 8.564,
+      "scene_id": 2
+    },
+    {
+      "word": "Strasbourg",
+      "start": 8.575,
+      "end": 9.236,
+      "scene_id": 2
+    },
+    {
+      "word": "France",
+      "start": 9.283,
+      "end": 9.755,
+      "scene_id": 2
+    },
+    {
+      "word": "Within",
+      "start": 10.094,
+      "end": 10.471,
+      "scene_id": 2
+    },
+    {
+      "word": "days",
+      "start": 10.483,
+      "end": 10.86,
+      "scene_id": 2
+    },
+    {
+      "word": "thirty",
+      "start": 10.919,
+      "end": 11.179,
+      "scene_id": 2
+    },
+    {
+      "word": "four",
+      "start": 11.19,
+      "end": 11.509,
+      "scene_id": 2
+    },
+    {
+      "word": "others",
+      "start": 11.521,
+      "end": 11.804,
+      "scene_id": 2
+    },
+    {
+      "word": "joined",
+      "start": 11.815,
+      "end": 12.146,
+      "scene_id": 2
+    },
+    {
+      "word": "her",
+      "start": 12.157,
+      "end": 12.287,
+      "scene_id": 2
+    },
+    {
+      "word": "frantic",
+      "start": 12.299,
+      "end": 12.653,
+      "scene_id": 2
+    },
+    {
+      "word": "steps",
+      "start": 12.664,
+      "end": 13.065,
+      "scene_id": 2
+    },
+    {
+      "word": "By",
+      "start": 13.732,
+      "end": 13.991,
+      "scene_id": 3
+    },
+    {
+      "word": "August",
+      "start": 14.003,
+      "end": 14.416,
+      "scene_id": 3
+    },
+    {
+      "word": "over",
+      "start": 14.475,
+      "end": 14.675,
+      "scene_id": 3
+    },
+    {
+      "word": "four",
+      "start": 14.687,
+      "end": 14.97,
+      "scene_id": 3
+    },
+    {
+      "word": "hundred",
+      "start": 14.982,
+      "end": 15.277,
+      "scene_id": 3
+    },
+    {
+      "word": "citizens",
+      "start": 15.289,
+      "end": 15.76,
+      "scene_id": 3
+    },
+    {
+      "word": "were",
+      "start": 15.772,
+      "end": 15.89,
+      "scene_id": 3
+    },
+    {
+      "word": "caught",
+      "start": 15.902,
+      "end": 16.208,
+      "scene_id": 3
+    },
+    {
+      "word": "in",
+      "start": 16.22,
+      "end": 16.326,
+      "scene_id": 3
+    },
+    {
+      "word": "the",
+      "start": 16.338,
+      "end": 16.418,
+      "scene_id": 3
+    },
+    {
+      "word": "frenzy",
+      "start": 16.421,
+      "end": 16.857,
+      "scene_id": 3
+    },
+    {
+      "word": "Exhaustion",
+      "start": 17.196,
+      "end": 17.88,
+      "scene_id": 3
+    },
+    {
+      "word": "heart",
+      "start": 17.986,
+      "end": 18.175,
+      "scene_id": 3
+    },
+    {
+      "word": "attacks",
+      "start": 18.187,
+      "end": 18.647,
+      "scene_id": 3
+    },
+    {
+      "word": "and",
+      "start": 18.682,
+      "end": 18.812,
+      "scene_id": 3
+    },
+    {
+      "word": "strokes",
+      "start": 18.824,
+      "end": 19.154,
+      "scene_id": 3
+    },
+    {
+      "word": "killed",
+      "start": 19.166,
+      "end": 19.425,
+      "scene_id": 3
+    },
+    {
+      "word": "dozens",
+      "start": 19.437,
+      "end": 19.814,
+      "scene_id": 3
+    },
+    {
+      "word": "in",
+      "start": 19.826,
+      "end": 19.92,
+      "scene_id": 3
+    },
+    {
+      "word": "the",
+      "start": 19.932,
+      "end": 20.012,
+      "scene_id": 3
+    },
+    {
+      "word": "summer",
+      "start": 20.015,
+      "end": 20.274,
+      "scene_id": 3
+    },
+    {
+      "word": "heat",
+      "start": 20.286,
+      "end": 20.533,
+      "scene_id": 3
+    },
+    {
+      "word": "Was",
+      "start": 21.2,
+      "end": 21.412,
+      "scene_id": 4
+    },
+    {
+      "word": "this",
+      "start": 21.424,
+      "end": 21.577,
+      "scene_id": 4
+    },
+    {
+      "word": "mass",
+      "start": 21.589,
+      "end": 21.813,
+      "scene_id": 4
+    },
+    {
+      "word": "hysteria",
+      "start": 21.825,
+      "end": 22.356,
+      "scene_id": 4
+    },
+    {
+      "word": "or",
+      "start": 22.367,
+      "end": 22.509,
+      "scene_id": 4
+    },
+    {
+      "word": "something",
+      "start": 22.521,
+      "end": 22.816,
+      "scene_id": 4
+    },
+    {
+      "word": "stranger",
+      "start": 22.827,
+      "end": 23.311,
+      "scene_id": 4
+    },
+    {
+      "word": "Leave",
+      "start": 23.65,
+      "end": 23.898,
+      "scene_id": 4
+    },
+    {
+      "word": "your",
+      "start": 23.909,
+      "end": 24.004,
+      "scene_id": 4
+    },
+    {
+      "word": "theory",
+      "start": 24.016,
+      "end": 24.299,
+      "scene_id": 4
+    },
+    {
+      "word": "in",
+      "start": 24.31,
+      "end": 24.39,
+      "scene_id": 4
+    },
+    {
+      "word": "the",
+      "start": 24.393,
+      "end": 24.473,
+      "scene_id": 4
+    },
+    {
+      "word": "comments",
+      "start": 24.475,
+      "end": 24.841,
+      "scene_id": 4
+    },
+    {
+      "word": "below",
+      "start": 24.853,
+      "end": 25.171,
+      "scene_id": 4
+    }
+  ]
+}

@@ -1,0 +1,542 @@
+{
+  "master_wav": "/home/runner/work/daily-shorts-factory/daily-shorts-factory/data/2026-12-30/audio/opt6/master_audio.wav",
+  "total_duration": 27.996,
+  "tts_engine": "edge-tts (en-US-BrianNeural)",
+  "scene_timings": [
+    {
+      "scene_id": 1,
+      "start": 0.4,
+      "end": 3.644,
+      "duration": 3.244,
+      "sfx": "pop"
+    },
+    {
+      "scene_id": 2,
+      "start": 3.644,
+      "end": 11.016,
+      "duration": 7.372,
+      "sfx": "paper_flip"
+    },
+    {
+      "scene_id": 3,
+      "start": 11.016,
+      "end": 20.644,
+      "duration": 9.628,
+      "sfx": "digital_beep"
+    },
+    {
+      "scene_id": 4,
+      "start": 20.644,
+      "end": 24.032,
+      "duration": 3.388,
+      "sfx": "glitch"
+    },
+    {
+      "scene_id": 5,
+      "start": 24.032,
+      "end": 27.876,
+      "duration": 3.844,
+      "sfx": "whoosh"
+    }
+  ],
+  "words": [
+    {
+      "word": "That",
+      "start": 0.5,
+      "end": 0.712,
+      "scene_id": 1
+    },
+    {
+      "word": "loud",
+      "start": 0.724,
+      "end": 0.913,
+      "scene_id": 1
+    },
+    {
+      "word": "pop",
+      "start": 0.925,
+      "end": 1.172,
+      "scene_id": 1
+    },
+    {
+      "word": "when",
+      "start": 1.184,
+      "end": 1.314,
+      "scene_id": 1
+    },
+    {
+      "word": "you",
+      "start": 1.325,
+      "end": 1.42,
+      "scene_id": 1
+    },
+    {
+      "word": "crack",
+      "start": 1.432,
+      "end": 1.738,
+      "scene_id": 1
+    },
+    {
+      "word": "your",
+      "start": 1.75,
+      "end": 1.833,
+      "scene_id": 1
+    },
+    {
+      "word": "knuckles",
+      "start": 1.844,
+      "end": 2.222,
+      "scene_id": 1
+    },
+    {
+      "word": "is",
+      "start": 2.233,
+      "end": 2.34,
+      "scene_id": 1
+    },
+    {
+      "word": "not",
+      "start": 2.351,
+      "end": 2.552,
+      "scene_id": 1
+    },
+    {
+      "word": "what",
+      "start": 2.564,
+      "end": 2.658,
+      "scene_id": 1
+    },
+    {
+      "word": "you",
+      "start": 2.67,
+      "end": 2.776,
+      "scene_id": 1
+    },
+    {
+      "word": "think",
+      "start": 2.788,
+      "end": 3.083,
+      "scene_id": 1
+    },
+    {
+      "word": "People",
+      "start": 3.744,
+      "end": 4.169,
+      "scene_id": 2
+    },
+    {
+      "word": "always",
+      "start": 4.18,
+      "end": 4.522,
+      "scene_id": 2
+    },
+    {
+      "word": "assumed",
+      "start": 4.534,
+      "end": 4.9,
+      "scene_id": 2
+    },
+    {
+      "word": "bones",
+      "start": 4.911,
+      "end": 5.253,
+      "scene_id": 2
+    },
+    {
+      "word": "were",
+      "start": 5.265,
+      "end": 5.383,
+      "scene_id": 2
+    },
+    {
+      "word": "grinding",
+      "start": 5.395,
+      "end": 5.784,
+      "scene_id": 2
+    },
+    {
+      "word": "together",
+      "start": 5.796,
+      "end": 6.35,
+      "scene_id": 2
+    },
+    {
+      "word": "or",
+      "start": 6.362,
+      "end": 6.68,
+      "scene_id": 2
+    },
+    {
+      "word": "air",
+      "start": 6.692,
+      "end": 6.822,
+      "scene_id": 2
+    },
+    {
+      "word": "bubbles",
+      "start": 6.834,
+      "end": 7.152,
+      "scene_id": 2
+    },
+    {
+      "word": "were",
+      "start": 7.164,
+      "end": 7.294,
+      "scene_id": 2
+    },
+    {
+      "word": "breaking",
+      "start": 7.305,
+      "end": 7.718,
+      "scene_id": 2
+    },
+    {
+      "word": "But",
+      "start": 8.057,
+      "end": 8.234,
+      "scene_id": 2
+    },
+    {
+      "word": "modern",
+      "start": 8.246,
+      "end": 8.6,
+      "scene_id": 2
+    },
+    {
+      "word": "MRI",
+      "start": 8.611,
+      "end": 8.977,
+      "scene_id": 2
+    },
+    {
+      "word": "scans",
+      "start": 8.989,
+      "end": 9.39,
+      "scene_id": 2
+    },
+    {
+      "word": "proved",
+      "start": 9.402,
+      "end": 9.696,
+      "scene_id": 2
+    },
+    {
+      "word": "a",
+      "start": 9.708,
+      "end": 9.788,
+      "scene_id": 2
+    },
+    {
+      "word": "wilder",
+      "start": 9.744,
+      "end": 10.097,
+      "scene_id": 2
+    },
+    {
+      "word": "truth",
+      "start": 10.109,
+      "end": 10.451,
+      "scene_id": 2
+    },
+    {
+      "word": "Your",
+      "start": 11.116,
+      "end": 11.316,
+      "scene_id": 3
+    },
+    {
+      "word": "joints",
+      "start": 11.328,
+      "end": 11.658,
+      "scene_id": 3
+    },
+    {
+      "word": "are",
+      "start": 11.67,
+      "end": 11.765,
+      "scene_id": 3
+    },
+    {
+      "word": "filled",
+      "start": 11.776,
+      "end": 12.071,
+      "scene_id": 3
+    },
+    {
+      "word": "with",
+      "start": 12.083,
+      "end": 12.201,
+      "scene_id": 3
+    },
+    {
+      "word": "a",
+      "start": 12.213,
+      "end": 12.293,
+      "scene_id": 3
+    },
+    {
+      "word": "slippery",
+      "start": 12.272,
+      "end": 12.708,
+      "scene_id": 3
+    },
+    {
+      "word": "lubricating",
+      "start": 12.72,
+      "end": 13.298,
+      "scene_id": 3
+    },
+    {
+      "word": "fluid",
+      "start": 13.309,
+      "end": 13.663,
+      "scene_id": 3
+    },
+    {
+      "word": "When",
+      "start": 14.002,
+      "end": 14.215,
+      "scene_id": 3
+    },
+    {
+      "word": "you",
+      "start": 14.226,
+      "end": 14.321,
+      "scene_id": 3
+    },
+    {
+      "word": "pull",
+      "start": 14.333,
+      "end": 14.533,
+      "scene_id": 3
+    },
+    {
+      "word": "your",
+      "start": 14.545,
+      "end": 14.686,
+      "scene_id": 3
+    },
+    {
+      "word": "fingers",
+      "start": 14.698,
+      "end": 15.099,
+      "scene_id": 3
+    },
+    {
+      "word": "apart",
+      "start": 15.111,
+      "end": 15.547,
+      "scene_id": 3
+    },
+    {
+      "word": "pressure",
+      "start": 15.583,
+      "end": 15.972,
+      "scene_id": 3
+    },
+    {
+      "word": "drops",
+      "start": 15.983,
+      "end": 16.325,
+      "scene_id": 3
+    },
+    {
+      "word": "instantly",
+      "start": 16.337,
+      "end": 16.833,
+      "scene_id": 3
+    },
+    {
+      "word": "creating",
+      "start": 16.868,
+      "end": 17.328,
+      "scene_id": 3
+    },
+    {
+      "word": "a",
+      "start": 17.34,
+      "end": 17.42,
+      "scene_id": 3
+    },
+    {
+      "word": "tiny",
+      "start": 17.41,
+      "end": 17.788,
+      "scene_id": 3
+    },
+    {
+      "word": "gas",
+      "start": 17.8,
+      "end": 18.118,
+      "scene_id": 3
+    },
+    {
+      "word": "cavity",
+      "start": 18.13,
+      "end": 18.531,
+      "scene_id": 3
+    },
+    {
+      "word": "that",
+      "start": 18.542,
+      "end": 18.672,
+      "scene_id": 3
+    },
+    {
+      "word": "collapses",
+      "start": 18.684,
+      "end": 19.215,
+      "scene_id": 3
+    },
+    {
+      "word": "with",
+      "start": 19.226,
+      "end": 19.368,
+      "scene_id": 3
+    },
+    {
+      "word": "a",
+      "start": 19.403,
+      "end": 19.483,
+      "scene_id": 3
+    },
+    {
+      "word": "loud",
+      "start": 19.45,
+      "end": 19.733,
+      "scene_id": 3
+    },
+    {
+      "word": "snap",
+      "start": 19.745,
+      "end": 20.064,
+      "scene_id": 3
+    },
+    {
+      "word": "It",
+      "start": 20.744,
+      "end": 20.909,
+      "scene_id": 4
+    },
+    {
+      "word": "is",
+      "start": 20.921,
+      "end": 21.015,
+      "scene_id": 4
+    },
+    {
+      "word": "literally",
+      "start": 21.027,
+      "end": 21.381,
+      "scene_id": 4
+    },
+    {
+      "word": "physics",
+      "start": 21.393,
+      "end": 21.864,
+      "scene_id": 4
+    },
+    {
+      "word": "at",
+      "start": 21.876,
+      "end": 22.029,
+      "scene_id": 4
+    },
+    {
+      "word": "work",
+      "start": 22.041,
+      "end": 22.253,
+      "scene_id": 4
+    },
+    {
+      "word": "right",
+      "start": 22.265,
+      "end": 22.477,
+      "scene_id": 4
+    },
+    {
+      "word": "inside",
+      "start": 22.489,
+      "end": 22.89,
+      "scene_id": 4
+    },
+    {
+      "word": "your",
+      "start": 22.902,
+      "end": 22.985,
+      "scene_id": 4
+    },
+    {
+      "word": "hands",
+      "start": 22.996,
+      "end": 23.468,
+      "scene_id": 4
+    },
+    {
+      "word": "Does",
+      "start": 24.132,
+      "end": 24.332,
+      "scene_id": 5
+    },
+    {
+      "word": "cracking",
+      "start": 24.344,
+      "end": 24.674,
+      "scene_id": 5
+    },
+    {
+      "word": "your",
+      "start": 24.686,
+      "end": 24.792,
+      "scene_id": 5
+    },
+    {
+      "word": "knuckles",
+      "start": 24.804,
+      "end": 25.158,
+      "scene_id": 5
+    },
+    {
+      "word": "give",
+      "start": 25.17,
+      "end": 25.323,
+      "scene_id": 5
+    },
+    {
+      "word": "you",
+      "start": 25.335,
+      "end": 25.465,
+      "scene_id": 5
+    },
+    {
+      "word": "arthritis",
+      "start": 25.476,
+      "end": 26.09,
+      "scene_id": 5
+    },
+    {
+      "word": "Leave",
+      "start": 26.429,
+      "end": 26.641,
+      "scene_id": 5
+    },
+    {
+      "word": "your",
+      "start": 26.653,
+      "end": 26.747,
+      "scene_id": 5
+    },
+    {
+      "word": "guess",
+      "start": 26.759,
+      "end": 26.959,
+      "scene_id": 5
+    },
+    {
+      "word": "below",
+      "start": 26.971,
+      "end": 27.301,
+      "scene_id": 5
+    }
+  ]
+}

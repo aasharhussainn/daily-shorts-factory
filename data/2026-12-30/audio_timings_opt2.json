@@ -1,0 +1,409 @@
+{
+  "master_wav": "/home/runner/work/daily-shorts-factory/daily-shorts-factory/data/2026-12-30/audio/opt2/master_audio.wav",
+  "total_duration": 22.76,
+  "tts_engine": "edge-tts (en-US-BrianNeural)",
+  "scene_timings": [
+    {
+      "scene_id": 1,
+      "start": 0.4,
+      "end": 4.316,
+      "duration": 3.916,
+      "sfx": "whoosh"
+    },
+    {
+      "scene_id": 2,
+      "start": 4.316,
+      "end": 10.368,
+      "duration": 6.052,
+      "sfx": "paper_flip"
+    },
+    {
+      "scene_id": 3,
+      "start": 10.368,
+      "end": 18.1,
+      "duration": 7.732,
+      "sfx": "beep"
+    },
+    {
+      "scene_id": 4,
+      "start": 18.1,
+      "end": 22.64,
+      "duration": 4.54,
+      "sfx": "ding"
+    }
+  ],
+  "words": [
+    {
+      "word": "Your",
+      "start": 0.5,
+      "end": 0.7,
+      "scene_id": 1
+    },
+    {
+      "word": "brain",
+      "start": 0.712,
+      "end": 0.995,
+      "scene_id": 1
+    },
+    {
+      "word": "completely",
+      "start": 1.007,
+      "end": 1.55,
+      "scene_id": 1
+    },
+    {
+      "word": "invents",
+      "start": 1.561,
+      "end": 1.892,
+      "scene_id": 1
+    },
+    {
+      "word": "memories",
+      "start": 1.903,
+      "end": 2.34,
+      "scene_id": 1
+    },
+    {
+      "word": "that",
+      "start": 2.351,
+      "end": 2.505,
+      "scene_id": 1
+    },
+    {
+      "word": "never",
+      "start": 2.516,
+      "end": 2.929,
+      "scene_id": 1
+    },
+    {
+      "word": "actually",
+      "start": 2.941,
+      "end": 3.295,
+      "scene_id": 1
+    },
+    {
+      "word": "happened",
+      "start": 3.307,
+      "end": 3.755,
+      "scene_id": 1
+    },
+    {
+      "word": "It",
+      "start": 4.416,
+      "end": 4.569,
+      "scene_id": 2
+    },
+    {
+      "word": "is",
+      "start": 4.581,
+      "end": 4.661,
+      "scene_id": 2
+    },
+    {
+      "word": "called",
+      "start": 4.664,
+      "end": 4.947,
+      "scene_id": 2
+    },
+    {
+      "word": "confabulation",
+      "start": 4.958,
+      "end": 5.76,
+      "scene_id": 2
+    },
+    {
+      "word": "You",
+      "start": 6.1,
+      "end": 6.241,
+      "scene_id": 2
+    },
+    {
+      "word": "are",
+      "start": 6.253,
+      "end": 6.335,
+      "scene_id": 2
+    },
+    {
+      "word": "not",
+      "start": 6.347,
+      "end": 6.512,
+      "scene_id": 2
+    },
+    {
+      "word": "lying",
+      "start": 6.524,
+      "end": 6.866,
+      "scene_id": 2
+    },
+    {
+      "word": "Your",
+      "start": 7.208,
+      "end": 7.397,
+      "scene_id": 2
+    },
+    {
+      "word": "mind",
+      "start": 7.408,
+      "end": 7.656,
+      "scene_id": 2
+    },
+    {
+      "word": "genuinely",
+      "start": 7.668,
+      "end": 8.163,
+      "scene_id": 2
+    },
+    {
+      "word": "believes",
+      "start": 8.175,
+      "end": 8.517,
+      "scene_id": 2
+    },
+    {
+      "word": "the",
+      "start": 8.529,
+      "end": 8.611,
+      "scene_id": 2
+    },
+    {
+      "word": "fake",
+      "start": 8.623,
+      "end": 8.871,
+      "scene_id": 2
+    },
+    {
+      "word": "story",
+      "start": 8.883,
+      "end": 9.307,
+      "scene_id": 2
+    },
+    {
+      "word": "is",
+      "start": 9.319,
+      "end": 9.437,
+      "scene_id": 2
+    },
+    {
+      "word": "true",
+      "start": 9.449,
+      "end": 9.791,
+      "scene_id": 2
+    },
+    {
+      "word": "When",
+      "start": 10.468,
+      "end": 10.668,
+      "scene_id": 3
+    },
+    {
+      "word": "memory",
+      "start": 10.68,
+      "end": 11.01,
+      "scene_id": 3
+    },
+    {
+      "word": "gaps",
+      "start": 11.022,
+      "end": 11.329,
+      "scene_id": 3
+    },
+    {
+      "word": "appear",
+      "start": 11.341,
+      "end": 11.789,
+      "scene_id": 3
+    },
+    {
+      "word": "brain",
+      "start": 11.883,
+      "end": 12.178,
+      "scene_id": 3
+    },
+    {
+      "word": "cells",
+      "start": 12.19,
+      "end": 12.52,
+      "scene_id": 3
+    },
+    {
+      "word": "stitch",
+      "start": 12.532,
+      "end": 12.838,
+      "scene_id": 3
+    },
+    {
+      "word": "together",
+      "start": 12.85,
+      "end": 13.345,
+      "scene_id": 3
+    },
+    {
+      "word": "old",
+      "start": 13.357,
+      "end": 13.569,
+      "scene_id": 3
+    },
+    {
+      "word": "bits",
+      "start": 13.581,
+      "end": 13.758,
+      "scene_id": 3
+    },
+    {
+      "word": "of",
+      "start": 13.77,
+      "end": 13.864,
+      "scene_id": 3
+    },
+    {
+      "word": "data",
+      "start": 13.876,
+      "end": 14.218,
+      "scene_id": 3
+    },
+    {
+      "word": "imagination",
+      "start": 14.371,
+      "end": 15.126,
+      "scene_id": 3
+    },
+    {
+      "word": "and",
+      "start": 15.173,
+      "end": 15.327,
+      "scene_id": 3
+    },
+    {
+      "word": "outside",
+      "start": 15.338,
+      "end": 15.798,
+      "scene_id": 3
+    },
+    {
+      "word": "clues",
+      "start": 15.81,
+      "end": 16.128,
+      "scene_id": 3
+    },
+    {
+      "word": "to",
+      "start": 16.14,
+      "end": 16.235,
+      "scene_id": 3
+    },
+    {
+      "word": "patch",
+      "start": 16.246,
+      "end": 16.6,
+      "scene_id": 3
+    },
+    {
+      "word": "the",
+      "start": 16.612,
+      "end": 16.692,
+      "scene_id": 3
+    },
+    {
+      "word": "hole",
+      "start": 16.694,
+      "end": 16.918,
+      "scene_id": 3
+    },
+    {
+      "word": "seamlessly",
+      "start": 16.93,
+      "end": 17.532,
+      "scene_id": 3
+    },
+    {
+      "word": "Have",
+      "start": 18.2,
+      "end": 18.365,
+      "scene_id": 4
+    },
+    {
+      "word": "you",
+      "start": 18.377,
+      "end": 18.459,
+      "scene_id": 4
+    },
+    {
+      "word": "ever",
+      "start": 18.471,
+      "end": 18.648,
+      "scene_id": 4
+    },
+    {
+      "word": "remembered",
+      "start": 18.66,
+      "end": 19.037,
+      "scene_id": 4
+    },
+    {
+      "word": "something",
+      "start": 19.049,
+      "end": 19.379,
+      "scene_id": 4
+    },
+    {
+      "word": "totally",
+      "start": 19.391,
+      "end": 19.71,
+      "scene_id": 4
+    },
+    {
+      "word": "wrong",
+      "start": 19.721,
+      "end": 20.028,
+      "scene_id": 4
+    },
+    {
+      "word": "Drop",
+      "start": 20.367,
+      "end": 20.638,
+      "scene_id": 4
+    },
+    {
+      "word": "a",
+      "start": 20.65,
+      "end": 20.73,
+      "scene_id": 4
+    },
+    {
+      "word": "yes",
+      "start": 20.685,
+      "end": 21.051,
+      "scene_id": 4
+    },
+    {
+      "word": "or",
+      "start": 21.063,
+      "end": 21.204,
+      "scene_id": 4
+    },
+    {
+      "word": "no",
+      "start": 21.216,
+      "end": 21.369,
+      "scene_id": 4
+    },
+    {
+      "word": "in",
+      "start": 21.381,
+      "end": 21.461,
+      "scene_id": 4
+    },
+    {
+      "word": "the",
+      "start": 21.464,
+      "end": 21.544,
+      "scene_id": 4
+    },
+    {
+      "word": "comments",
+      "start": 21.546,
+      "end": 22.065,
+      "scene_id": 4
+    }
+  ]
+}

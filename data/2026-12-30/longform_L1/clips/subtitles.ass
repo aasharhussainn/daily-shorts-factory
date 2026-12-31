@@ -1,0 +1,226 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: DocSub,Inter,44,&H00FFFFFF,&H000AF5F5,&H00101218,&H96080A10,1,0,0,0,100,100,0,0,3,14,0,2,140,140,56,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.50,0:00:02.67,DocSub,,0,0,0,,Look at the sparkling blue water of Monaco
+Dialogue: 0,0:00:02.60,0:00:05.58,DocSub,,0,0,0,,harbor It is jammed with massive hundred-million-dollar
+Dialogue: 0,0:00:05.51,0:00:08.67,DocSub,,0,0,0,,superyachts that block out the Mediterranean sun Yet
+Dialogue: 0,0:00:08.62,0:00:10.74,DocSub,,0,0,0,,not a single one of these floating mega-mansions
+Dialogue: 0,0:00:10.69,0:00:13.18,DocSub,,0,0,0,,actually belongs to someone who lives here full-time
+Dialogue: 0,0:00:13.78,0:00:15.45,DocSub,,0,0,0,,Step off the dock and walk down a
+Dialogue: 0,0:00:15.34,0:00:17.70,DocSub,,0,0,0,,quiet sunny street You will find a modest
+Dialogue: 0,0:00:17.63,0:00:20.44,DocSub,,0,0,0,,yellow building with rows of brass mailboxes glinting
+Dialogue: 0,0:00:20.38,0:00:23.43,DocSub,,0,0,0,,in the afternoon light Over four hundred multi-national
+Dialogue: 0,0:00:23.36,0:00:26.88,DocSub,,0,0,0,,corporations are legally born raised and registered inside
+Dialogue: 0,0:00:26.82,0:00:29.31,DocSub,,0,0,0,,this one tiny box Think of it like
+Dialogue: 0,0:00:29.24,0:00:32.16,DocSub,,0,0,0,,a giant financial magic trick Real factories hum
+Dialogue: 0,0:00:32.09,0:00:34.46,DocSub,,0,0,0,,in Chicago and tech giants sell phones in
+Dialogue: 0,0:00:34.39,0:00:37.17,DocSub,,0,0,0,,Tokyo But on paper their billions of dollars
+Dialogue: 0,0:00:37.10,0:00:40.51,DocSub,,0,0,0,,in profit suddenly vanish instantly materializing inside
+Dialogue: 0,0:00:40.44,0:00:43.91,DocSub,,0,0,0,,these tiny postage-stamp European rocks How did a
+Dialogue: 0,0:00:43.81,0:00:46.12,DocSub,,0,0,0,,patch of land smaller than a city airport
+Dialogue: 0,0:00:46.05,0:00:48.55,DocSub,,0,0,0,,gain the legal superpower to bend global tax
+Dialogue: 0,0:00:48.48,0:00:51.07,DocSub,,0,0,0,,laws It is not an accident of geography
+Dialogue: 0,0:00:51.33,0:00:53.43,DocSub,,0,0,0,,It is a carefully engineered system built to
+Dialogue: 0,0:00:53.36,0:00:55.13,DocSub,,0,0,0,,protect immense wealth from the rest of the
+Dialogue: 0,0:00:55.04,0:00:59.36,DocSub,,0,0,0,,world To understand how rocks and postage-stamp principalities
+Dialogue: 0,0:00:59.30,0:01:01.91,DocSub,,0,0,0,,became financial apex predators we have to look
+Dialogue: 0,0:01:01.84,0:01:05.31,DocSub,,0,0,0,,back at how sovereignty was accidentally sold To
+Dialogue: 0,0:01:05.25,0:01:08.34,DocSub,,0,0,0,,understand how rocks and postage-stamp principalities
+Dialogue: 0,0:01:08.28,0:01:10.89,DocSub,,0,0,0,,became financial apex predators we have to look
+Dialogue: 0,0:01:10.82,0:01:14.14,DocSub,,0,0,0,,back at how sovereignty was accidentally sold Europe
+Dialogue: 0,0:01:14.07,0:01:16.29,DocSub,,0,0,0,,was once a messy patchwork of thousands of
+Dialogue: 0,0:01:16.22,0:01:19.88,DocSub,,0,0,0,,tiny feudal warlords Kings were constantly fighting bitter
+Dialogue: 0,0:01:19.82,0:01:22.30,DocSub,,0,0,0,,wars and borrowing massive piles of gold from
+Dialogue: 0,0:01:22.23,0:01:25.27,DocSub,,0,0,0,,wealthy nobles When monarchs ran completely out of
+Dialogue: 0,0:01:25.19,0:01:27.20,DocSub,,0,0,0,,money they paid off their huge royal debts
+Dialogue: 0,0:01:27.14,0:01:29.32,DocSub,,0,0,0,,with land Think of it like a broke
+Dialogue: 0,0:01:29.25,0:01:31.82,DocSub,,0,0,0,,homeowner giving away pieces of their backyard just
+Dialogue: 0,0:01:31.75,0:01:33.72,DocSub,,0,0,0,,to pay off a credit card bill That
+Dialogue: 0,0:01:33.65,0:01:36.43,DocSub,,0,0,0,,is literally how tiny micro-states like Liechtenstein
+Dialogue: 0,0:01:36.36,0:01:39.54,DocSub,,0,0,0,,were first carved into existence In the nineteenth
+Dialogue: 0,0:01:39.47,0:01:42.70,DocSub,,0,0,0,,century giant empires like France and Prussia swallowed
+Dialogue: 0,0:01:42.63,0:01:45.44,DocSub,,0,0,0,,up hundreds of small independent towns But these
+Dialogue: 0,0:01:45.38,0:01:48.17,DocSub,,0,0,0,,tiny mountain spots and rocky outcrops managed to
+Dialogue: 0,0:01:48.10,0:01:50.88,DocSub,,0,0,0,,slip right through the cracks Why did massive
+Dialogue: 0,0:01:50.81,0:01:53.94,DocSub,,0,0,0,,neighboring empires leave them alone Because big rival
+Dialogue: 0,0:01:53.87,0:01:56.93,DocSub,,0,0,0,,countries desperately needed neutral buffer zones They
+Dialogue: 0,0:01:56.86,0:01:59.81,DocSub,,0,0,0,,used these tiny territories as quiet meeting places
+Dialogue: 0,0:01:59.74,0:02:03.28,DocSub,,0,0,0,,where diplomats could talk without fighting Monaco solved
+Dialogue: 0,0:02:03.21,0:02:06.36,DocSub,,0,0,0,,its financial crisis in eighteen sixty-three by making
+Dialogue: 0,0:02:06.29,0:02:09.49,DocSub,,0,0,0,,a radical choice The ruling prince legalized gambling
+Dialogue: 0,0:02:09.43,0:02:11.33,DocSub,,0,0,0,,when the rest of Europe banned it instantly
+Dialogue: 0,0:02:11.26,0:02:15.21,DocSub,,0,0,0,,attracting wealthy aristocrats from Paris and London Suddenly
+Dialogue: 0,0:02:15.16,0:02:18.12,DocSub,,0,0,0,,tiny useless dirt patches were printing cash They
+Dialogue: 0,0:02:18.05,0:02:20.66,DocSub,,0,0,0,,realized that having independent laws let them offer
+Dialogue: 0,0:02:20.60,0:02:22.99,DocSub,,0,0,0,,things that big strict countries like Germany or
+Dialogue: 0,0:02:22.92,0:02:26.14,DocSub,,0,0,0,,Italy legally could never provide Surviving as a
+Dialogue: 0,0:02:26.03,0:02:29.25,DocSub,,0,0,0,,tiny medieval leftover was impressive But survival did
+Dialogue: 0,0:02:29.18,0:02:31.42,DocSub,,0,0,0,,not pay the royal bills until they invented
+Dialogue: 0,0:02:31.36,0:02:34.98,DocSub,,0,0,0,,a brand-new export secrecy Surviving as a tiny
+Dialogue: 0,0:02:34.91,0:02:37.98,DocSub,,0,0,0,,medieval leftover was impressive But survival did not
+Dialogue: 0,0:02:37.92,0:02:40.29,DocSub,,0,0,0,,pay the royal bills Until they invented a
+Dialogue: 0,0:02:40.19,0:02:43.52,DocSub,,0,0,0,,brand-new export secrecy Wait if you thought that
+Dialogue: 0,0:02:43.45,0:02:45.73,DocSub,,0,0,0,,was wild what happened next broke every rule
+Dialogue: 0,0:02:45.98,0:02:49.25,DocSub,,0,0,0,,Picture Europe in nineteen forty-five Smoke still hung
+Dialogue: 0,0:02:49.18,0:02:52.03,DocSub,,0,0,0,,over ruined cities Factories were piles of ash
+Dialogue: 0,0:02:52.29,0:02:54.67,DocSub,,0,0,0,,Millions of people had nothing But inside the
+Dialogue: 0,0:02:54.59,0:02:57.59,DocSub,,0,0,0,,quiet mountains of Liechtenstein smart lawyers were busy
+Dialogue: 0,0:02:57.53,0:03:00.26,DocSub,,0,0,0,,writing a brand-new kind of law They called
+Dialogue: 0,0:03:00.19,0:03:02.45,DocSub,,0,0,0,,it the Persons and Companies Act Think of
+Dialogue: 0,0:03:02.36,0:03:04.21,DocSub,,0,0,0,,it like a magic trick for money It
+Dialogue: 0,0:03:04.14,0:03:06.53,DocSub,,0,0,0,,allowed anyone from anywhere on Earth to set
+Dialogue: 0,0:03:06.46,0:03:08.68,DocSub,,0,0,0,,up a secret legal entity called a Stiftung
+Dialogue: 0,0:03:08.63,0:03:11.51,DocSub,,0,0,0,,or foundation Here is how it actually worked
+Dialogue: 0,0:03:11.76,0:03:13.72,DocSub,,0,0,0,,You did not need a warehouse You did
+Dialogue: 0,0:03:13.65,0:03:16.21,DocSub,,0,0,0,,not need workers or inventory You just needed
+Dialogue: 0,0:03:16.14,0:03:17.75,DocSub,,0,0,0,,a brass plaque on a wooden door in
+Dialogue: 0,0:03:17.68,0:03:20.45,DocSub,,0,0,0,,Vaduz That single piece of paper legally owned
+Dialogue: 0,0:03:20.38,0:03:23.34,DocSub,,0,0,0,,your factory back in London Across the border
+Dialogue: 0,0:03:23.27,0:03:25.65,DocSub,,0,0,0,,in Switzerland banks perfected the art of the
+Dialogue: 0,0:03:25.56,0:03:28.03,DocSub,,0,0,0,,numbered account You walked into a marble lobby
+Dialogue: 0,0:03:27.96,0:03:30.23,DocSub,,0,0,0,,in Zurich You handed over a suitcase of
+Dialogue: 0,0:03:30.15,0:03:32.32,DocSub,,0,0,0,,cash The banker did not ask for your
+Dialogue: 0,0:03:32.25,0:03:34.75,DocSub,,0,0,0,,name They gave you a four-digit code instead
+Dialogue: 0,0:03:35.35,0:03:38.05,DocSub,,0,0,0,,Meanwhile down on the sunny coast Monaco watched
+Dialogue: 0,0:03:37.98,0:03:40.10,DocSub,,0,0,0,,this banking gold rush and joined the game
+Dialogue: 0,0:03:40.36,0:03:43.69,DocSub,,0,0,0,,They abolished income tax for residents Suddenly movie
+Dialogue: 0,0:03:43.62,0:03:46.73,DocSub,,0,0,0,,stars racing drivers and wealthy industrialists flooded
+Dialogue: 0,0:03:46.67,0:03:49.94,DocSub,,0,0,0,,the tiny Mediterranean harbor This wasn't just tax
+Dialogue: 0,0:03:49.87,0:03:52.73,DocSub,,0,0,0,,evasion It was an entirely new economic model
+Dialogue: 0,0:03:52.99,0:03:55.40,DocSub,,0,0,0,,Sovereignty became a product you could buy If
+Dialogue: 0,0:03:55.34,0:03:56.91,DocSub,,0,0,0,,your country had the right to make its
+Dialogue: 0,0:03:56.89,0:03:58.92,DocSub,,0,0,0,,own laws you could sell exemption from the
+Dialogue: 0,0:03:58.85,0:04:01.81,DocSub,,0,0,0,,rules everyone else had to follow The physical
+Dialogue: 0,0:04:01.75,0:04:04.93,DocSub,,0,0,0,,world was heavy taxed and heavily regulated But
+Dialogue: 0,0:04:04.86,0:04:07.07,DocSub,,0,0,0,,paper wealth could fly across borders in a
+Dialogue: 0,0:04:06.94,0:04:10.90,DocSub,,0,0,0,,millisecond Soon global multinational corporations realized
+Dialogue: 0,0:04:10.84,0:04:12.50,DocSub,,0,0,0,,they did not need to hide gold in
+Dialogue: 0,0:04:12.43,0:04:14.88,DocSub,,0,0,0,,vaults They just needed a mailbox with a
+Dialogue: 0,0:04:14.75,0:04:19.08,DocSub,,0,0,0,,royal seal Soon global multinational corporations realized
+Dialogue: 0,0:04:19.01,0:04:20.67,DocSub,,0,0,0,,they did not need to hide gold in
+Dialogue: 0,0:04:20.61,0:04:23.05,DocSub,,0,0,0,,vaults They just needed a mailbox with a
+Dialogue: 0,0:04:22.93,0:04:26.60,DocSub,,0,0,0,,royal seal But eventually angry world superpowers noticed
+Dialogue: 0,0:04:26.53,0:04:29.86,DocSub,,0,0,0,,billions vanishing When the United States and Germany
+Dialogue: 0,0:04:29.79,0:04:32.94,DocSub,,0,0,0,,demanded strict tax reforms Liechtenstein did not panic
+Dialogue: 0,0:04:33.19,0:04:35.22,DocSub,,0,0,0,,They pulled out a tiny blue booklet It
+Dialogue: 0,0:04:35.15,0:04:37.80,DocSub,,0,0,0,,was official United Nations membership They were a
+Dialogue: 0,0:04:37.70,0:04:40.69,DocSub,,0,0,0,,sovereign nation Think of international law like a
+Dialogue: 0,0:04:40.59,0:04:43.11,DocSub,,0,0,0,,massive global chess board On this board a
+Dialogue: 0,0:04:43.01,0:04:45.26,DocSub,,0,0,0,,tiny rock with thirty thousand people holds the
+Dialogue: 0,0:04:45.18,0:04:47.79,DocSub,,0,0,0,,exact same voting power as the United States
+Dialogue: 0,0:04:48.38,0:04:50.64,DocSub,,0,0,0,,Here is what actually happened next when angry
+Dialogue: 0,0:04:50.57,0:04:53.74,DocSub,,0,0,0,,tax collectors tried to investigate Armed with diplomatic
+Dialogue: 0,0:04:53.67,0:04:57.02,DocSub,,0,0,0,,immunity local officials simply refused to answer foreign
+Dialogue: 0,0:04:56.95,0:04:59.77,DocSub,,0,0,0,,letters or pick up ringing phones In two
+Dialogue: 0,0:04:59.70,0:05:02.17,DocSub,,0,0,0,,thousand and eight a stolen data disk exposed
+Dialogue: 0,0:05:02.10,0:05:05.44,DocSub,,0,0,0,,hundreds of wealthy tax evaders in Liechtenstein German
+Dialogue: 0,0:05:05.38,0:05:07.97,DocSub,,0,0,0,,police raided houses They wanted to punish the
+Dialogue: 0,0:05:07.90,0:05:11.57,DocSub,,0,0,0,,tiny principality directly Instead of backing down the
+Dialogue: 0,0:05:11.50,0:05:14.01,DocSub,,0,0,0,,Prince of Liechtenstein threatened to sue Germany in
+Dialogue: 0,0:05:13.94,0:05:16.86,DocSub,,0,0,0,,international courts He claimed his royal sovereignty
+Dialogue: 0,0:05:16.79,0:05:20.06,DocSub,,0,0,0,,was violated The superpower investigation suddenly hit
+Dialogue: 0,0:05:19.99,0:05:22.83,DocSub,,0,0,0,,a brick wall This is the ultimate paradox
+Dialogue: 0,0:05:22.76,0:05:26.27,DocSub,,0,0,0,,of modern global capitalism Powerful nations build strict
+Dialogue: 0,0:05:26.20,0:05:28.60,DocSub,,0,0,0,,laws for their own citizens while tiny feudal
+Dialogue: 0,0:05:28.53,0:05:30.59,DocSub,,0,0,0,,remnants write their own rules right in the
+Dialogue: 0,0:05:30.50,0:05:32.60,DocSub,,0,0,0,,middle of Europe How do you stop a
+Dialogue: 0,0:05:32.51,0:05:35.04,DocSub,,0,0,0,,tiny nation from laundering the world's cash when
+Dialogue: 0,0:05:34.97,0:05:37.16,DocSub,,0,0,0,,they hold the sovereign veto card You try
+Dialogue: 0,0:05:37.09,0:05:39.18,DocSub,,0,0,0,,to squeeze them and watch them adapt instantly
+Dialogue: 0,0:05:39.44,0:05:41.28,DocSub,,0,0,0,,If you are enjoying this deep dive hit
+Dialogue: 0,0:05:41.21,0:05:43.75,DocSub,,0,0,0,,subscribe it is free and helps us investigate
+Dialogue: 0,0:05:43.68,0:05:46.24,DocSub,,0,0,0,,real stories like this every day How do
+Dialogue: 0,0:05:46.16,0:05:48.17,DocSub,,0,0,0,,you stop a tiny nation from laundering the
+Dialogue: 0,0:05:48.10,0:05:50.25,DocSub,,0,0,0,,world's cash when they hold the sovereign veto
+Dialogue: 0,0:05:50.19,0:05:52.37,DocSub,,0,0,0,,card You try to squeeze them and watch
+Dialogue: 0,0:05:52.31,0:05:54.89,DocSub,,0,0,0,,them adapt instantly Wait if you thought that
+Dialogue: 0,0:05:54.82,0:05:57.09,DocSub,,0,0,0,,was wild what happened next broke every rule
+Dialogue: 0,0:05:57.35,0:05:59.13,DocSub,,0,0,0,,Let us walk through the actual plumbing of
+Dialogue: 0,0:05:59.04,0:06:01.91,DocSub,,0,0,0,,how a single pharmaceutical giant moves money across
+Dialogue: 0,0:06:01.85,0:06:04.91,DocSub,,0,0,0,,the map Imagine a brilliant new pill invented
+Dialogue: 0,0:06:04.84,0:06:08.33,DocSub,,0,0,0,,inside a crowded London laboratory British doctors tested
+Dialogue: 0,0:06:08.27,0:06:11.23,DocSub,,0,0,0,,it British nurses saved lives with it Patients
+Dialogue: 0,0:06:11.17,0:06:14.03,DocSub,,0,0,0,,paid top dollar But right before the corporate
+Dialogue: 0,0:06:13.96,0:06:16.89,DocSub,,0,0,0,,taxes are due in London magic happens A
+Dialogue: 0,0:06:16.82,0:06:19.33,DocSub,,0,0,0,,tiny paper company in Vaduz claims they own
+Dialogue: 0,0:06:19.27,0:06:21.45,DocSub,,0,0,0,,the patent for the pill Think of it
+Dialogue: 0,0:06:21.38,0:06:23.94,DocSub,,0,0,0,,like a massive highway toll booth Every time
+Dialogue: 0,0:06:23.87,0:06:26.18,DocSub,,0,0,0,,the medicine sells anywhere on earth a huge
+Dialogue: 0,0:06:26.11,0:06:28.26,DocSub,,0,0,0,,licensing fee gets sucked straight up into the
+Dialogue: 0,0:06:28.19,0:06:32.11,DocSub,,0,0,0,,mountains The London laboratory reports zero profit on
+Dialogue: 0,0:06:32.04,0:06:34.55,DocSub,,0,0,0,,paper They paid massive fees to their own
+Dialogue: 0,0:06:34.48,0:06:37.59,DocSub,,0,0,0,,mailbox sister company So the UK tax office
+Dialogue: 0,0:06:37.52,0:06:41.08,DocSub,,0,0,0,,gets literally nothing Meanwhile down in sunny Monaco
+Dialogue: 0,0:06:41.02,0:06:43.16,DocSub,,0,0,0,,the exact same trick plays out with oil
+Dialogue: 0,0:06:43.09,0:06:46.35,DocSub,,0,0,0,,shipping and tech billionaires Profits materialize where
+Dialogue: 0,0:06:46.28,0:06:49.50,DocSub,,0,0,0,,there are zero factories and zero workers This
+Dialogue: 0,0:06:49.43,0:06:51.45,DocSub,,0,0,0,,game is not just played in Europe The
+Dialogue: 0,0:06:51.39,0:06:54.56,DocSub,,0,0,0,,shadow of micro-state sovereignty stretches across Caribbean
+Dialogue: 0,0:06:54.49,0:06:57.53,DocSub,,0,0,0,,islands and Pacific atolls rewriting the rules everywhere
+Dialogue: 0,0:06:58.13,0:06:59.92,DocSub,,0,0,0,,This game is not just played in Europe
+Dialogue: 0,0:07:00.18,0:07:02.92,DocSub,,0,0,0,,The shadow of micro-state sovereignty stretches across
+Dialogue: 0,0:07:02.85,0:07:06.00,DocSub,,0,0,0,,Caribbean islands and Pacific atolls rewriting the rules
+Dialogue: 0,0:07:05.93,0:07:09.27,DocSub,,0,0,0,,everywhere Governments finally woke up By the year
+Dialogue: 0,0:07:09.20,0:07:12.19,DocSub,,0,0,0,,two thousand and eighteen angry superpowers decided to
+Dialogue: 0,0:07:12.12,0:07:14.81,DocSub,,0,0,0,,end the secrecy They introduced a weapon called
+Dialogue: 0,0:07:14.74,0:07:17.07,DocSub,,0,0,0,,the Common Reporting Standard Think of it like
+Dialogue: 0,0:07:17.00,0:07:19.84,DocSub,,0,0,0,,a global digital net For decades banks in
+Dialogue: 0,0:07:19.78,0:07:22.52,DocSub,,0,0,0,,tiny alpine valleys hid behind iron walls of
+Dialogue: 0,0:07:22.44,0:07:26.01,DocSub,,0,0,0,,secrecy Suddenly computers started automatically sending
+Dialogue: 0,0:07:25.94,0:07:28.72,DocSub,,0,0,0,,foreign bank account balances straight back to home
+Dialogue: 0,0:07:28.65,0:07:32.05,DocSub,,0,0,0,,tax offices The old secret letterbox model was
+Dialogue: 0,0:07:31.99,0:07:34.30,DocSub,,0,0,0,,dying But chameleons do not die when the
+Dialogue: 0,0:07:34.20,0:07:37.68,DocSub,,0,0,0,,environment changes They change their colors These tiny
+Dialogue: 0,0:07:37.61,0:07:40.51,DocSub,,0,0,0,,micro-states mutated overnight into something brand new
+Dialogue: 0,0:07:41.10,0:07:43.67,DocSub,,0,0,0,,Step into Liechtenstein today You will not find
+Dialogue: 0,0:07:43.60,0:07:46.35,DocSub,,0,0,0,,dusty paper files here anymore You will find
+Dialogue: 0,0:07:46.28,0:07:49.34,DocSub,,0,0,0,,gleaming glass offices filled with blockchain engineers
+Dialogue: 0,0:07:49.27,0:07:52.81,DocSub,,0,0,0,,and digital token lawyers They passed revolutionary new
+Dialogue: 0,0:07:52.75,0:07:56.22,DocSub,,0,0,0,,laws specifically designed for crypto assets They traded
+Dialogue: 0,0:07:56.15,0:07:59.32,DocSub,,0,0,0,,secret bank books for digital tokens Billionaires did
+Dialogue: 0,0:07:59.25,0:08:02.23,DocSub,,0,0,0,,not leave They just updated their residency permits
+Dialogue: 0,0:08:02.83,0:08:05.23,DocSub,,0,0,0,,Drive down the sunny coast to Monaco The
+Dialogue: 0,0:08:05.16,0:08:07.46,DocSub,,0,0,0,,superyachts are still anchored in the blue harbor
+Dialogue: 0,0:08:07.72,0:08:10.13,DocSub,,0,0,0,,But now the owners are digital founders tech
+Dialogue: 0,0:08:10.06,0:08:12.87,DocSub,,0,0,0,,investors and cryptocurrency billionaires buying golden
+Dialogue: 0,0:08:12.81,0:08:16.25,DocSub,,0,0,0,,visas They turned their entire sovereign borders into
+Dialogue: 0,0:08:16.18,0:08:19.36,DocSub,,0,0,0,,luxury membership clubs for the ultra-rich They survived
+Dialogue: 0,0:08:19.29,0:08:21.48,DocSub,,0,0,0,,every threat by always staying one step ahead
+Dialogue: 0,0:08:21.41,0:08:23.33,DocSub,,0,0,0,,of the law So what does the future
+Dialogue: 0,0:08:23.26,0:08:25.36,DocSub,,0,0,0,,hold for a world where sovereign borders can
+Dialogue: 0,0:08:25.29,0:08:28.83,DocSub,,0,0,0,,be bought leased and weaponized against ordinary taxpayers
+Dialogue: 0,0:08:29.41,0:08:31.08,DocSub,,0,0,0,,So what does the future hold for a
+Dialogue: 0,0:08:30.99,0:08:33.79,DocSub,,0,0,0,,world where sovereign borders can be bought leased
+Dialogue: 0,0:08:33.81,0:08:37.20,DocSub,,0,0,0,,and weaponized against ordinary taxpayers Think of it
+Dialogue: 0,0:08:37.13,0:08:39.21,DocSub,,0,0,0,,like a global casino where the house rules
+Dialogue: 0,0:08:39.14,0:08:40.95,DocSub,,0,0,0,,are written by the owners of the smallest
+Dialogue: 0,0:08:40.88,0:08:44.23,DocSub,,0,0,0,,tables These tiny states survived centuries of war
+Dialogue: 0,0:08:44.16,0:08:46.24,DocSub,,0,0,0,,not because of mighty armies but because they
+Dialogue: 0,0:08:46.17,0:08:48.70,DocSub,,0,0,0,,learned how to make themselves useful safety valves
+Dialogue: 0,0:08:48.63,0:08:51.97,DocSub,,0,0,0,,for rich empires When a multinational tech giant
+Dialogue: 0,0:08:51.90,0:08:54.42,DocSub,,0,0,0,,makes billions in New York or London nobody
+Dialogue: 0,0:08:54.35,0:08:56.39,DocSub,,0,0,0,,wants to pay the thirty percent tax bill
+Dialogue: 0,0:08:56.65,0:08:58.42,DocSub,,0,0,0,,So they route the money through a shiny
+Dialogue: 0,0:08:58.35,0:09:01.57,DocSub,,0,0,0,,brass mailbox in Vaduz The schools and hospitals
+Dialogue: 0,0:09:01.50,0:09:03.91,DocSub,,0,0,0,,back home lose out while tiny alpine valleys
+Dialogue: 0,0:09:03.84,0:09:06.42,DocSub,,0,0,0,,pave their streets with pure gold This is
+Dialogue: 0,0:09:06.35,0:09:09.53,DocSub,,0,0,0,,not an accidental bug in international finance It
+Dialogue: 0,0:09:09.46,0:09:11.53,DocSub,,0,0,0,,is an intentional feature of a system built
+Dialogue: 0,0:09:11.47,0:09:13.65,DocSub,,0,0,0,,by the wealthy for the wealthy As long
+Dialogue: 0,0:09:13.58,0:09:15.83,DocSub,,0,0,0,,as sovereign independence can be sliced up and
+Dialogue: 0,0:09:15.76,0:09:17.65,DocSub,,0,0,0,,sold to the highest bidder the map of
+Dialogue: 0,0:09:17.57,0:09:19.91,DocSub,,0,0,0,,our world belongs to whoever holds the offshore
+Dialogue: 0,0:09:19.84,0:09:22.84,DocSub,,0,0,0,,keys Should tiny nations be allowed to sell
+Dialogue: 0,0:09:22.77,0:09:24.83,DocSub,,0,0,0,,citizenship or is the whole system rigged from
+Dialogue: 0,0:09:24.76,0:09:26.88,DocSub,,0,0,0,,the start Drop your thoughts in the comments
+Dialogue: 0,0:09:26.81,0:09:29.20,DocSub,,0,0,0,,below and subscribe for more deep-dives into the
+Dialogue: 0,0:09:29.12,0:09:30.39,DocSub,,0,0,0,,hidden gears of our world

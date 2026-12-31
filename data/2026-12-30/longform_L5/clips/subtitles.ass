@@ -1,0 +1,236 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: DocSub,Inter,44,&H00FFFFFF,&H000AF5F5,&H00101218,&H96080A10,1,0,0,0,100,100,0,0,3,14,0,2,140,140,56,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.50,0:00:04.37,DocSub,,0,0,0,,January thirty first nineteen twenty one Freezing Atlantic
+Dialogue: 0,0:00:04.31,0:00:06.52,DocSub,,0,0,0,,wind howls across the dark waters of Cape
+Dialogue: 0,0:00:06.45,0:00:09.74,DocSub,,0,0,0,,Hatteras Onboard the Diamond Shoals lightship a keeper
+Dialogue: 0,0:00:09.67,0:00:12.55,DocSub,,0,0,0,,peers through his foggy brass telescope He spots
+Dialogue: 0,0:00:12.48,0:00:15.08,DocSub,,0,0,0,,something massive and terrifying stuck on the shallow
+Dialogue: 0,0:00:15.01,0:00:18.63,DocSub,,0,0,0,,sandbars It is a gigantic five-masted sailing ship
+Dialogue: 0,0:00:18.66,0:00:20.63,DocSub,,0,0,0,,one of the largest wooden vessels ever built
+Dialogue: 0,0:00:20.89,0:00:23.22,DocSub,,0,0,0,,Her name is the Carroll A Deering But
+Dialogue: 0,0:00:23.16,0:00:25.32,DocSub,,0,0,0,,as the lightship crew watches closely through the
+Dialogue: 0,0:00:25.26,0:00:27.75,DocSub,,0,0,0,,swirling mist they notice an agonizing lack of
+Dialogue: 0,0:00:27.67,0:00:30.58,DocSub,,0,0,0,,movement No sailors stand on the rolling deck
+Dialogue: 0,0:00:30.84,0:00:33.05,DocSub,,0,0,0,,No captain barks orders from the high stern
+Dialogue: 0,0:00:33.32,0:00:35.78,DocSub,,0,0,0,,The towering canvas sails are shredded to ribbons
+Dialogue: 0,0:00:35.77,0:00:38.27,DocSub,,0,0,0,,snapping violently in the biting winter gale like
+Dialogue: 0,0:00:38.21,0:00:41.22,DocSub,,0,0,0,,broken whips Think of a massive train barreling
+Dialogue: 0,0:00:41.15,0:00:43.18,DocSub,,0,0,0,,down the tracks at full speed with no
+Dialogue: 0,0:00:43.11,0:00:45.81,DocSub,,0,0,0,,driver inside The Deering is completely at the
+Dialogue: 0,0:00:45.73,0:00:48.06,DocSub,,0,0,0,,mercy of the angry ocean waves grinding its
+Dialogue: 0,0:00:47.99,0:00:50.36,DocSub,,0,0,0,,heavy wooden hull deep into the deadly underwater
+Dialogue: 0,0:00:50.29,0:00:53.98,DocSub,,0,0,0,,sand Rough winter swells make approach almost impossible
+Dialogue: 0,0:00:54.23,0:00:56.38,DocSub,,0,0,0,,But when the rescue crew finally stepped onto
+Dialogue: 0,0:00:56.31,0:00:58.56,DocSub,,0,0,0,,the tilted deck what they discovered inside the
+Dialogue: 0,0:00:58.48,0:01:00.70,DocSub,,0,0,0,,galley turned a strange stranding into one of
+Dialogue: 0,0:01:00.60,0:01:03.36,DocSub,,0,0,0,,the most chilling maritime mysteries in human history
+Dialogue: 0,0:01:03.95,0:01:06.10,DocSub,,0,0,0,,But when the rescue crew finally stepped onto
+Dialogue: 0,0:01:06.03,0:01:08.27,DocSub,,0,0,0,,the tilted deck what they discovered inside the
+Dialogue: 0,0:01:08.20,0:01:10.42,DocSub,,0,0,0,,galley turned a strange stranding into one of
+Dialogue: 0,0:01:10.32,0:01:13.08,DocSub,,0,0,0,,the most chilling maritime mysteries in human history
+Dialogue: 0,0:01:13.68,0:01:17.52,DocSub,,0,0,0,,The story began in 1919 in Bath, Maine World War
+Dialogue: 0,0:01:17.45,0:01:19.60,DocSub,,0,0,0,,I had just ended and steel was extremely
+Dialogue: 0,0:01:19.53,0:01:22.99,DocSub,,0,0,0,,expensive Shipbuilders went back to massive wooden sailing
+Dialogue: 0,0:01:22.93,0:01:25.49,DocSub,,0,0,0,,ships to carry cargo across the dangerous ocean
+Dialogue: 0,0:01:26.06,0:01:28.27,DocSub,,0,0,0,,Enter the Carroll A Deering She was a
+Dialogue: 0,0:01:28.17,0:01:30.68,DocSub,,0,0,0,,true floating giant with five tall masts and
+Dialogue: 0,0:01:30.61,0:01:32.80,DocSub,,0,0,0,,a length of two hundred and fifty-five feet
+Dialogue: 0,0:01:33.07,0:01:35.92,DocSub,,0,0,0,,She was an absolute masterpiece of wooden engineering
+Dialogue: 0,0:01:36.51,0:01:38.62,DocSub,,0,0,0,,To command such a giant the shipping company
+Dialogue: 0,0:01:38.55,0:01:41.32,DocSub,,0,0,0,,chose Captain William H Merritt He was a
+Dialogue: 0,0:01:41.22,0:01:44.17,DocSub,,0,0,0,,veteran mariner with decades of experience handling heavy
+Dialogue: 0,0:01:44.10,0:01:47.05,DocSub,,0,0,0,,timber cargo through brutal North Atlantic winter storms
+Dialogue: 0,0:01:47.62,0:01:50.26,DocSub,,0,0,0,,Captain Merritt handpicked a veteran crew of mostly
+Dialogue: 0,0:01:50.19,0:01:53.61,DocSub,,0,0,0,,Scandinavian and American sailors Every man on board
+Dialogue: 0,0:01:53.54,0:01:55.64,DocSub,,0,0,0,,knew how to climb icy rigging in gale-force
+Dialogue: 0,0:01:55.57,0:01:58.22,DocSub,,0,0,0,,winds and keep a heavy vessel upright In
+Dialogue: 0,0:01:58.15,0:02:01.16,DocSub,,0,0,0,,August 1920 the Deering set sail on a routine
+Dialogue: 0,0:02:01.10,0:02:03.86,DocSub,,0,0,0,,cargo run She loaded up thousands of tons
+Dialogue: 0,0:02:03.79,0:02:06.57,DocSub,,0,0,0,,of high-grade coal in Norfolk, Virginia with a final
+Dialogue: 0,0:02:06.51,0:02:09.31,DocSub,,0,0,0,,destination across the equator in Rio de Janeiro
+Dialogue: 0,0:02:09.29,0:02:11.99,DocSub,,0,0,0,,Brazil Think of a coal cargo run like
+Dialogue: 0,0:02:11.93,0:02:14.78,DocSub,,0,0,0,,a massive floating power plant delivery The heavy
+Dialogue: 0,0:02:14.71,0:02:16.68,DocSub,,0,0,0,,black rocks sat deep in the wooden hull
+Dialogue: 0,0:02:16.68,0:02:18.66,DocSub,,0,0,0,,making the ship steady in heavy waves but
+Dialogue: 0,0:02:18.59,0:02:21.50,DocSub,,0,0,0,,painfully slow to maneuver Yet even as the
+Dialogue: 0,0:02:21.44,0:02:23.80,DocSub,,0,0,0,,pristine ship sailed south into the Atlantic a
+Dialogue: 0,0:02:23.69,0:02:26.22,DocSub,,0,0,0,,strange chain of port visits and Captain Merritt
+Dialogue: 0,0:02:26.15,0:02:28.99,DocSub,,0,0,0,,falling violently ill began to crack the foundation
+Dialogue: 0,0:02:28.92,0:02:31.58,DocSub,,0,0,0,,of the voyage Yet even as the pristine
+Dialogue: 0,0:02:31.51,0:02:33.83,DocSub,,0,0,0,,ship sailed south into the Atlantic a strange
+Dialogue: 0,0:02:33.76,0:02:36.24,DocSub,,0,0,0,,chain of port visits and Captain Merritt falling
+Dialogue: 0,0:02:36.19,0:02:38.74,DocSub,,0,0,0,,violently ill began to crack the foundation of
+Dialogue: 0,0:02:38.67,0:02:40.94,DocSub,,0,0,0,,the voyage Wait if you thought that was
+Dialogue: 0,0:02:40.87,0:02:43.14,DocSub,,0,0,0,,wild what happened next broke every rule of
+Dialogue: 0,0:02:43.07,0:02:46.14,DocSub,,0,0,0,,safe shipping The schooner dropped anchor in Barbados
+Dialogue: 0,0:02:46.07,0:02:50.18,DocSub,,0,0,0,,in late November 1920 to load necessary supplies But
+Dialogue: 0,0:02:50.11,0:02:52.57,DocSub,,0,0,0,,the friendly island atmosphere hid a growing internal
+Dialogue: 0,0:02:52.51,0:02:55.83,DocSub,,0,0,0,,storm Captain William Merritt was suddenly too sick
+Dialogue: 0,0:02:55.76,0:02:58.98,DocSub,,0,0,0,,to continue the journey Replacement Captain Willis Wormell
+Dialogue: 0,0:02:58.91,0:03:00.69,DocSub,,0,0,0,,was rushed in to take command of the
+Dialogue: 0,0:03:00.60,0:03:03.65,DocSub,,0,0,0,,massive vessel This sudden shift in leadership created
+Dialogue: 0,0:03:03.58,0:03:06.66,DocSub,,0,0,0,,an instant power struggle on board Enter First
+Dialogue: 0,0:03:06.59,0:03:09.16,DocSub,,0,0,0,,Mate Charles McLellan He was a proud rough
+Dialogue: 0,0:03:09.09,0:03:11.65,DocSub,,0,0,0,,veteran who openly resented taking orders from the
+Dialogue: 0,0:03:11.57,0:03:14.72,DocSub,,0,0,0,,new captain Imagine an experienced manager who thinks
+Dialogue: 0,0:03:14.65,0:03:16.65,DocSub,,0,0,0,,he should run the entire company forced to
+Dialogue: 0,0:03:16.57,0:03:19.90,DocSub,,0,0,0,,obey a newcomer That hidden workplace anger quickly
+Dialogue: 0,0:03:19.83,0:03:22.80,DocSub,,0,0,0,,spilled out into the open tropical streets Local
+Dialogue: 0,0:03:22.73,0:03:25.52,DocSub,,0,0,0,,tavern owners and dock workers in Bridgetown later
+Dialogue: 0,0:03:25.47,0:03:28.50,DocSub,,0,0,0,,reported hearing loud angry arguments echoing from dimly
+Dialogue: 0,0:03:28.43,0:03:31.41,DocSub,,0,0,0,,lit wooden drinking halls late at night During
+Dialogue: 0,0:03:31.35,0:03:34.30,DocSub,,0,0,0,,one drunken waterfront brawl witnesses heard McLellan
+Dialogue: 0,0:03:34.24,0:03:36.83,DocSub,,0,0,0,,openly swearing that Captain Wormell would never make
+Dialogue: 0,0:03:36.76,0:03:39.27,DocSub,,0,0,0,,it alive to Rio de Janeiro People brushed
+Dialogue: 0,0:03:39.20,0:03:41.37,DocSub,,0,0,0,,it off as angry sailor talk after a
+Dialogue: 0,0:03:41.26,0:03:43.94,DocSub,,0,0,0,,few too many drinks Think of these threats
+Dialogue: 0,0:03:43.87,0:03:46.30,DocSub,,0,0,0,,like smoke rolling under a closed door They
+Dialogue: 0,0:03:46.23,0:03:48.89,DocSub,,0,0,0,,were clear unmistakable warnings of a brewing mutiny
+Dialogue: 0,0:03:49.15,0:03:50.91,DocSub,,0,0,0,,But in the busy chaos of a major
+Dialogue: 0,0:03:50.84,0:03:53.19,DocSub,,0,0,0,,shipping port no authority stepped in to check
+Dialogue: 0,0:03:53.12,0:03:56.55,DocSub,,0,0,0,,the crew records After leaving Barbados behind in
+Dialogue: 0,0:03:56.48,0:03:59.72,DocSub,,0,0,0,,late December 1920 the ship vanished from commercial view
+Dialogue: 0,0:03:59.69,0:04:02.22,DocSub,,0,0,0,,until it suddenly re-emerged thousands of miles off
+Dialogue: 0,0:04:02.15,0:04:04.83,DocSub,,0,0,0,,course heading straight into the deadliest graveyard of
+Dialogue: 0,0:04:04.76,0:04:08.28,DocSub,,0,0,0,,the Atlantic Freezing winter waves crash relentlessly
+Dialogue: 0,0:04:08.21,0:04:11.13,DocSub,,0,0,0,,against the jagged coral of Diamond Shoals On
+Dialogue: 0,0:04:11.06,0:04:15.38,DocSub,,0,0,0,,February 4, 1921 a brave life-saving crew from Cape Hatteras
+Dialogue: 0,0:04:15.31,0:04:17.78,DocSub,,0,0,0,,approaches the stranded giant They leap from their
+Dialogue: 0,0:04:17.71,0:04:20.25,DocSub,,0,0,0,,tossing rescue boat onto the swaying wooden hull
+Dialogue: 0,0:04:20.51,0:04:22.58,DocSub,,0,0,0,,Every step is a dangerous gamble on a
+Dialogue: 0,0:04:22.47,0:04:25.37,DocSub,,0,0,0,,ship frozen in time The rescuers climb up
+Dialogue: 0,0:04:25.30,0:04:27.29,DocSub,,0,0,0,,the slippery side and step onto the main
+Dialogue: 0,0:04:27.22,0:04:30.11,DocSub,,0,0,0,,deck An unsettling silence hangs over the massive
+Dialogue: 0,0:04:30.04,0:04:32.52,DocSub,,0,0,0,,vessel The wind howls through the twisted ropes
+Dialogue: 0,0:04:32.47,0:04:34.88,DocSub,,0,0,0,,overhead but there are no human voices The
+Dialogue: 0,0:04:34.81,0:04:37.77,DocSub,,0,0,0,,heavy iron anchors are missing dangling uselessly in
+Dialogue: 0,0:04:37.70,0:04:40.54,DocSub,,0,0,0,,the freezing Atlantic water They push open the
+Dialogue: 0,0:04:40.47,0:04:43.47,DocSub,,0,0,0,,heavy door to the captain's private cabin Inside
+Dialogue: 0,0:04:43.45,0:04:46.25,DocSub,,0,0,0,,personal items are neatly arranged on wooden shelves
+Dialogue: 0,0:04:46.51,0:04:48.95,DocSub,,0,0,0,,Books coats and shaving gear sit untouched in
+Dialogue: 0,0:04:48.85,0:04:51.45,DocSub,,0,0,0,,their usual places There is zero sign of
+Dialogue: 0,0:04:51.36,0:04:54.08,DocSub,,0,0,0,,a struggle a fire or any violent pirate
+Dialogue: 0,0:04:54.01,0:04:57.25,DocSub,,0,0,0,,attack Yet a closer look reveals something deeply
+Dialogue: 0,0:04:57.19,0:05:00.53,DocSub,,0,0,0,,troubling The ship's official navigation logs and instruments
+Dialogue: 0,0:05:00.46,0:05:03.04,DocSub,,0,0,0,,are completely gone Think of a modern pilot
+Dialogue: 0,0:05:02.99,0:05:05.74,DocSub,,0,0,0,,abandoning a commercial jetliner while taking the flight
+Dialogue: 0,0:05:05.67,0:05:08.05,DocSub,,0,0,0,,black box with them Someone wanted this ship's
+Dialogue: 0,0:05:07.99,0:05:11.31,DocSub,,0,0,0,,recent movements wiped clean The inspection team moves
+Dialogue: 0,0:05:11.25,0:05:13.30,DocSub,,0,0,0,,down the dark wooden corridor toward the ship
+Dialogue: 0,0:05:13.23,0:05:15.60,DocSub,,0,0,0,,galley They push open the kitchen door and
+Dialogue: 0,0:05:15.54,0:05:17.84,DocSub,,0,0,0,,stop dead in their tracks A pan sits
+Dialogue: 0,0:05:17.78,0:05:20.23,DocSub,,0,0,0,,directly on top of the warm cast-iron stove
+Dialogue: 0,0:05:20.49,0:05:22.91,DocSub,,0,0,0,,Breakfast food is actively cooking giving off a
+Dialogue: 0,0:05:22.79,0:05:25.19,DocSub,,0,0,0,,rich smell of frying meat Here is what
+Dialogue: 0,0:05:25.12,0:05:27.90,DocSub,,0,0,0,,makes this discovery so terrifying The food was
+Dialogue: 0,0:05:27.83,0:05:30.08,DocSub,,0,0,0,,warm and partially cooked meaning the crew was
+Dialogue: 0,0:05:30.04,0:05:33.19,DocSub,,0,0,0,,active just moments before Then without any warning
+Dialogue: 0,0:05:33.13,0:05:35.50,DocSub,,0,0,0,,they dropped their spatulas and vanished into thin
+Dialogue: 0,0:05:35.43,0:05:37.97,DocSub,,0,0,0,,air No lifeboats were attached to the davits
+Dialogue: 0,0:05:37.92,0:05:40.70,DocSub,,0,0,0,,on the deck The rescue crew searches every
+Dialogue: 0,0:05:40.64,0:05:43.17,DocSub,,0,0,0,,single cabin from top to bottom They find
+Dialogue: 0,0:05:43.10,0:05:45.88,DocSub,,0,0,0,,no terrified hiding sailors no injured men and
+Dialogue: 0,0:05:45.81,0:05:48.91,DocSub,,0,0,0,,no note explaining the sudden evacuation The entire
+Dialogue: 0,0:05:48.84,0:05:51.10,DocSub,,0,0,0,,crew of eleven men simply ceased to exist
+Dialogue: 0,0:05:51.02,0:05:52.75,DocSub,,0,0,0,,while their morning meal cooked away on the
+Dialogue: 0,0:05:52.67,0:05:56.16,DocSub,,0,0,0,,galley stove The physical evidence onboard pointed to
+Dialogue: 0,0:05:56.09,0:05:59.33,DocSub,,0,0,0,,a rapid terrifying departure yet heavy weather prevented
+Dialogue: 0,0:05:59.27,0:06:02.17,DocSub,,0,0,0,,immediate salvage leaving the ship exposed to forces
+Dialogue: 0,0:06:02.10,0:06:04.44,DocSub,,0,0,0,,far more destructive than the sea If you
+Dialogue: 0,0:06:04.38,0:06:06.70,DocSub,,0,0,0,,are enjoying this deep dive hit subscribe it
+Dialogue: 0,0:06:06.63,0:06:09.11,DocSub,,0,0,0,,is free and helps us investigate real stories
+Dialogue: 0,0:06:09.05,0:06:12.24,DocSub,,0,0,0,,like this every day The physical evidence onboard
+Dialogue: 0,0:06:12.17,0:06:14.62,DocSub,,0,0,0,,pointed to a rapid departure but heavy winter
+Dialogue: 0,0:06:14.55,0:06:18.18,DocSub,,0,0,0,,storms prevented immediate salvage operations The abandoned
+Dialogue: 0,0:06:18.11,0:06:20.84,DocSub,,0,0,0,,schooner sat exposed on the treacherous shoals leaving
+Dialogue: 0,0:06:20.77,0:06:23.86,DocSub,,0,0,0,,the door wide open for chaos Wait if
+Dialogue: 0,0:06:23.80,0:06:25.57,DocSub,,0,0,0,,you thought that was wild what happened next
+Dialogue: 0,0:06:25.50,0:06:29.37,DocSub,,0,0,0,,broke every rule Multiple powerful federal agencies suddenly
+Dialogue: 0,0:06:29.30,0:06:31.76,DocSub,,0,0,0,,rushed into the investigation at the exact same
+Dialogue: 0,0:06:31.69,0:06:34.41,DocSub,,0,0,0,,time The FBI the US Navy and the
+Dialogue: 0,0:06:34.33,0:06:37.89,DocSub,,0,0,0,,Department of Commerce all launched competing probes Instead
+Dialogue: 0,0:06:37.82,0:06:40.01,DocSub,,0,0,0,,of working together as a team these powerful
+Dialogue: 0,0:06:39.94,0:06:43.21,DocSub,,0,0,0,,departments kept secrets from each other Detectives argued
+Dialogue: 0,0:06:43.14,0:06:47.07,DocSub,,0,0,0,,behind closed doors Bureaucrats hid important files The
+Dialogue: 0,0:06:47.00,0:06:50.02,DocSub,,0,0,0,,public demanded clear answers but officials offered only
+Dialogue: 0,0:06:49.95,0:06:53.26,DocSub,,0,0,0,,silence Then a fisherman on a quiet North
+Dialogue: 0,0:06:53.19,0:06:55.92,DocSub,,0,0,0,,Carolina beach made a shocking discovery in April
+Dialogue: 0,0:06:56.18,0:06:58.10,DocSub,,0,0,0,,He picked up a wet glass bottle washed
+Dialogue: 0,0:06:58.03,0:07:00.60,DocSub,,0,0,0,,ashore by the tide Inside rolled a tightly
+Dialogue: 0,0:07:00.53,0:07:03.08,DocSub,,0,0,0,,folded piece of paper written in messy handwriting
+Dialogue: 0,0:07:03.66,0:07:05.99,DocSub,,0,0,0,,The handwritten note claimed the crew was captured
+Dialogue: 0,0:07:05.92,0:07:08.28,DocSub,,0,0,0,,by pirates and forced off the ship It
+Dialogue: 0,0:07:08.22,0:07:09.93,DocSub,,0,0,0,,warned that everyone was chained up in the
+Dialogue: 0,0:07:09.85,0:07:13.24,DocSub,,0,0,0,,hold Newspapers across America printed the terrifying
+Dialogue: 0,0:07:13.17,0:07:16.38,DocSub,,0,0,0,,words on their front pages within hours Fear
+Dialogue: 0,0:07:16.32,0:07:18.97,DocSub,,0,0,0,,spread quickly across every coastal town from New
+Dialogue: 0,0:07:18.90,0:07:21.44,DocSub,,0,0,0,,York to Miami People locked their doors and
+Dialogue: 0,0:07:21.37,0:07:23.90,DocSub,,0,0,0,,whispered about dangerous foreign outlaws roaming the
+Dialogue: 0,0:07:23.82,0:07:27.06,DocSub,,0,0,0,,Atlantic But government handwriting experts looked closer
+Dialogue: 0,0:07:26.99,0:07:30.03,DocSub,,0,0,0,,at the paper Federal agents tested the ink
+Dialogue: 0,0:07:29.99,0:07:32.47,DocSub,,0,0,0,,and compared the letters against known local writers
+Dialogue: 0,0:07:32.73,0:07:34.52,DocSub,,0,0,0,,They proved the bottle note was a cruel
+Dialogue: 0,0:07:34.45,0:07:36.70,DocSub,,0,0,0,,hoax crafted by a bored local man seeking
+Dialogue: 0,0:07:36.63,0:07:39.30,DocSub,,0,0,0,,cheap attention The dramatic clue was nothing more
+Dialogue: 0,0:07:39.23,0:07:41.85,DocSub,,0,0,0,,than a lie With the fake notes exposed
+Dialogue: 0,0:07:41.80,0:07:45.10,DocSub,,0,0,0,,the official investigation stalled completely out Detectives
+Dialogue: 0,0:07:45.03,0:07:47.89,DocSub,,0,0,0,,had no physical bodies no reliable witnesses and
+Dialogue: 0,0:07:47.83,0:07:50.47,DocSub,,0,0,0,,no solid clues left to follow As public
+Dialogue: 0,0:07:50.40,0:07:53.92,DocSub,,0,0,0,,panic and wild conspiracy theories flooded American newspapers
+Dialogue: 0,0:07:53.90,0:07:57.14,DocSub,,0,0,0,,a dark possibility emerged involving rum-runners Russian
+Dialogue: 0,0:07:57.07,0:08:00.91,DocSub,,0,0,0,,radicals and international piracy As public panic and
+Dialogue: 0,0:08:00.84,0:08:03.99,DocSub,,0,0,0,,wild conspiracy theories flooded American newspapers a
+Dialogue: 0,0:08:03.91,0:08:07.10,DocSub,,0,0,0,,dark possibility emerged involving rum-runners Russian
+Dialogue: 0,0:08:07.04,0:08:09.97,DocSub,,0,0,0,,radicals and international piracy on the open sea
+Dialogue: 0,0:08:10.56,0:08:13.06,DocSub,,0,0,0,,The timing could not be more suspicious Just
+Dialogue: 0,0:08:12.99,0:08:15.46,DocSub,,0,0,0,,weeks before the Deering vanished the United States
+Dialogue: 0,0:08:15.40,0:08:18.47,DocSub,,0,0,0,,launched national Prohibition banning all alcohol sales
+Dialogue: 0,0:08:18.40,0:08:21.48,DocSub,,0,0,0,,and creating a massive underground fortune Think of
+Dialogue: 0,0:08:21.39,0:08:23.92,DocSub,,0,0,0,,it like a floating gold rush Fast schooners
+Dialogue: 0,0:08:23.85,0:08:26.42,DocSub,,0,0,0,,and armed syndicates patrolled the dark shipping lanes
+Dialogue: 0,0:08:26.41,0:08:29.37,DocSub,,0,0,0,,hijacking vulnerable cargo ships to steal their storage
+Dialogue: 0,0:08:29.30,0:08:32.71,DocSub,,0,0,0,,space for illegal whiskey Investigators discovered that
+Dialogue: 0,0:08:32.64,0:08:34.48,DocSub,,0,0,0,,the Deering was not the only vessel to
+Dialogue: 0,0:08:34.41,0:08:37.72,DocSub,,0,0,0,,vanish without a trace Several other cargo ships
+Dialogue: 0,0:08:37.65,0:08:40.50,DocSub,,0,0,0,,completely disappeared in the exact same winter waters
+Dialogue: 0,0:08:41.08,0:08:43.06,DocSub,,0,0,0,,One missing ship was the Hewitt a massive
+Dialogue: 0,0:08:42.99,0:08:45.93,DocSub,,0,0,0,,freighter carrying sulfur It vanished just days after
+Dialogue: 0,0:08:45.87,0:08:49.08,DocSub,,0,0,0,,the Deering leaving behind zero wreckage zero bodies
+Dialogue: 0,0:08:49.06,0:08:53.05,DocSub,,0,0,0,,and zero explanations Some detectives argued that violent
+Dialogue: 0,0:08:52.98,0:08:55.47,DocSub,,0,0,0,,maritime gangs boarded the Deering under cover of
+Dialogue: 0,0:08:55.40,0:08:57.66,DocSub,,0,0,0,,night forced the crew off at gunpoint and
+Dialogue: 0,0:08:57.59,0:08:59.60,DocSub,,0,0,0,,scuttled the ship or used it for smuggling
+Dialogue: 0,0:08:59.54,0:09:03.32,DocSub,,0,0,0,,operations Yet no stolen cargo ever surfaced on
+Dialogue: 0,0:09:03.25,0:09:05.90,DocSub,,0,0,0,,black markets and no captured smugglers confessed to
+Dialogue: 0,0:09:05.83,0:09:08.60,DocSub,,0,0,0,,touching the Deering The criminal syndicates seemed just
+Dialogue: 0,0:09:08.53,0:09:11.75,DocSub,,0,0,0,,as baffled as the federal police Despite massive
+Dialogue: 0,0:09:11.68,0:09:14.55,DocSub,,0,0,0,,federal task forces and years of secret archives
+Dialogue: 0,0:09:14.51,0:09:17.77,DocSub,,0,0,0,,the official federal investigation closed without an answer
+Dialogue: 0,0:09:17.74,0:09:20.17,DocSub,,0,0,0,,sealing the Deering crew's fate in permanent mystery
+Dialogue: 0,0:09:20.74,0:09:23.28,DocSub,,0,0,0,,A century has passed since that cold January
+Dialogue: 0,0:09:23.21,0:09:25.89,DocSub,,0,0,0,,morning on the Diamond Shoals Yet the mystery
+Dialogue: 0,0:09:25.82,0:09:27.90,DocSub,,0,0,0,,of the Carroll A Deering still haunts our
+Dialogue: 0,0:09:27.83,0:09:30.67,DocSub,,0,0,0,,collective imagination Think of it like a dark
+Dialogue: 0,0:09:30.60,0:09:33.09,DocSub,,0,0,0,,puzzle missing its final pieces We have the
+Dialogue: 0,0:09:33.02,0:09:35.32,DocSub,,0,0,0,,stove the warm food and the empty beds
+Dialogue: 0,0:09:35.26,0:09:37.34,DocSub,,0,0,0,,but the human story vanished into the sea
+Dialogue: 0,0:09:37.27,0:09:40.46,DocSub,,0,0,0,,air Human history is full of grand voyages
+Dialogue: 0,0:09:40.39,0:09:43.13,DocSub,,0,0,0,,and brave explorers But nothing grips our minds
+Dialogue: 0,0:09:43.07,0:09:45.40,DocSub,,0,0,0,,quite like a sudden emptiness left behind in
+Dialogue: 0,0:09:45.33,0:09:48.84,DocSub,,0,0,0,,ordinary daily life Modern technology can map the
+Dialogue: 0,0:09:48.77,0:09:51.74,DocSub,,0,0,0,,deepest ocean trenches and track every cargo container
+Dialogue: 0,0:09:51.68,0:09:54.59,DocSub,,0,0,0,,on Earth Still ships can vanish without leaving
+Dialogue: 0,0:09:54.52,0:09:56.96,DocSub,,0,0,0,,a single paper trail What do you think
+Dialogue: 0,0:09:56.89,0:09:59.38,DocSub,,0,0,0,,really happened out on the Atlantic waves Drop
+Dialogue: 0,0:09:59.31,0:10:01.51,DocSub,,0,0,0,,your theory in the comments hit subscribe and
+Dialogue: 0,0:10:01.44,0:10:03.84,DocSub,,0,0,0,,let us unravel the next great mystery together
