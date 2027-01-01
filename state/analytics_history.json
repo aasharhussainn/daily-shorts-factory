@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_updated_utc": "2026-12-31T20:34:09.965095+00:00",
+  "last_updated_utc": "2027-01-01T01:42:07.689564+00:00",
   "videos": [
     {
       "youtube_video_id": "ByP4qJyaBrI",
@@ -110,9 +110,10 @@
       "duration_sec": 571,
       "publish_slot_pkt": "21:00",
       "published_at_utc": "2026-12-31T00:21:42.906186+00:00",
-      "views": 0,
+      "views": 1,
       "likes": 0,
-      "comments": 0
+      "comments": 0,
+      "views_24h": 1
     },
     {
       "youtube_video_id": "hyEe7pkPVJ8",
@@ -159,9 +160,10 @@
       "duration_sec": 27,
       "publish_slot_pkt": "22:00",
       "published_at_utc": "2026-12-31T00:39:03.431043+00:00",
-      "views": 33,
+      "views": 50,
       "likes": 0,
-      "comments": 0
+      "comments": 0,
+      "views_24h": 50
     }
   ],
   "channel_country_shares": {
