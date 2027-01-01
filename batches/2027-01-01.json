@@ -1,0 +1,1044 @@
+{
+  "schema_version": 4,
+  "batch_id": "batch-2027-01-01-868737",
+  "date": "2027-01-01",
+  "generated_at_utc": "2027-01-01T07:50:16.485886+00:00",
+  "mode": "optimization_80_20",
+  "optimal_publish_hour_pkt": "20:00",
+  "ranked_peak_slots_pkt": [
+    "20:00",
+    "18:00",
+    "22:00",
+    "23:30"
+  ],
+  "ranked_longform_slots_pkt": [
+    "21:30",
+    "23:00",
+    "19:30",
+    "17:30",
+    "21:00",
+    "19:00",
+    "22:30",
+    "17:00"
+  ],
+  "option_count": 6,
+  "options": [
+    {
+      "option_number": 1,
+      "topic_category": "everyday_science",
+      "sub_niche_label": "Everyday Science",
+      "hook_style": "counterintuitive_stat",
+      "target_duration_sec": 30,
+      "cover_hook": "ICE FLOATS BECAUSE EXPANDING",
+      "cover_highlight_word": "EXPANDING",
+      "one_line_hook": "Why does ice float when almost everything else shrinks?",
+      "youtube_title": "Why Ice Does Something Impossible #Shorts",
+      "alt_titles": [
+        "The Weird Physics Law That Saves Fish #Shorts",
+        "Why Solid Water Floats on Liquid #Shorts"
+      ],
+      "engagement_comment": "Would life exist if ice sank instead of floating? Yes or No?",
+      "youtube_description": "Discover the bizarre atomic quirk of water that defies normal physics and keeps our oceans from freezing solid from the bottom up! Drop your thoughts below.\n\n#Shorts #Science #Water #Physics #Facts",
+      "youtube_hashtags": [
+        "#Shorts",
+        "#Science",
+        "#Water",
+        "#Physics",
+        "#Facts"
+      ],
+      "youtube_tags": [
+        "everyday science",
+        "why ice floats",
+        "water physics anomaly",
+        "hydrogen bonds science",
+        "shorts"
+      ],
+      "why_chosen_summary": "Exploits a universal everyday observation with a counterintuitive atomic mystery.",
+      "parts": {
+        "01_hook": "Why does solid ice defy the laws of physics?",
+        "02_setup_mystery": "Normally, cooling things down makes atoms crowd together and shrink.",
+        "03_twist_explanation": "Water molecules freeze into an open crystal ring structure. This forces them apart, making ice nine percent less dense.",
+        "04_cta": "That expansion saves every fish in winter. Would you have guessed that? Comment below!"
+      },
+      "scenes": [
+        {
+          "scene_id": 1,
+          "part": "01_hook",
+          "chapter_label": "01 · THE HOOK",
+          "narration": "Why does solid ice defy the laws of physics?",
+          "visual_query": "ice cubes floating in glass water",
+          "visual_cuts": [
+            "ice cubes floating in glass water",
+            "glacier floating ocean water"
+          ],
+          "transition": "zoom_cut",
+          "icon_hint": "bolt",
+          "template": "broll_kinetic",
+          "sfx": "riser",
+          "accent_color": "#38BDF8",
+          "template_data": {
+            "badge": "SCIENCE ANOMALY",
+            "headline": "ICE DEFIES PHYSICS",
+            "highlight_word": "DEFIES"
+          }
+        },
+        {
+          "scene_id": 2,
+          "part": "02_setup_mystery",
+          "chapter_label": "02 · THE MYSTERY",
+          "narration": "Normally, cooling things down makes atoms crowd together and shrink.",
+          "visual_query": "freezing cold water molecules science",
+          "visual_cuts": [
+            "freezing cold water molecules science",
+            "liquid thermometer dropping temperature"
+          ],
+          "transition": "slide_left",
+          "icon_hint": "clock",
+          "template": "comparison_split",
+          "sfx": "whoosh",
+          "accent_color": "#38BDF8",
+          "template_data": {
+            "top_label": "NORMAL SOLIDS",
+            "top_text": "Atoms shrink and pack tight",
+            "bottom_label": "WATER ATOMS",
+            "bottom_text": "They do the exact opposite"
+          }
+        },
+        {
+          "scene_id": 3,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "Water molecules freeze into an open crystal ring structure.",
+          "visual_query": "crystal lattice structure animation water",
+          "visual_cuts": [
+            "crystal lattice structure animation water",
+            "ice crystal microscopic view science"
+          ],
+          "transition": "flash_cut",
+          "icon_hint": "chart",
+          "template": "stat_counter",
+          "sfx": "pop",
+          "accent_color": "#38BDF8",
+          "template_data": {
+            "stat_value": 9,
+            "stat_prefix": "",
+            "stat_suffix": "%",
+            "stat_label": "less dense than liquid water",
+            "bar_pct": 9,
+            "sub_note": "Source: Atomic volume physics"
+          }
+        },
+        {
+          "scene_id": 4,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "This forces them apart, making ice nine percent less dense.",
+          "visual_query": "frozen lake surface winter aerial",
+          "visual_cuts": [
+            "frozen lake surface winter aerial",
+            "fish swimming under ice lake"
+          ],
+          "transition": "scale_pop",
+          "icon_hint": "shield",
+          "template": "fact_callout",
+          "sfx": "ding",
+          "accent_color": "#38BDF8",
+          "template_data": {
+            "tag": "LIFE SAVER",
+            "statement": "Ice floats from the top down",
+            "circled_word": "FLOATS"
+          }
+        },
+        {
+          "scene_id": 5,
+          "part": "04_cta",
+          "chapter_label": "04 · LOOP CTA",
+          "narration": "That expansion saves every fish in winter. Would you have guessed that? Comment below!",
+          "visual_query": "winter frozen lake underwater fish",
+          "visual_cuts": [
+            "winter frozen lake underwater fish",
+            "ice cubes floating in glass water"
+          ],
+          "transition": "whip_pan",
+          "icon_hint": "arrow_up",
+          "template": "broll_kinetic",
+          "sfx": "whoosh",
+          "accent_color": "#38BDF8",
+          "template_data": {
+            "badge": "COMMENT BELOW",
+            "headline": "DID YOU KNOW THIS?",
+            "highlight_word": "KNOW"
+          }
+        }
+      ]
+    },
+    {
+      "option_number": 2,
+      "topic_category": "psychology_mind",
+      "sub_niche_label": "Psychology & Mind",
+      "hook_style": "hidden_fact",
+      "target_duration_sec": 30,
+      "cover_hook": "YOUR EYES GO BLIND",
+      "cover_highlight_word": "BLIND",
+      "one_line_hook": "Why does your brain fake half the visual world?",
+      "youtube_title": "The Blind Spot You Never Knew You Had #Shorts",
+      "alt_titles": [
+        "Why Your Brain Invents Everything You See #Shorts",
+        "The Missing Vision Trick Inside Your Eyes #Shorts"
+      ],
+      "engagement_comment": "Did you know about your eye's blind spot before this? Yes or No?",
+      "youtube_description": "Your eyes have a giant physical hole where the optic nerve attaches, yet you never see a black dot. Here is how your brain tricks you every second.\n\n#Shorts #Psychology #Brain #Mind #Facts",
+      "youtube_hashtags": [
+        "#Shorts",
+        "#Psychology",
+        "#Brain",
+        "#Mind",
+        "#Facts"
+      ],
+      "youtube_tags": [
+        "psychology mind",
+        "optic nerve blind spot",
+        "brain tricks vision",
+        "cognitive science",
+        "shorts"
+      ],
+      "why_chosen_summary": "Directly challenges the viewer's perception of their own senses using an anatomical fact.",
+      "parts": {
+        "01_hook": "There is a massive black hole right inside your field of vision.",
+        "02_setup_mystery": "Your optic nerve punches straight through your retina, leaving a total blind spot.",
+        "03_twist_explanation": "You never notice it because your brain simply hallucinates and paints over the missing patch using surrounding colors.",
+        "04_cta": "Your mind fakes your entire reality. Did you know this? Comment below!"
+      },
+      "scenes": [
+        {
+          "scene_id": 1,
+          "part": "01_hook",
+          "chapter_label": "01 · THE HOOK",
+          "narration": "There is a massive black hole right inside your field of vision.",
+          "visual_query": "human eye close up looking camera",
+          "visual_cuts": [
+            "human eye close up looking camera",
+            "dark pupil eye macro shot"
+          ],
+          "transition": "zoom_cut",
+          "icon_hint": "eye",
+          "template": "broll_kinetic",
+          "sfx": "riser",
+          "accent_color": "#EC4899",
+          "template_data": {
+            "badge": "BRAIN TRICK",
+            "headline": "HOLE IN YOUR VISION",
+            "highlight_word": "VISION"
+          }
+        },
+        {
+          "scene_id": 2,
+          "part": "02_setup_mystery",
+          "chapter_label": "02 · THE MYSTERY",
+          "narration": "Your optic nerve punches straight through your retina, leaving a total blind spot.",
+          "visual_query": "optic nerve anatomy medical illustration",
+          "visual_cuts": [
+            "optic nerve anatomy medical illustration",
+            "retina human eye diagram glowing"
+          ],
+          "transition": "slide_left",
+          "icon_hint": "search",
+          "template": "news_clipping",
+          "sfx": "whoosh",
+          "accent_color": "#EC4899",
+          "template_data": {
+            "source": "NEUROSCIENCE DOSSIER · RETINA",
+            "headline": "The Optic Nerve Exit Point",
+            "quote": "Zero light receptors exist where the nerve connects to the brain.",
+            "highlight_phrase": "Zero light receptors"
+          }
+        },
+        {
+          "scene_id": 3,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "You never notice it because your brain simply hallucinates and paints over the missing patch.",
+          "visual_query": "brain neurological signals firing animation",
+          "visual_cuts": [
+            "brain neurological signals firing animation",
+            "optical illusion colorful pattern shifting"
+          ],
+          "transition": "flash_cut",
+          "icon_hint": "brain",
+          "template": "comparison_split",
+          "sfx": "pop",
+          "accent_color": "#EC4899",
+          "template_data": {
+            "top_label": "WHAT YOUR EYE SEES",
+            "top_text": "A blank black hole spot",
+            "bottom_label": "WHAT BRAIN PAINTS",
+            "bottom_text": "A seamless fake picture"
+          }
+        },
+        {
+          "scene_id": 4,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "Using surrounding colors, it seamlessly fills in the blank space every single millisecond.",
+          "visual_query": "person looking around room POV shot",
+          "visual_cuts": [
+            "person looking around room POV shot",
+            "digital scanner grid overlay face"
+          ],
+          "transition": "scale_pop",
+          "icon_hint": "chart",
+          "template": "stat_counter",
+          "sfx": "ding",
+          "accent_color": "#EC4899",
+          "template_data": {
+            "stat_value": 100,
+            "stat_prefix": "",
+            "stat_suffix": "%",
+            "stat_label": "of your daily vision is filled in",
+            "bar_pct": 100,
+            "sub_note": "Source: Visual cortex studies"
+          }
+        },
+        {
+          "scene_id": 5,
+          "part": "04_cta",
+          "chapter_label": "04 · LOOP CTA",
+          "narration": "Your mind fakes your entire reality. Did you know this? Comment below!",
+          "visual_query": "human eye blinking extreme close up",
+          "visual_cuts": [
+            "human eye blinking extreme close up",
+            "human eye close up looking camera"
+          ],
+          "transition": "whip_pan",
+          "icon_hint": "arrow_up",
+          "template": "broll_kinetic",
+          "sfx": "whoosh",
+          "accent_color": "#EC4899",
+          "template_data": {
+            "badge": "COMMENT BELOW",
+            "headline": "MIND = BLOWN",
+            "highlight_word": "BLOWN"
+          }
+        }
+      ]
+    },
+    {
+      "option_number": 3,
+      "topic_category": "weird_history",
+      "sub_niche_label": "Weird History",
+      "hook_style": "shocking_question",
+      "target_duration_sec": 30,
+      "cover_hook": "ATOMS POWERED BY TOBACCO",
+      "cover_highlight_word": "TOBACCO",
+      "one_line_hook": "How did a cigarette wrapper spark the atomic age?",
+      "youtube_title": "The Cigarette Paper That Built the Atom Bomb #Shorts",
+      "alt_titles": [
+        "How a Tobacco Wrapper Split the Atom #Shorts",
+        "The Weird Lab Tool Behind Nuclear History #Shorts"
+      ],
+      "engagement_comment": "Would you have guessed cigarette paper was used for nuclear physics? Yes or No?",
+      "youtube_description": "When early nuclear physicists needed ultra-thin insulators for their instruments in the 1930s, they turned to an unexpected household item: cigarette rolling papers. Discover how tobacco history fueled the Manhattan Project.\n\n#Shorts #History #Science #Atom #Facts",
+      "youtube_hashtags": [
+        "#Shorts",
+        "#History",
+        "#Science",
+        "#Atom",
+        "#Facts"
+      ],
+      "youtube_tags": [
+        "weird history",
+        "manhattan project history",
+        "cigarette paper physics",
+        "nuclear age origins",
+        "shorts"
+      ],
+      "why_chosen_summary": "Combines high-stakes nuclear history with a bizarre everyday object connection.",
+      "parts": {
+        "01_hook": "Did a tobacco rolling paper help build the first atomic bomb?",
+        "02_setup_mystery": "In nineteen thirty nine, scientists needed insanely thin insulating material to measure radioactive particle emission.",
+        "03_twist_explanation": "Standard laboratory foils were too thick. Physicist John Dunning realized thin cigarette papers were uniform enough to block alpha particles without interference.",
+        "04_cta": "Cigarettes fueled early nuclear research. Did you know this crazy fact? Comment below!"
+      },
+      "scenes": [
+        {
+          "scene_id": 1,
+          "part": "01_hook",
+          "chapter_label": "01 · THE HOOK",
+          "narration": "Did a tobacco rolling paper help build the first atomic bomb?",
+          "visual_query": "vintage cigarette papers rolling old",
+          "visual_cuts": [
+            "vintage cigarette papers rolling old",
+            "atomic bomb mushroom cloud archival"
+          ],
+          "transition": "zoom_cut",
+          "icon_hint": "warning",
+          "template": "broll_kinetic",
+          "sfx": "riser",
+          "accent_color": "#10B981",
+          "template_data": {
+            "badge": "WEIRD HISTORY",
+            "headline": "TOBACCO & ATOMS",
+            "highlight_word": "ATOMS"
+          }
+        },
+        {
+          "scene_id": 2,
+          "part": "02_setup_mystery",
+          "chapter_label": "02 · THE MYSTERY",
+          "narration": "In nineteen thirty nine, scientists needed insanely thin insulating material for radioactive instruments.",
+          "visual_query": "vintage laboratory equipment 1930s physics",
+          "visual_cuts": [
+            "vintage laboratory equipment 1930s physics",
+            "scientist looking through microscope old lab"
+          ],
+          "transition": "slide_left",
+          "icon_hint": "clock",
+          "template": "timeline_map",
+          "sfx": "whoosh",
+          "accent_color": "#10B981",
+          "template_data": {
+            "location_tag": "COLUMBIA UNIVERSITY · 1939",
+            "milestones": [
+              {
+                "year": "1939",
+                "text": "Uranium fission discovered"
+              },
+              {
+                "year": "TEST",
+                "text": "Standard foils fail"
+              },
+              {
+                "year": "IDEA",
+                "text": "Tobacco paper tested"
+              }
+            ]
+          }
+        },
+        {
+          "scene_id": 3,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "Standard laboratory foils were too thick. Physicist John Dunning needed a quick solution.",
+          "visual_query": "old physics laboratory chalkboard equations",
+          "visual_cuts": [
+            "old physics laboratory chalkboard equations",
+            "manhattan project scientists meeting archival"
+          ],
+          "transition": "flash_cut",
+          "icon_hint": "search",
+          "template": "news_clipping",
+          "sfx": "pop",
+          "accent_color": "#10B981",
+          "template_data": {
+            "source": "PHYSICS ARCHIVE · 1939",
+            "headline": "Cigarette Paper Solves Lab Crisis",
+            "quote": "The paper was remarkably uniform in thickness and mass.",
+            "highlight_phrase": "remarkably uniform"
+          }
+        },
+        {
+          "scene_id": 4,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "He discovered that thin cigarette rolling papers were uniform enough to measure uranium fission.",
+          "visual_query": "uranium ore glowing green sample",
+          "visual_cuts": [
+            "uranium ore glowing green sample",
+            "nuclear reactor control room gauges"
+          ],
+          "transition": "scale_pop",
+          "icon_hint": "rocket",
+          "template": "stat_counter",
+          "sfx": "ding",
+          "accent_color": "#10B981",
+          "template_data": {
+            "stat_value": 1939,
+            "stat_prefix": "",
+            "stat_suffix": "",
+            "stat_label": "the year tobacco aided fission",
+            "bar_pct": 89,
+            "sub_note": "Source: Manhattan Project logs"
+          }
+        },
+        {
+          "scene_id": 5,
+          "part": "04_cta",
+          "chapter_label": "04 · LOOP CTA",
+          "narration": "Cigarettes fueled early nuclear research. Did you know this crazy fact? Comment below!",
+          "visual_query": "atomic bomb test desert explosion",
+          "visual_cuts": [
+            "atomic bomb test desert explosion",
+            "vintage cigarette papers rolling old"
+          ],
+          "transition": "whip_pan",
+          "icon_hint": "arrow_up",
+          "template": "broll_kinetic",
+          "sfx": "whoosh",
+          "accent_color": "#10B981",
+          "template_data": {
+            "badge": "COMMENT BELOW",
+            "headline": "CRAZY HISTORY",
+            "highlight_word": "CRAZY"
+          }
+        }
+      ]
+    },
+    {
+      "option_number": 4,
+      "topic_category": "tech_space",
+      "sub_niche_label": "Tech / Space",
+      "hook_style": "hidden_fact",
+      "target_duration_sec": 32,
+      "cover_hook": "WHEN GPS CLOCKS LIE",
+      "cover_highlight_word": "LIE",
+      "one_line_hook": "Your phone's GPS only works because engineers cheat Einstein's laws of physics every single second.",
+      "youtube_title": "Why Your Phone's GPS Must Defy Einstein! #Shorts",
+      "alt_titles": [
+        "How GPS Relies On Time Travel #Shorts",
+        "Why Satellites Experience Time Differently #Shorts"
+      ],
+      "engagement_comment": "Could you trust a clock that lies on purpose? Yes or No?",
+      "youtube_description": "Your phone's GPS relies on Einstein's relativity to keep time. Without daily clock corrections, Google Maps would be off by miles. Drop your thoughts below and subscribe for more mind-bending science facts! #Shorts #Tech #Physics #Space",
+      "youtube_hashtags": [
+        "#Shorts",
+        "#Tech",
+        "#Physics",
+        "#Space"
+      ],
+      "youtube_tags": [
+        "gps technology",
+        "einstein relativity",
+        "space satellites",
+        "how gps works",
+        "science shorts",
+        "tech facts"
+      ],
+      "why_chosen_summary": "Reveals a mind-bending counterintuitive fact about everyday tech and fundamental physics.",
+      "parts": {
+        "01_hook": "Your phone's GPS must break the rules of physics to find your exact location!",
+        "02_setup_mystery": "Satellites orbit Earth at massive speeds high above our heads.",
+        "03_twist_explanation": "Einstein proved that speed and gravity change how fast time actually flows. Satellite clocks run faster by 38 microseconds every single day!",
+        "04_cta": "Without engineers adjusting those clocks constantly, your maps app would miscalculate by miles. Would you trust a clock that lies? Comment below!"
+      },
+      "scenes": [
+        {
+          "scene_id": 1,
+          "part": "01_hook",
+          "chapter_label": "01 · THE HOOK",
+          "narration": "Your phone's GPS must break the rules of physics to find your exact location!",
+          "visual_query": "smartphone gps navigation map",
+          "visual_cuts": [
+            "smartphone gps map",
+            "navigation pins glowing"
+          ],
+          "transition": "zoom_cut",
+          "icon_hint": "rocket",
+          "template": "broll_kinetic",
+          "sfx": "riser",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "badge": "TECH SECRET",
+            "headline": "GPS BREAKS PHYSICS",
+            "highlight_word": "PHYSICS"
+          }
+        },
+        {
+          "scene_id": 2,
+          "part": "02_setup_mystery",
+          "chapter_label": "02 · THE MYSTERY",
+          "narration": "Satellites orbit Earth at massive speeds high above our heads.",
+          "visual_query": "satellite orbiting earth space",
+          "visual_cuts": [
+            "satellite orbiting earth",
+            "space station solar panels"
+          ],
+          "transition": "slide_left",
+          "icon_hint": "clock",
+          "template": "news_clipping",
+          "sfx": "woosh",
+          "accent_color": "#3B82F6",
+          "template_data": {
+            "source": "ORBITAL MECHANICS · 2024",
+            "headline": "High Altitude Clocks",
+            "quote": "Satellites move at extreme velocities in orbit.",
+            "highlight_phrase": "extreme velocities"
+          }
+        },
+        {
+          "scene_id": 3,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "Einstein proved that speed and gravity change how fast time actually flows.",
+          "visual_query": "albert einstein chalkboard physics",
+          "visual_cuts": [
+            "einstein formulas chalkboard",
+            "galaxy space time warp"
+          ],
+          "transition": "flash_cut",
+          "icon_hint": "bolt",
+          "template": "comparison_split",
+          "sfx": "ding",
+          "accent_color": "#10B981",
+          "template_data": {
+            "top_label": "EARTH TIME",
+            "top_text": "Normal ticking clocks",
+            "bottom_label": "ORBIT TIME",
+            "bottom_text": "Clocks run faster"
+          }
+        },
+        {
+          "scene_id": 4,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE DATA",
+          "narration": "Satellite clocks run faster by 38 microseconds every single day!",
+          "visual_query": "digital clock ticking fast",
+          "visual_cuts": [
+            "digital clock numbers",
+            "atomic clock laboratory"
+          ],
+          "transition": "zoom_cut",
+          "icon_hint": "chart",
+          "template": "stat_counter",
+          "sfx": "pop",
+          "accent_color": "#EF4444",
+          "template_data": {
+            "stat_value": 38,
+            "stat_prefix": "+",
+            "stat_suffix": "μs",
+            "stat_label": "microseconds gained daily",
+            "bar_pct": 90,
+            "sub_note": "Source: Relativity calculations"
+          }
+        },
+        {
+          "scene_id": 5,
+          "part": "04_cta",
+          "chapter_label": "04 · THE LOOP",
+          "narration": "Without engineers adjusting those clocks constantly, your maps app would miscalculate by miles. Would you trust a clock that lies? Comment below!",
+          "visual_query": "person lost looking at map",
+          "visual_cuts": [
+            "person lost map",
+            "smartphone route recalculating"
+          ],
+          "transition": "scale_pop",
+          "icon_hint": "eye",
+          "template": "broll_kinetic",
+          "sfx": "click",
+          "accent_color": "#8B5CF6",
+          "template_data": {
+            "badge": "COMMENT DEBATE",
+            "headline": "TRUST THE CLOCK?",
+            "highlight_word": "TRUST"
+          }
+        }
+      ]
+    },
+    {
+      "option_number": 5,
+      "topic_category": "geopolitics_world",
+      "sub_niche_label": "Geopolitics / World",
+      "hook_style": "counterintuitive_stat",
+      "target_duration_sec": 31,
+      "cover_hook": "THE ISLAND THAT SWITCHES",
+      "cover_highlight_word": "SWITCHES",
+      "one_line_hook": "Two nations share an island by swapping ownership every six months like clockwork.",
+      "youtube_title": "The Island That Changes Countries Every 6 Months! #Shorts",
+      "alt_titles": [
+        "The Border Island That Swaps Countries #Shorts",
+        "Pheasant Island Shared By Two Nations #Shorts"
+      ],
+      "engagement_comment": "Would you want your hometown to change countries twice a year? Yes or No?",
+      "youtube_description": "Pheasant Island sits in a river between France and Spain. Instead of dividing it, both countries take turns ruling it every six months. Drop a comment below! #Shorts #Geopolitics #Maps #History",
+      "youtube_hashtags": [
+        "#Shorts",
+        "#Geopolitics",
+        "#Maps",
+        "#History"
+      ],
+      "youtube_tags": [
+        "pheasant island",
+        "france spain border",
+        "weird borders",
+        "geography facts",
+        "world borders",
+        "shorts"
+      ],
+      "why_chosen_summary": "Presents a fascinating, bizarre international border anomaly that captures instant viewer curiosity.",
+      "parts": {
+        "01_hook": "This tiny uninhabited river island changes countries twice every single year.",
+        "02_setup_mystery": "Pheasant Island sits right on the border between France and Spain.",
+        "03_twist_explanation": "Instead of fighting over who owns it, they signed a treaty in 1659. For six months it belongs to France, then control flips completely to Spain.",
+        "04_cta": "It is the oldest condominium in the entire world! Would you visit this border anomaly? Comment below!"
+      },
+      "scenes": [
+        {
+          "scene_id": 1,
+          "part": "01_hook",
+          "chapter_label": "01 · THE HOOK",
+          "narration": "This tiny uninhabited river island changes countries twice every single year.",
+          "visual_query": "river island aerial view",
+          "visual_cuts": [
+            "river island aerial",
+            "border river flowing"
+          ],
+          "transition": "zoom_cut",
+          "icon_hint": "globe",
+          "template": "broll_kinetic",
+          "sfx": "riser",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "badge": "BORDER MYSTERY",
+            "headline": "CHANGES COUNTRIES",
+            "highlight_word": "CHANGES"
+          }
+        },
+        {
+          "scene_id": 2,
+          "part": "02_setup_mystery",
+          "chapter_label": "02 · THE MYSTERY",
+          "narration": "Pheasant Island sits right on the border between France and Spain.",
+          "visual_query": "europe map border line",
+          "visual_cuts": [
+            "france spain border map",
+            "pyrenees mountains aerial"
+          ],
+          "transition": "slide_left",
+          "icon_hint": "shield",
+          "template": "news_clipping",
+          "sfx": "woosh",
+          "accent_color": "#3B82F6",
+          "template_data": {
+            "source": "EUROPEAN BORDERS · 2024",
+            "headline": "The Bididrectional River",
+            "quote": "A disputed patch sitting in the Bidasoa River.",
+            "highlight_phrase": "Bidasoa River"
+          }
+        },
+        {
+          "scene_id": 3,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE TREATY",
+          "narration": "Instead of fighting over who owns it, they signed a treaty in 1659.",
+          "visual_query": "ancient historical document scroll",
+          "visual_cuts": [
+            "old parchment document",
+            "quill pen writing contract"
+          ],
+          "transition": "flash_cut",
+          "icon_hint": "clock",
+          "template": "timeline_map",
+          "sfx": "ding",
+          "accent_color": "#10B981",
+          "template_data": {
+            "location_tag": "RIVER BIDAISOA · 1659",
+            "milestones": [
+              {
+                "year": "1659",
+                "text": "Treaty Signed"
+              },
+              {
+                "year": "1901",
+                "text": "Shared Rule Set"
+              },
+              {
+                "year": "TODAY",
+                "text": "Active Swaps"
+              }
+            ]
+          }
+        },
+        {
+          "scene_id": 4,
+          "part": "03_twist_explanation",
+          "chapter_label": "04 · THE FLIP",
+          "narration": "For six months it belongs to France, then control flips completely to Spain.",
+          "visual_query": "france spain flags waving",
+          "visual_cuts": [
+            "french flag waving wind",
+            "spanish flag fluttering"
+          ],
+          "transition": "zoom_cut",
+          "icon_hint": "arrow_up",
+          "template": "comparison_split",
+          "sfx": "pop",
+          "accent_color": "#EF4444",
+          "template_data": {
+            "top_label": "JAN - JUN",
+            "top_text": "Ruled by France",
+            "bottom_label": "JUL - DEC",
+            "bottom_text": "Ruled by Spain"
+          }
+        },
+        {
+          "scene_id": 5,
+          "part": "04_cta",
+          "chapter_label": "05 · THE LOOP",
+          "narration": "It is the oldest condominium in the entire world! Would you visit this border anomaly? Comment below!",
+          "visual_query": "tourist looking at river",
+          "visual_cuts": [
+            "tourist looking river",
+            "river bridge crossing"
+          ],
+          "transition": "scale_pop",
+          "icon_hint": "eye",
+          "template": "broll_kinetic",
+          "sfx": "click",
+          "accent_color": "#8B5CF6",
+          "template_data": {
+            "badge": "COMMENT DEBATE",
+            "headline": "VISIT THIS ISLAND?",
+            "highlight_word": "VISIT"
+          }
+        }
+      ]
+    },
+    {
+      "option_number": 6,
+      "topic_category": "human_body",
+      "sub_niche_label": "Human Body",
+      "hook_style": "shocking_question",
+      "target_duration_sec": 30,
+      "cover_hook": "YOUR EYES GO BLIND",
+      "cover_highlight_word": "BLIND",
+      "one_line_hook": "Your brain tricks you into seeing a complete picture by manufacturing fake details every second.",
+      "youtube_title": "Why Your Brain Blinds You Dozens Of Times A Day! #Shorts",
+      "alt_titles": [
+        "The Blind Spot Hiding Inside Your Eye #Shorts",
+        "How Your Brain Fakes Your Vision #Shorts"
+      ],
+      "engagement_comment": "Did you know about your eye's blind spot before this? Yes or No?",
+      "youtube_description": "Every human eye has a massive blind spot where the optic nerve attaches. Your brain invents colors and shapes to cover the gap so you never notice. Drop your thoughts below! #Shorts #Science #Body #Brain",
+      "youtube_hashtags": [
+        "#Shorts",
+        "#Science",
+        "#Body",
+        "#Brain"
+      ],
+      "youtube_tags": [
+        "human eye blind spot",
+        "brain optical illusions",
+        "biology facts",
+        "how vision works",
+        "science shorts",
+        "body facts"
+      ],
+      "why_chosen_summary": "Exploits a fascinating biological quirk about human perception that every viewer can test on themselves.",
+      "parts": {
+        "01_hook": "Your eyes are completely blind right in the center of your vision!",
+        "02_setup_mystery": "Every single human retina has a massive gap where the optic nerve plugs in.",
+        "03_twist_explanation": "You never notice it because your brain is secretly painting fake background colors to cover the missing hole.",
+        "04_cta": "Your mind fabricates your entire reality on the fly! Are you shocked? Comment below!"
+      },
+      "scenes": [
+        {
+          "scene_id": 1,
+          "part": "01_hook",
+          "chapter_label": "01 · THE HOOK",
+          "narration": "Your eyes are completely blind right in the center of your vision!",
+          "visual_query": "human eye macro close up",
+          "visual_cuts": [
+            "human eye close up iris",
+            "pupil dilating dark room"
+          ],
+          "transition": "zoom_cut",
+          "icon_hint": "eye",
+          "template": "broll_kinetic",
+          "sfx": "riser",
+          "accent_color": "#F59E0B",
+          "template_data": {
+            "badge": "BODY MYSTERY",
+            "headline": "YOU ARE BLIND",
+            "highlight_word": "BLIND"
+          }
+        },
+        {
+          "scene_id": 2,
+          "part": "02_setup_mystery",
+          "chapter_label": "02 · THE MYSTERY",
+          "narration": "Every single human retina has a massive gap where the optic nerve plugs in.",
+          "visual_query": "retina anatomy medical 3d",
+          "visual_cuts": [
+            "optic nerve medical scan",
+            "retina nerve endings graphic"
+          ],
+          "transition": "slide_left",
+          "icon_hint": "brain",
+          "template": "news_clipping",
+          "sfx": "woosh",
+          "accent_color": "#3B82F6",
+          "template_data": {
+            "source": "NEUROSCIENCE · 2024",
+            "headline": "The Optic Gap",
+            "quote": "No photoreceptor cells exist at the nerve attachment.",
+            "highlight_phrase": "no photoreceptor cells"
+          }
+        },
+        {
+          "scene_id": 3,
+          "part": "03_twist_explanation",
+          "chapter_label": "03 · THE REVEAL",
+          "narration": "You never notice it because your brain is secretly painting fake background colors to cover the missing hole.",
+          "visual_query": "optical illusion pattern spinning",
+          "visual_cuts": [
+            "optical illusion colors shifting",
+            "brain scanning glowing animation"
+          ],
+          "transition": "flash_cut",
+          "icon_hint": "bolt",
+          "template": "fact_callout",
+          "sfx": "ding",
+          "accent_color": "#10B981",
+          "template_data": {
+            "tag": "BRAIN TRICK",
+            "statement": "Your mind fills in missing data instantly.",
+            "circled_word": "FILLS"
+          }
+        },
+        {
+          "scene_id": 4,
+          "part": "03_twist_explanation",
+          "chapter_label": "04 · THE STAT",
+          "narration": "One hundred percent of human beings walk around with this permanent blind spot.",
+          "visual_query": "people walking crowd blur",
+          "visual_cuts": [
+            "crowd walking city street",
+            "human silhouettes moving"
+          ],
+          "transition": "zoom_cut",
+          "icon_hint": "chart",
+          "template": "stat_counter",
+          "sfx": "pop",
+          "accent_color": "#EF4444",
+          "template_data": {
+            "stat_value": 100,
+            "stat_prefix": "",
+            "stat_suffix": "%",
+            "stat_label": "of humans have a blind spot",
+            "bar_pct": 100,
+            "sub_note": "Source: Human biology"
+          }
+        },
+        {
+          "scene_id": 5,
+          "part": "04_cta",
+          "chapter_label": "05 · THE LOOP",
+          "narration": "Your mind fabricates your entire reality on the fly! Are you shocked? Comment below!",
+          "visual_query": "person touching head thinking",
+          "visual_cuts": [
+            "person thinking expression",
+            "brain glowing neural network"
+          ],
+          "transition": "scale_pop",
+          "icon_hint": "eye",
+          "template": "broll_kinetic",
+          "sfx": "click",
+          "accent_color": "#8B5CF6",
+          "template_data": {
+            "badge": "COMMENT DEBATE",
+            "headline": "SHOCKED BY THIS?",
+            "highlight_word": "SHOCKED"
+          }
+        }
+      ]
+    }
+  ],
+  "longform_option_count": 6,
+  "longform_options": [
+    {
+      "option_number": 1,
+      "topic_category": "geopolitics_world",
+      "sub_niche_label": "Geopolitics / World",
+      "title": "The Fake Country That Protects the World's Nuclear Weapons",
+      "topic": "An investigation into the geopolitical anomalies of tiny sovereign entities like San Marino, Vatican City, or the Sovereign Military Order of Malta, exploring how micro-nations and ancient feudal relics maintain distinct legal recognition to handle sensitive international treaties and diplomatic safe zones.",
+      "thumbnail_hook": "SECRET SOVEREIGNTY",
+      "one_line_hook": "Discover the bizarre legal loopholes that allow microscopic territories to punch far above their weight in global diplomacy.",
+      "chapter_preview": [
+        "Ch 1: The Map That Doesn't Make Sense",
+        "Ch 2: Feudal Relics in a Modern World",
+        "Ch 3: The Ultimate Diplomatic Safe Haven",
+        "Ch 4: Why Superpowers Need These Micro-States",
+        "Ch 5: The Fragile Future of Tiny Borders"
+      ]
+    },
+    {
+      "option_number": 2,
+      "topic_category": "weird_history",
+      "sub_niche_label": "Untold History",
+      "title": "The Day the Sun Fell Out of the Sky",
+      "topic": "The forgotten history of the 1859 Carrington Event, where a massive solar storm fried telegraph wires across the globe, caused telegraph operators to receive messages without batteries, and turned auroras bright enough to read by in the middle of the night.",
+      "thumbnail_hook": "THE SKY BURNED",
+      "one_line_hook": "When a massive solar outburst hit Earth in 1859, it proved our technological civilization is entirely at the sun's mercy.",
+      "chapter_preview": [
+        "Ch 1: The Night the Skies Turned Red",
+        "Ch 2: Sparks Flying From Telegraph Poles",
+        "Ch 3: The Astronomer Who Saw the Flare",
+        "Ch 4: What Happens If It Happens Today",
+        "Ch 5: Warning Signs From Deep Space"
+      ]
+    },
+    {
+      "option_number": 3,
+      "topic_category": "everyday_science",
+      "sub_niche_label": "Deep Science",
+      "title": "The Invisible Glass That Can Stop a Truck",
+      "topic": "An exploration of aluminum oxynitride (ALON) and transparent ceramics, detailing the engineering breakthroughs required to transform common mineral powders into high-impact bulletproof windows used in modern military vehicles.",
+      "thumbnail_hook": "TRANSPARENT ARMOR",
+      "one_line_hook": "How material scientists turned ceramic powder into an ultra-tough see-through shield that defies traditional physics.",
+      "chapter_preview": [
+        "Ch 1: The Paradox of Clear Materials",
+        "Ch 2: Cooking Sapphire in a Lab",
+        "Ch 3: Stopping a .50 Caliber Round",
+        "Ch 4: Why We Can't Use It Everywhere Yet",
+        "Ch 5: The Future of Transparent Metals"
+      ]
+    },
+    {
+      "option_number": 4,
+      "topic_category": "psychology_mind",
+      "sub_niche_label": "Human Psychology",
+      "title": "How a Fake Radio Broadcast Caused Real Panic",
+      "topic": "A deep dive into the 1938 War of the Worlds radio broadcast, examining media theory, panic psychology, and how sensationalized reporting created a myth of widespread societal collapse that never actually happened.",
+      "thumbnail_hook": "MARS IS ATTACKING",
+      "one_line_hook": "Uncovering the truth behind Orson Welles' infamous broadcast and why human brains are uniquely wired to believe catastrophe.",
+      "chapter_preview": [
+        "Ch 1: The Night America Tuned In",
+        "Ch 2: Voices From the Red Planet",
+        "Ch 3: The Anatomy of Mass Hysteria",
+        "Ch 4: Manufacturing the Legend",
+        "Ch 5: How Media Still Hacks Our Fear"
+      ]
+    },
+    {
+      "option_number": 5,
+      "topic_category": "mysteries_explained",
+      "sub_niche_label": "Real Mysteries",
+      "title": "The Treasure Hunt That Left a Trail of Bodies",
+      "topic": "The true story behind Forrest Fenn's hidden bronze chest in the Rocky Mountains, detailing the obsessive subculture of treasure hunters, the missing hikers, and the bitter legal battles over the final discovery.",
+      "thumbnail_hook": "GOLD IN THE WOODS",
+      "one_line_hook": "A millionaire hid a chest of gold in the wilderness, sparking a dangerous obsession that ended in tragedy for multiple searchers.",
+      "chapter_preview": [
+        "Ch 1: The Millionaire's Final Riddle",
+        "Ch 2: Decoding the Poetic Clues",
+        "Ch 3: When the Search Turns Deadly",
+        "Ch 4: The Controversy of the Find",
+        "Ch 5: What Remains in the Mountains"
+      ]
+    },
+    {
+      "option_number": 6,
+      "topic_category": "tech_space",
+      "sub_niche_label": "Space & Tech",
+      "title": "The Space Station That Is About to Crash Into Earth",
+      "topic": "An examination of the orbital mechanics and political countdown surrounding the decommissioning of the International Space Station, exploring its controlled fiery plunge into Point Nemo in the Pacific Ocean.",
+      "thumbnail_hook": "FALLING FROM ORBIT",
+      "one_line_hook": "NASA has a ticking clock to safely crash a football-field-sized laboratory out of the sky before it breaks apart.",
+      "chapter_preview": [
+        "Ch 1: Building Humanity's Highest Outpost",
+        "Ch 2: The Wear and Tear of Low Earth Orbit",
+        "Ch 3: The Engineering Feat of Deorbiting",
+        "Ch 4: Point Nemo: The Spacecraft Graveyard",
+        "Ch 5: What Comes After the ISS"
+      ]
+    }
+  ]
+}

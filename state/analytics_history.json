@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_updated_utc": "2027-01-01T01:42:07.689564+00:00",
+  "last_updated_utc": "2027-01-01T07:48:30.088987+00:00",
   "videos": [
     {
       "youtube_video_id": "ByP4qJyaBrI",
@@ -10,11 +10,11 @@
       "duration_sec": 30,
       "publish_slot_pkt": "18:00",
       "published_at_utc": "2026-12-28T10:59:51.402446+00:00",
-      "views": 157,
+      "views": 161,
       "likes": 3,
       "comments": 0,
       "views_24h": 156,
-      "average_view_percentage": 70.81,
+      "average_view_percentage": 70.68,
       "shares": 0,
       "subscribers_gained": 0,
       "top_country": "US"
@@ -27,11 +27,11 @@
       "duration_sec": 29,
       "publish_slot_pkt": "18:00",
       "published_at_utc": "2026-12-28T11:00:08.164105+00:00",
-      "views": 286,
+      "views": 337,
       "likes": 4,
       "comments": 0,
       "views_24h": 284,
-      "average_view_percentage": 55.06,
+      "average_view_percentage": 55.3,
       "shares": 0,
       "subscribers_gained": 1,
       "top_country": "US"
@@ -57,11 +57,14 @@
       "duration_sec": 29,
       "publish_slot_pkt": "20:00",
       "published_at_utc": "2026-12-29T10:12:27.115657+00:00",
-      "views": 62,
+      "views": 52,
       "likes": 1,
       "comments": 0,
       "views_1h": 25,
-      "views_24h": 61
+      "views_24h": 61,
+      "average_view_percentage": 54.06,
+      "shares": 0,
+      "subscribers_gained": 0
     },
     {
       "youtube_video_id": "8_ox6m9vf1c",
@@ -71,10 +74,13 @@
       "duration_sec": 32,
       "publish_slot_pkt": "18:00",
       "published_at_utc": "2026-12-29T10:05:17.737492+00:00",
-      "views": 96,
+      "views": 79,
       "likes": 0,
       "comments": 0,
-      "views_24h": 92
+      "views_24h": 92,
+      "average_view_percentage": 56.25,
+      "shares": 0,
+      "subscribers_gained": 0
     },
     {
       "youtube_video_id": "sfIlUpk7yig",
@@ -84,10 +90,13 @@
       "duration_sec": 31,
       "publish_slot_pkt": "12:00",
       "published_at_utc": "2026-12-29T10:08:55.639039+00:00",
-      "views": 75,
+      "views": 14,
       "likes": 0,
       "comments": 0,
-      "views_24h": 75
+      "views_24h": 75,
+      "average_view_percentage": 60.48,
+      "shares": 0,
+      "subscribers_gained": 0
     },
     {
       "youtube_video_id": "Df0Nt543YLA",
@@ -97,10 +106,14 @@
       "duration_sec": 35,
       "publish_slot_pkt": "18:00",
       "published_at_utc": "2026-12-29T10:10:49.095608+00:00",
-      "views": 80,
+      "views": 75,
       "likes": 0,
       "comments": 0,
-      "views_24h": 79
+      "views_24h": 79,
+      "average_view_percentage": 41.23,
+      "shares": 0,
+      "subscribers_gained": 0,
+      "top_country": "US"
     },
     {
       "youtube_video_id": "aw4F-W_xYWw",
@@ -123,7 +136,7 @@
       "duration_sec": 604,
       "publish_slot_pkt": "21:00",
       "published_at_utc": "2026-12-31T00:34:16.309215+00:00",
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 0
     },
@@ -135,8 +148,8 @@
       "duration_sec": 22,
       "publish_slot_pkt": "18:00",
       "published_at_utc": "2026-12-31T00:35:51.207906+00:00",
-      "views": 0,
-      "likes": 0,
+      "views": 65,
+      "likes": 1,
       "comments": 0
     },
     {
@@ -147,7 +160,7 @@
       "duration_sec": 25,
       "publish_slot_pkt": "23:30",
       "published_at_utc": "2026-12-31T00:37:19.760172+00:00",
-      "views": 9,
+      "views": 20,
       "likes": 0,
       "comments": 0,
       "views_1h": 9
@@ -160,14 +173,74 @@
       "duration_sec": 27,
       "publish_slot_pkt": "22:00",
       "published_at_utc": "2026-12-31T00:39:03.431043+00:00",
-      "views": 50,
+      "views": 52,
       "likes": 0,
       "comments": 0,
       "views_24h": 50
+    },
+    {
+      "youtube_video_id": "NEnfJyOmZ78",
+      "title": "The Deadly War Fought Over Bird Poop",
+      "topic_category": "weird_history",
+      "hook_style": "documentary_hook",
+      "duration_sec": 822,
+      "publish_slot_pkt": "19:30",
+      "published_at_utc": "2026-12-31T13:06:24.265187+00:00",
+      "views": 1,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "youtube_video_id": "DUXRkVGksrc",
+      "title": "The Truth Behind Flight 19",
+      "topic_category": "mysteries_explained",
+      "hook_style": "documentary_hook",
+      "duration_sec": 610,
+      "publish_slot_pkt": "19:30",
+      "published_at_utc": "2026-12-31T13:20:06.498626+00:00",
+      "views": 1,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "youtube_video_id": "GTvpiTHEh3o",
+      "title": "Is Water Actually Wet? The Physics Truth #Shorts",
+      "topic_category": "everyday_science",
+      "hook_style": "shocking_question",
+      "duration_sec": 22,
+      "publish_slot_pkt": "22:00",
+      "published_at_utc": "2026-12-31T13:21:35.001286+00:00",
+      "views": 185,
+      "likes": 2,
+      "comments": 0
+    },
+    {
+      "youtube_video_id": "vBjeZ4IqSNQ",
+      "title": "Why Your Brain Blinds You All Day #Shorts",
+      "topic_category": "psychology_mind",
+      "hook_style": "counterintuitive_stat",
+      "duration_sec": 22,
+      "publish_slot_pkt": "22:00",
+      "published_at_utc": "2026-12-31T13:22:59.668406+00:00",
+      "views": 4,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "youtube_video_id": "HCEuZ3RpvSg",
+      "title": "What Romans Used For Toothpaste #Shorts",
+      "topic_category": "weird_history",
+      "hook_style": "hidden_fact",
+      "duration_sec": 23,
+      "publish_slot_pkt": "18:00",
+      "published_at_utc": "2026-12-31T13:24:27.168392+00:00",
+      "views": 35,
+      "likes": 0,
+      "comments": 0
     }
   ],
   "channel_country_shares": {
-    "US": 0.796,
-    "IN": 0.204
+    "US": 0.858,
+    "IN": 0.142
   }
 }

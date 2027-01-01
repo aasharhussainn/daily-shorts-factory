@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "last_synced_utc": "2026-12-31T07:41:02.204117+00:00",
-  "published_video_count": 12,
-  "mode": "exploration",
+  "last_synced_utc": "2027-01-01T07:48:30.089919+00:00",
+  "published_video_count": 17,
+  "mode": "optimization_80_20",
   "exploration_threshold_videos": 15,
   "candidate_slots_pkt": [
     "22:00",
@@ -10,12 +10,12 @@
     "20:00",
     "18:00"
   ],
-  "next_exploration_slot_index": 3,
-  "optimal_publish_hour_pkt": "22:00",
+  "next_exploration_slot_index": 1,
+  "optimal_publish_hour_pkt": "20:00",
   "ranked_peak_slots_pkt": [
-    "22:00",
-    "18:00",
     "20:00",
+    "18:00",
+    "22:00",
     "23:30"
   ],
   "ranked_longform_slots_pkt": [
@@ -28,41 +28,41 @@
     "22:30",
     "17:00"
   ],
-  "active_viewer_window_summary": "Shorts peak: 22:00, 18:00, 20:00 PKT | Long Videos peak: 21:30, 23:00 PKT (US/UK/Global audience (79% Western share -> late-evening PKT peak))",
+  "active_viewer_window_summary": "Shorts peak: 20:00, 18:00, 22:00 PKT | Long Videos peak: 21:30, 23:00 PKT (US/UK/Global audience (85% Western share -> late-evening PKT peak))",
   "viewer_country_shares": {
-    "US": 0.796,
-    "IN": 0.204
+    "US": 0.858,
+    "IN": 0.142
   },
   "slot_performance": {
     "22:00": {
-      "videos": 1,
+      "videos": 3,
       "avg_views_1h": 0.0,
-      "avg_views_24h": 33.0,
+      "avg_views_24h": 79.7,
       "avg_retention_pct": 0.0
     },
     "23:30": {
       "videos": 1,
-      "avg_views_1h": 0.0,
-      "avg_views_24h": 0.0,
+      "avg_views_1h": 9.0,
+      "avg_views_24h": 20.0,
       "avg_retention_pct": 0.0
     },
     "20:00": {
       "videos": 2,
       "avg_views_1h": 12.5,
       "avg_views_24h": 30.5,
-      "avg_retention_pct": 0.0
+      "avg_retention_pct": 27.0
     },
     "18:00": {
-      "videos": 5,
+      "videos": 6,
       "avg_views_1h": 0.0,
-      "avg_views_24h": 122.2,
-      "avg_retention_pct": 25.2
+      "avg_views_24h": 118.5,
+      "avg_retention_pct": 37.2
     }
   },
   "top_topics": [
-    "psychology_mind",
+    "tech_space",
     "everyday_science",
-    "tech_space"
+    "geopolitics_world"
   ],
   "top_hook_styles": [
     "shocking_question",
@@ -85,13 +85,13 @@
     29
   ],
   "avoid_patterns": [
-    "low_performing_topic:human_body",
     "low_performing_topic:weird_history",
+    "low_performing_topic:human_body",
     "low_performing_topic:mysteries_explained"
   ],
   "top_viewer_countries": [
     "US",
     "IN"
   ],
-  "strategy_notes": "Exploration Mode (12/15 videos) — US/UK/Global audience (79% Western share -> late-evening PKT peak). Testing peak evening PKT slots; primary today: 22:00 PKT."
+  "strategy_notes": "80/20 Optimization Mode (17 videos analyzed) — US/UK/Global audience (85% Western share -> late-evening PKT peak). Using 20% exploration test slot (20:00 PKT; leader is 18:00 PKT)."
 }
